@@ -1,0 +1,408 @@
+{
+    "name":  "04 - CORTEX Délivrance Client",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "httpMethod":  "POST",
+                                         "path":  "cortex-04-delivrance-client",
+                                         "authentication":  "headerAuth",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "52197cb4-ed40-443a-94f3-517a9288043b",
+                      "name":  "Webhook Délivrance",
+                      "type":  "n8n-nodes-base.webhook",
+                      "typeVersion":  2,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "webhookId":  "cortex-04-delivrance-client",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "return [{ json: { urls: { nocodb_base: \u0027https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if\u0027, desk_portal: \u0027https://desk.e-metalabs.com\u0027, whatsapp_api: \u0027https://graph.facebook.com/v20.0\u0027, pdf_engine: \u0027http://pdf_engine:5000/generate-pdf\u0027 }, tables: { missions: \u0027mv1cb6xm00g6rf5\u0027, experts: \u0027m4705kfa0sqavqb\u0027, claims: \u0027cortex_mission_claims\u0027 }, sla: { delai_expiration_heures: 2, secret_signature: null }, mission: $input.first().json } }];"
+                                     },
+                      "id":  "176ee12b-331c-4585-b2a0-3a7b2536ec32",
+                      "name":  "Initialisation standardisée",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       192,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "url":  "={{ $json.urls.nocodb_base + \u0027/\u0027 + $json.tables.missions + \u0027/records\u0027 }}",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "sendQuery":  true,
+                                         "queryParameters":  {
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "name":  "where",
+                                                                                        "value":  "={{ \u0027(Mission_Ref,eq,\u0027 + ($json.mission?.body?.reference_mission || $json.mission?.reference_mission || $json.mission?.body?.mission_ref || $json.mission?.mission_ref || $json.mission?.body?.Mission_Ref || $json.mission?.Mission_Ref || $json.mission?.Code_Mission || $json.reference_mission || $json.mission_ref || \u0027\u0027) + \u0027)\u0027 }}"
+                                                                                    },
+                                                                                    {
+                                                                                        "name":  "limit",
+                                                                                        "value":  "1"
+                                                                                    }
+                                                                                ]
+                                                             },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "963f59f4-f269-4c8c-a0a3-a466163779de",
+                      "name":  "Rechercher mission à délivrer",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       384,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "try {\n  const response = $input.first().json || {};\n  const records = response.records || response.list || (Array.isArray(response) ? response : []);\n\n  const parseIfString = (val) =\u003e {\n    if (typeof val === \u0027string\u0027) {\n      try {\n        const parsed = JSON.parse(val);\n        return (parsed \u0026\u0026 typeof parsed === \u0027object\u0027) ? parsed : {};\n      } catch {\n        return {};\n      }\n    }\n    return (val \u0026\u0026 typeof val === \u0027object\u0027) ? val : {};\n  };\n\n  const initData = parseIfString($(\u0027Initialisation standardisée\u0027).first()?.json);\n  const webhookRaw = parseIfString($(\u0027Webhook Délivrance\u0027).first()?.json);\n  const webhookBody = parseIfString(webhookRaw.body || webhookRaw);\n  const initMission = parseIfString(initData.mission);\n  const initMissionBody = parseIfString(initMission.body || initMission);\n  const canonicalPayload = parseIfString(\n    webhookBody.canonical_payload || initMissionBody.canonical_payload || initData.canonical_payload\n  );\n\n  const mission = {\n    ...canonicalPayload,\n    ...webhookBody,\n    ...parseIfString(initData.body),\n    ...initMission,\n    ...initMissionBody\n  };\n\n  // Recherche directe puis extraction récursive (y compris dans les chaînes JSON ou textes)\n  let targetRef = String(\n    mission.reference_mission ||\n    mission.mission_ref ||\n    mission.Mission_Ref ||\n    mission.reference ||\n    mission.Code_Mission ||\n    mission.code_mission ||\n    mission.ref ||\n    \u0027\u0027\n  ).trim();\n\n  if (!/^MIS-\\d{4}-\\d+$/i.test(targetRef)) {\n    const findMissionCode = (obj, depth = 0) =\u003e {\n      if (obj === null || obj === undefined || depth \u003e 6) return \u0027\u0027;\n      if (typeof obj === \u0027string\u0027) {\n        const match = obj.match(/\\bMIS-\\d{4}-\\d+\\b/i);\n        return match ? match[0].toUpperCase() : \u0027\u0027;\n      }\n      if (typeof obj === \u0027object\u0027) {\n        for (const val of Object.values(obj)) {\n          const found = findMissionCode(val, depth + 1);\n          if (found) return found;\n        }\n      }\n      return \u0027\u0027;\n    };\n    targetRef = findMissionCode({ mission, initData, webhookRaw });\n  } else {\n    targetRef = targetRef.toUpperCase();\n  }\n\n  if (records.length === 0) {\n    throw new Error(\n      `NocoDB a renvoyé 0 enregistrement pour la référence \u0027${targetRef || \u0027non trouvée\u0027}\u0027. Vérifiez le filtre \u0027where\u0027 (sans apostrophes) et la table mv1cb6xm00g6rf5 dans \u0027Rechercher mission à délivrer\u0027.`\n    );\n  }\n\n  let row = null;\n  if (targetRef) {\n    row = records.find((candidate) =\u003e {\n      const f = candidate.fields || candidate;\n      const candidateRef =\n        f.Mission_Ref ||\n        f.Code_Mission ||\n        f.Reference_Mission ||\n        f.reference_mission ||\n        f.Title ||\n        \u0027\u0027;\n      return String(candidateRef).trim().toUpperCase() === targetRef;\n    });\n  } else if (records.length === 1) {\n    row = records[0];\n  }\n\n  if (!row) {\n    throw new Error(`Mission (${targetRef || \u0027sans référence\u0027}) absente des ${records.length} lignes retournées par NocoDB.`);\n  }\n\n  const f = row.fields || row;\n  const resolvedRef = String(\n    targetRef ||\n    f.Mission_Ref ||\n    f.Code_Mission ||\n    f.Reference_Mission ||\n    f.reference_mission ||\n    f.Title ||\n    \u0027\u0027\n  ).trim().toUpperCase();\n\n  const recordId = row.id || row.id_fields?.Id || f.Id || f.id;\n  if (!Number.isSafeInteger(Number(recordId))) {\n    throw new Error(\u0027ID numérique NocoDB manquant ou invalide.\u0027);\n  }\n\n  const amountValue = mission.montant_eur ?? mission.montant ?? mission.amount ?? f.Montant ?? f.Montant_FCFA ?? 0;\n  const amount = Number(amountValue);\n  if (!Number.isFinite(amount) || amount \u003c 0) {\n    throw new Error(\u0027Montant de séquestre manquant ou invalide.\u0027);\n  }\n\n  const rawPhone =\n    mission.whatsapp ||\n    mission.telephone ||\n    mission.phone ||\n    f.WhatsApp_Client || f.WhatsApp ||\n    f.Telephone ||\n    \u0027\u0027;\n  const phone = String(rawPhone).replace(/\\D/g, \u0027\u0027);\n  if (!/^\\d{8,15}$/.test(phone)) {\n    throw new Error(\u0027Numéro WhatsApp/téléphone au format chiffres seuls (8 à 15 chiffres) manquant ou invalide.\u0027);\n  }\n\n  const webViewLink =\n    mission.webViewLink ||\n    mission.pdf_url ||\n    mission.tracker_url ||\n    f.Rapport_URL ||\n    `https://e-metalabs.com/tracker.html?ref=${encodeURIComponent(resolvedRef)}`;\n\n  const clientEmail = String(mission.email || mission.email_client || f.Email || f.Email_Client || f.Email_Pro || \u0027\u0027).trim();\n  const sha256Hash = String(\n    mission.empreinte_sha256 ||\n    mission.sha256_hash ||\n    mission.hash ||\n    f.Empreinte_SHA256 ||\n    f.Contrat_Hash_Ref ||\n    \u0027\u0027\n  ).trim();\n\n  // Adaptez \u0027Livre_Client\u0027 si votre option Single select dans Statut_Mandat porte un autre nom exact\n  const patchFields = {\n    Statut_Mandat: \u0027Livre_Client\u0027\n  };\n  if (sha256Hash) {\n    patchFields.Empreinte_SHA256 = sha256Hash;\n  }\n\n  return [\n    {\n      json: {\n        ...mission,\n        reference: resolvedRef,\n        email: clientEmail,\n        email_client: clientEmail,\n        reference_mission: resolvedRef,\n        telephone: phone,\n        whatsapp: phone,\n        record_id: Number(recordId),\n        sha256_hash: sha256Hash,\n        empreinte_sha256: sha256Hash,\n        patch: {\n          id: Number(recordId),\n          fields: patchFields\n        },\n        escrow: {\n          devise: mission.devise || mission.currency || f.Devise || \u0027EUR\u0027,\n          montant_total: amount,\n          part_cabinet: Math.round(amount * 0.15 * 100) / 100,\n          part_expert: Math.round(amount * 0.85 * 100) / 100,\n          expert_release_at: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString()\n        },\n        webViewLink\n      }\n    }\n  ];\n} catch (err) {\n  throw new Error(`Mapping délivrance impossible: ${err.message}`);\n}"
+                                     },
+                      "id":  "b0a0e1a4-ef9a-40c0-8e03-0ecb3bf1882e",
+                      "name":  "Mapper délivrance et séquestre",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       560,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const input = $input.first().json;\nconst pdfBase64 = String(input.pdf_base64 || \u0027\u0027).trim();\nif (!pdfBase64) {\n  throw new Error(\u0027Le contenu PDF encodé en base64 est manquant.\u0027);\n}\nconst ref = String(input.reference_mission || input.reference || input.mission_ref || \u0027rapport\u0027).trim();\nconst token16 = Array.from({ length: 16 }, () =\u003e Math.floor(Math.random() * 16).toString(16)).join(\u0027\u0027);\nconst fileName = `${ref}-${token16}.pdf`;\nconst rapportUrl = `https://rapports.e-metalabs.com/${fileName}`;\nconst binaryData = await this.helpers.prepareBinaryData(Buffer.from(pdfBase64, \u0027base64\u0027), fileName, \u0027application/pdf\u0027);\nconst patch = {\n  ...input.patch,\n  fields: {\n    ...input.patch?.fields,\n    Rapport_URL: rapportUrl\n  }\n};\nreturn [{\n  json: {\n    ...input,\n    rapport_file_path: `/home/node/.n8n-files/rapports/${fileName}`,\n    rapport_url: rapportUrl,\n    webViewLink: rapportUrl,\n    patch\n  },\n  binary: { pdf_file: binaryData }\n}];"
+                                     },
+                      "id":  "09e97fe4-6cb3-4ee7-986b-2e2932ae7b88",
+                      "name":  "Préparer fichier PDF souverain",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       768,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "write",
+                                         "fileName":  "={{ $json.rapport_file_path }}",
+                                         "dataPropertyName":  "pdf_file"
+                                     },
+                      "id":  "44e1ee05-5528-468c-a30c-2ca858cf642a",
+                      "name":  "Écrire PDF sur VPS",
+                      "type":  "n8n-nodes-base.readWriteFile",
+                      "typeVersion":  1,
+                      "position":  [
+                                       960,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "PATCH",
+                                         "url":  "={{ $(\u0027Initialisation standardisée\u0027).first().json.urls.nocodb_base + \u0027/\u0027 + $(\u0027Initialisation standardisée\u0027).first().json.tables.missions + \u0027/records\u0027 }}",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "sendHeaders":  true,
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "Content-Type",
+                                                                                         "value":  "application/json"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{ $(\u0027Préparer fichier PDF souverain\u0027).first().json.patch }}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "8d8c33af-1f60-46c4-b4c9-9c603765050a",
+                      "name":  "PATCH NocoDB records",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       1168,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "={{ $(\u0027Initialisation standardisée\u0027).first().json.urls.whatsapp_api + \u0027/\u0027 + ($(\u0027Préparer fichier PDF souverain\u0027).first().json.phone_number_id || \u00271045757915291250\u0027) + \u0027/messages\u0027 }}",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "sendHeaders":  true,
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "Content-Type",
+                                                                                         "value":  "application/json"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{\n  {\n    messaging_product: \"whatsapp\",\n    recipient_type: \"individual\",\n    to: $(\u0027Préparer fichier PDF souverain\u0027).first().json.telephone,\n    type: \"template\",\n    template: {\n      name: \"cortex_diagnostic_delivered\",\n      language: {\n        code: \"fr\"\n      },\n      components: [\n        {\n          type: \"body\",\n          parameters: [\n            {\n              type: \"text\",\n              text: $(\u0027Préparer fichier PDF souverain\u0027).first().json.reference || \u0027N/A\u0027\n            },\n            {\n              type: \"text\",\n              text: $(\u0027Préparer fichier PDF souverain\u0027).first().json.sha256_hash || \u0027ancrage-en-cours\u0027\n            },\n            {\n              type: \"text\",\n              text: $(\u0027Préparer fichier PDF souverain\u0027).first().json.webViewLink || \u0027https://desk.e-metalabs.com\u0027\n            }\n          ]\n        }\n      ]\n    }\n  }\n}}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "c1de33f9-4b3c-4b7c-ad66-ee65e36aedde",
+                      "name":  "WhatsApp Cloud cortex_diagnostic FR",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       1568,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "eyOk7Br81jKexyHq",
+                                                                 "name":  "Header Auth account 3"
+                                                             }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "={{ $(\u0027Initialisation standardisée\u0027).first().json.urls.nocodb_base + \u0027/mus18e5bqest9h3/records\u0027 }}",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "sendHeaders":  true,
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "Content-Type",
+                                                                                         "value":  "application/json"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{\n  (() =\u003e {\n    const d = $(\u0027Préparer fichier PDF souverain\u0027).first().json || {};\n    const ref = String(d.reference || d.mission_ref || \u0027\u0027).trim();\n    const link = String(d.webViewLink || d.rapport_url || \u0027\u0027).trim();\n\n    const contenu = [\n      \u0027Délivrance rapport \u0027 + (ref || \u0027N/A\u0027),\n      \u0027Statut : Envoyé\u0027,\n      link ? (\u0027Lien : \u0027 + link) : \u0027Canal : WhatsApp Cloud API (template cortex_diagnostic FR)\u0027\n    ].join(\u0027 | \u0027);\n\n    return {\n      fields: {\n        Title: \u0027Délivrance client \u0027 + ref,\n        Canal: \u0027WhatsApp Cloud API\u0027,\n        Contenu_Message: contenu\n      }\n    };\n  })()\n}}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "81f32af5-6591-4539-878c-99cc495ecaea",
+                      "name":  "Journal Logs_Communications",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       1360,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      }
+                  },
+                  {
+                      "id":  "44000000-0000-4000-8000-000000000098",
+                      "name":  "Email Client Présent ?",
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "typeValidation":  "loose",
+                                                                            "leftValue":  "",
+                                                                            "caseSensitive":  false
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "operator":  {
+                                                                                                    "operation":  "regex",
+                                                                                                    "type":  "string"
+                                                                                                },
+                                                                                   "rightValue":  "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+                                                                                   "id":  "cond-email-valid",
+                                                                                   "leftValue":  "={{ String($(\"Mapper délivrance et séquestre\").first().json.email || \"\") }}"
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "position":  [
+                                       840,
+                                       280
+                                   ],
+                      "typeVersion":  2.2
+                  },
+                  {
+                      "id":  "44000000-0000-4000-8000-000000000099",
+                      "name":  "Envoi Rapport Email Zimbra",
+                      "parameters":  {
+                                         "subject":  "={{ \"Livrable Certifié e-META LABS — Dossier \" + $(\"Mapper délivrance et séquestre\").first().json.reference }}",
+                                         "toEmail":  "={{ $(\"Mapper délivrance et séquestre\").first().json.email }}",
+                                         "emailType":  "html",
+                                         "fromEmail":  "desk@e-metalabs.com",
+                                         "html":  "={{ `\u003cdiv style=\"font-family:Georgia,serif;background:#0a192f;color:#f8fafc;padding:32px;border-radius:16px;max-width:620px;margin:auto;border:1px solid #d4af37\"\u003e\u003cp style=\"color:#d4af37;font-family:monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase\"\u003eE-META LABS SASU • RESTITUTION SOUVERAINE\u003c/p\u003e\u003ch2 style=\"color:#ffffff\"\u003eVotre rapport stratégique est disponible\u003c/h2\u003e\u003cp style=\"color:#cbd5e1;font-size:14px;line-height:1.6\"\u003eRéférence du mandat : \u003cstrong\u003e${$(\"Mapper délivrance et séquestre\").first().json.reference}\u003c/strong\u003e\u003c/p\u003e\u003cp style=\"color:#94a3b8;font-size:12px;font-family:monospace;word-break:break-all\"\u003eEmpreinte SHA-256 : ${$(\"Mapper délivrance et séquestre\").first().json.sha256_hash || \"Scellée au registre\"}\u003c/p\u003e\u003cp style=\"margin:24px 0\"\u003e\u003ca href=\"${$(\"Mapper délivrance et séquestre\").first().json.webViewLink}\" style=\"display:block;width:100%;max-width:100%;box-sizing:border-box;background-color:#d4af37;color:#0a192f !important;-webkit-text-fill-color:#0a192f;text-decoration:none;font-weight:800;font-family:sans-serif;font-size:13px;line-height:1.45;padding:14px 12px;border-radius:10px;text-align:center;white-space:normal;word-break:break-word;\"\u003eCONSULTER LE RAPPORT \u0026 COCKPIT TRACKER →\u003c/a\u003e\u003c/p\u003e\u003cp style=\"color:#cbd5e1;font-size:12px;border-top:1px solid #1e293b;padding-top:14px\"\u003eVous pouvez exploiter ce rapport en toute autonomie. Si vous souhaitez mobiliser un Expert Accrédité pour sa mise en oeuvre terrain (Option B), activez le service directement depuis votre Cockpit Tracker.\u003c/p\u003e\u003c/div\u003e` }}"
+                                     },
+                      "onError":  "continueRegularOutput",
+                      "type":  "n8n-nodes-base.emailSend",
+                      "position":  [
+                                       1080,
+                                       280
+                                   ],
+                      "typeVersion":  2.1
+                  }
+              ],
+    "pinData":  {
+
+                },
+    "connections":  {
+                        "Webhook Délivrance":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Initialisation standardisée",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "Initialisation standardisée":  {
+                                                            "main":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "Rechercher mission à délivrer",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                        },
+                        "Rechercher mission à délivrer":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "Mapper délivrance et séquestre",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "Mapper délivrance et séquestre":  {
+                                                               "main":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "Préparer fichier PDF souverain",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                           },
+                        "Préparer fichier PDF souverain":  {
+                                                               "main":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "Écrire PDF sur VPS",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                           },
+                        "Écrire PDF sur VPS":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "PATCH NocoDB records",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "PATCH NocoDB records":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Journal Logs_Communications",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "Journal Logs_Communications":  {
+                                                            "main":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "WhatsApp Cloud cortex_diagnostic FR",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             },
+                                                                             {
+                                                                                 "node":  "Email Client Présent ?",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                        },
+                        "Email Client Présent ?":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Envoi Rapport Email Zimbra",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ],
+                                                                    [
+
+                                                                    ]
+                                                                ]
+                                                   }
+                    },
+    "active":  true,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate",
+                     "availableInMCP":  false
+                 },
+    "versionId":  "7271ad4a-a3ce-476b-a691-a074046f97c0",
+    "meta":  {
+                 "templateCredsSetupCompleted":  true,
+                 "instanceId":  "ea8fa31aa22966a954dc961c81514f022c83fc78d659cee5ee3c2bdbd3975381"
+             },
+    "id":  "n6esbVGLB9pSeNJr",
+    "tags":  [
+
+             ]
+}

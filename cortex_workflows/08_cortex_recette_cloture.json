@@ -1,0 +1,350 @@
+{
+    "name":  "08 - CORTEX Recette Clôture",
+    "nodes":  [
+                  {
+                      "id":  "88000000-0000-4000-8000-000000000001",
+                      "name":  "Webhook Recette Clôture",
+                      "parameters":  {
+                                         "path":  "recette-cloture",
+                                         "responseMode":  "responseNode",
+                                         "options":  {
+
+                                                     },
+                                         "httpMethod":  "POST"
+                                     },
+                      "webhookId":  "recette-cloture",
+                      "type":  "n8n-nodes-base.webhook",
+                      "position":  [
+                                       -720,
+                                       120
+                                   ],
+                      "typeVersion":  2
+                  },
+                  {
+                      "id":  "88000000-0000-4000-8000-000000000002",
+                      "name":  "Rechercher Mission à Clôturer",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account"
+                                                             }
+                                      },
+                      "parameters":  {
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "queryParameters":  {
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "value":  "={{ \"(Mission_Ref,eq,\" + String($json.body?.ref || $json.ref || $json.body?.reference_mission || $json.reference_mission || \"\").trim().toUpperCase() + \")\" }}",
+                                                                                        "name":  "where"
+                                                                                    },
+                                                                                    {
+                                                                                        "value":  "5",
+                                                                                        "name":  "limit"
+                                                                                    }
+                                                                                ]
+                                                             },
+                                         "method":  "GET",
+                                         "sendQuery":  true,
+                                         "url":  "https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if/mv1cb6xm00g6rf5/records"
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "position":  [
+                                       -480,
+                                       120
+                                   ],
+                      "typeVersion":  4.2
+                  },
+                  {
+                      "id":  "88000000-0000-4000-8000-000000000003",
+                      "name":  "Calculer Clôture \u0026 État de Paiement",
+                      "parameters":  {
+                                         "jsCode":  "const raw = $input.first().json || {};\nconst records = raw.records || raw.list || (Array.isArray(raw) ? raw : []);\nconst wh = $(\u0027Webhook Recette Clôture\u0027).first().json || {};\nconst body = wh.body \u0026\u0026 typeof wh.body === \u0027object\u0027 ? wh.body : wh;\nconst targetRef = String(body.ref || body.reference_mission || \u0027\u0027).trim().toUpperCase();\n\nconst row = records.find((r) =\u003e {\n  const f = r.fields || r;\n  return String(f.Mission_Ref || \u0027\u0027).trim().toUpperCase() === targetRef;\n}) || records[0];\n\nif (!row) throw new Error(`Mission ${targetRef || \u0027inconnue\u0027} introuvable dans Registre_Missions.`);\n\nconst f = row.fields || row;\nconst recordId = Number(row.id || row.id_fields?.Id || f.Id);\nconst resolvedRef = String(f.Mission_Ref || targetRef).trim().toUpperCase();\nconst expertAssigne = String(f.Expert_Assigne || \u0027\u0027).trim();\nconst idMatch = expertAssigne.match(/#(\\d+)/);\nconst expertId = idMatch ? Number(idMatch[1]) : 0;\n\nconst montantTotal = Number(f.Montant_Total || f.Montant || f.Montant_FCFA || 0);\nconst devise = String(f.Devise || \u0027XOF\u0027).trim().toUpperCase();\nconst quotePartExpert = Number(f.Quote_Part_Expert || Math.round(montantTotal * 0.85 * 100) / 100);\nconst commissionEmeta = Number(f.Commission_Emeta || Math.round(montantTotal * 0.15 * 100) / 100);\nconst hasExpert = Boolean(expertId \u003e 0 || expertAssigne);\nconst bordereauRef = \u0027BORD-\u0027 + resolvedRef.replace(/^MIS-/i, \u0027\u0027);\nconst closedAt = new Date().toISOString();\n\nconst missionPatch = [{\n  id: recordId,\n  fields: {\n    Statut_Mandat: \u0027Cloture_Valide\u0027,\n    Statut_Sequestre: hasExpert ? \u0027Libere_Expert\u0027 : (f.Statut_Sequestre || \u0027Non_Requis\u0027)\n  }\n}];\n\nreturn [{\n  json: {\n    record_id: recordId,\n    reference_mission: resolvedRef,\n    client_title: String(f.Title || resolvedRef).trim(),\n    palier_mandat: String(f.Palier_Mandat || \u0027Palier_2_Certifie\u0027),\n    secteur_code: String(f.Secteur_Code || \u0027agro\u0027),\n    expert_assigne: expertAssigne,\n    expert_id: expertId,\n    has_expert: hasExpert,\n    bordereau_ref: bordereauRef,\n    montant_total: montantTotal,\n    quote_part_expert: quotePartExpert,\n    commission_emeta: commissionEmeta,\n    devise,\n    contrat_hash: String(f.Contrat_Hash_Ref || f.Empreinte_SHA256 || \u0027\u0027).trim(),\n    closed_at: closedAt,\n    mission_patch: missionPatch\n  }\n}];",
+                                         "mode":  "runOnceForAllItems"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "position":  [
+                                       -240,
+                                       120
+                                   ],
+                      "typeVersion":  2
+                  },
+                  {
+                      "id":  "88000000-0000-4000-8000-000000000004",
+                      "name":  "PATCH Clôture Mission NocoDB",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account"
+                                                             }
+                                      },
+                      "parameters":  {
+                                         "specifyBody":  "json",
+                                         "authentication":  "genericCredentialType",
+                                         "sendBody":  true,
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "method":  "PATCH",
+                                         "jsonBody":  "={{ JSON.stringify($(\"Calculer Clôture \u0026 État de Paiement\").first().json.mission_patch) }}",
+                                         "url":  "https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if/mv1cb6xm00g6rf5/records"
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "position":  [
+                                       0,
+                                       120
+                                   ],
+                      "typeVersion":  4.2
+                  },
+                  {
+                      "id":  "88000000-0000-4000-8000-000000000005",
+                      "name":  "Réponse JSON 200 Recette",
+                      "parameters":  {
+                                         "responseBody":  "={{ JSON.stringify({ ok: true, reference_mission: $(\"Calculer Clôture \u0026 État de Paiement\").first().json.reference_mission, statut: \"Cloture_Valide\", bordereau_ref: $(\"Calculer Clôture \u0026 État de Paiement\").first().json.bordereau_ref, montant_total: $(\"Calculer Clôture \u0026 État de Paiement\").first().json.montant_total, quote_part_expert: $(\"Calculer Clôture \u0026 État de Paiement\").first().json.quote_part_expert, commission_emeta: $(\"Calculer Clôture \u0026 État de Paiement\").first().json.commission_emeta, devise: $(\"Calculer Clôture \u0026 État de Paiement\").first().json.devise }) }}",
+                                         "respondWith":  "text",
+                                         "options":  {
+                                                         "responseCode":  200,
+                                                         "responseHeaders":  {
+                                                                                 "entries":  [
+                                                                                                 {
+                                                                                                     "value":  "application/json; charset=utf-8",
+                                                                                                     "name":  "Content-Type"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "value":  "no-store",
+                                                                                                     "name":  "Cache-Control"
+                                                                                                 }
+                                                                                             ]
+                                                                             }
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "position":  [
+                                       260,
+                                       -20
+                                   ],
+                      "typeVersion":  1.1
+                  },
+                  {
+                      "id":  "88000000-0000-4000-8000-000000000006",
+                      "name":  "Expert Option B Assigné ?",
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "typeValidation":  "loose",
+                                                                            "leftValue":  "",
+                                                                            "caseSensitive":  true
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "operator":  {
+                                                                                                    "operation":  "equals",
+                                                                                                    "type":  "string"
+                                                                                                },
+                                                                                   "rightValue":  "true",
+                                                                                   "id":  "cond-has-expert",
+                                                                                   "leftValue":  "={{ String($(\"Calculer Clôture \u0026 État de Paiement\").first().json.has_expert) }}"
+                                                                               },
+                                                                               {
+                                                                                   "operator":  {
+                                                                                                    "operation":  "gt",
+                                                                                                    "type":  "number"
+                                                                                                },
+                                                                                   "rightValue":  0,
+                                                                                   "id":  "cond-expert-id",
+                                                                                   "leftValue":  "={{ Number($(\"Calculer Clôture \u0026 État de Paiement\").first().json.expert_id || 0) }}"
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "position":  [
+                                       260,
+                                       240
+                                   ],
+                      "typeVersion":  2.2
+                  },
+                  {
+                      "id":  "88000000-0000-4000-8000-000000000007",
+                      "name":  "Lire Fiche Expert Accrédité",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account"
+                                                             }
+                                      },
+                      "parameters":  {
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "queryParameters":  {
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "value":  "100",
+                                                                                        "name":  "limit"
+                                                                                    }
+                                                                                ]
+                                                             },
+                                         "method":  "GET",
+                                         "sendQuery":  true,
+                                         "url":  "https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if/mphgy69rmbhb7es/records"
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "position":  [
+                                       500,
+                                       240
+                                   ],
+                      "typeVersion":  4.2
+                  },
+                  {
+                      "id":  "88000000-0000-4000-8000-000000000008",
+                      "name":  "Préparer Libération Expert \u0026 Mail",
+                      "parameters":  {
+                                         "jsCode":  "const calc = $(\u0027Calculer Clôture \u0026 État de Paiement\u0027).first().json;\nconst resp = $input.first().json || {};\nconst list = resp.records || resp.list || [];\n\nconst rec = list.find((r) =\u003e Number(r.id || r.id_fields?.Id || r.fields?.Id) === calc.expert_id) || {};\nconst ef = rec.fields || rec;\nconst expertNom = String(ef.Nom_Complet || calc.expert_assigne || \u0027Expert Accrédité\u0027).trim();\nconst expertEmail = String(ef.Email_Pro || ef.Email || \u0027\u0027).trim();\nconst nextActives = Math.max(0, Number(ef.Missions_Actives || 1) - 1);\nconst nextSla = Math.min(100, Number(ef.Note_Fiabilite_SLA || 95) + 1);\n\nconst fmt = (n) =\u003e Number(n || 0).toLocaleString(\u0027fr-FR\u0027);\nconst toEmails = expertEmail ? `${expertEmail}, contact@e-metalabs.com` : \u0027contact@e-metalabs.com\u0027;\n\nconst bordereauHtml = `\u003cdiv style=\"font-family:Georgia,serif;background:#0a192f;color:#f8fafc;padding:32px;border-radius:16px;max-width:640px;margin:auto;border:1px solid #d4af37\"\u003e\n  \u003cp style=\"color:#d4af37;font-family:monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0\"\u003eE-META LABS SASU • ÉTAT DE PAIEMENT \u0026amp; REVERSEMENT\u003c/p\u003e\n  \u003ch2 style=\"color:#ffffff;margin:10px 0 6px\"\u003eBordereau ${calc.bordereau_ref}\u003c/h2\u003e\n  \u003cp style=\"color:#94a3b8;font-family:monospace;font-size:12px;margin:0 0 20px\"\u003eMandat : ${calc.reference_mission} • Client : ${calc.client_title} • Clôturé le ${calc.closed_at}\u003c/p\u003e\n  \u003cp style=\"color:#cbd5e1;font-size:14px;line-height:1.6\"\u003eBonjour \u003cstrong\u003e${expertNom}\u003c/strong\u003e,\u003cbr\u003eLa recette client du mandat \u003cstrong\u003e${calc.reference_mission}\u003c/strong\u003e a été validée. Les fonds consignés en séquestre sont libérés selon la répartition contractuelle :\u003c/p\u003e\n  \u003ctable style=\"width:100%;border-collapse:collapse;margin:20px 0;font-family:monospace;font-size:13px\"\u003e\n    \u003ctr style=\"border-bottom:1px solid #1e293b\"\u003e\u003ctd style=\"padding:10px;color:#94a3b8\"\u003eMontant brut séquestre (100 %)\u003c/td\u003e\u003ctd style=\"padding:10px;text-align:right;color:#ffffff\"\u003e${fmt(calc.montant_total)} ${calc.devise}\u003c/td\u003e\u003c/tr\u003e\n    \u003ctr style=\"border-bottom:1px solid #1e293b\"\u003e\u003ctd style=\"padding:10px;color:#94a3b8\"\u003eCommission E-META LABS SASU (15 % HT)\u003c/td\u003e\u003ctd style=\"padding:10px;text-align:right;color:#f87171\"\u003e- ${fmt(calc.commission_emeta)} ${calc.devise}\u003c/td\u003e\u003c/tr\u003e\n    \u003ctr style=\"background:rgba(212,175,55,0.12)\"\u003e\u003ctd style=\"padding:12px;color:#d4af37;font-weight:bold\"\u003eNET À REVERSER EXPERT (85 %)\u003c/td\u003e\u003ctd style=\"padding:12px;text-align:right;color:#34d399;font-weight:bold;font-size:15px\"\u003e${fmt(calc.quote_part_expert)} ${calc.devise}\u003c/td\u003e\u003c/tr\u003e\n  \u003c/table\u003e\n  \u003cp style=\"color:#94a3b8;font-size:11px;font-family:monospace;word-break:break-all\"\u003eEmpreinte Contrat SHA-256 : ${calc.contrat_hash || \u0027Scellée au registre\u0027}\u003cbr\u003eVotre disponibilité a été rétablie (Score SLA : ${nextSla}/100).\u003c/p\u003e\n  \u003cp style=\"color:#64748b;font-size:11px;border-top:1px solid #1e293b;padding-top:12px;margin-top:18px\"\u003eE-META LABS SASU • RCCM SN STL 2026 B768 • NINEA 012887553 • Rosso, Sénégal\u003c/p\u003e\n\u003c/div\u003e`;\n\nreturn [{\n  json: {\n    expert_id: calc.expert_id,\n    expert_nom: expertNom,\n    to_emails: toEmails,\n    subject: `État de Paiement ${calc.bordereau_ref} — Mandat ${calc.reference_mission} (${fmt(calc.quote_part_expert)} ${calc.devise})`,\n    bordereau_html: bordereauHtml,\n    expert_patch: calc.expert_id \u003e 0 ? [{\n      id: calc.expert_id,\n      fields: {\n        Statut_Disponibilite: \u0027Disponible\u0027,\n        \n        Note_Fiabilite_SLA: nextSla\n      }\n    }] : []\n  }\n}];",
+                                         "mode":  "runOnceForAllItems"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "position":  [
+                                       740,
+                                       240
+                                   ],
+                      "typeVersion":  2
+                  },
+                  {
+                      "id":  "88000000-0000-4000-8000-000000000009",
+                      "name":  "PATCH Libérer Expert NocoDB",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account"
+                                                             }
+                                      },
+                      "parameters":  {
+                                         "specifyBody":  "json",
+                                         "authentication":  "genericCredentialType",
+                                         "sendBody":  true,
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "method":  "PATCH",
+                                         "jsonBody":  "={{ JSON.stringify($json.expert_patch) }}",
+                                         "url":  "https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if/mphgy69rmbhb7es/records"
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "position":  [
+                                       980,
+                                       140
+                                   ],
+                      "typeVersion":  4.2
+                  },
+                  {
+                      "id":  "88000000-0000-4000-8000-000000000010",
+                      "name":  "Envoyer État de Paiement Zimbra",
+                      "parameters":  {
+                                         "subject":  "={{ $json.subject }}",
+                                         "toEmail":  "={{ $json.to_emails }}",
+                                         "emailType":  "html",
+                                         "fromEmail":  "contact@e-metalabs.com",
+                                         "html":  "={{ $json.bordereau_html }}"
+                                     },
+                      "onError":  "continueRegularOutput",
+                      "type":  "n8n-nodes-base.emailSend",
+                      "position":  [
+                                       980,
+                                       340
+                                   ],
+                      "typeVersion":  2.1
+                  }
+              ],
+    "connections":  {
+                        "Webhook Recette Clôture":  {
+                                                        "main":  [
+                                                                     [
+                                                                         {
+                                                                             "node":  "Rechercher Mission à Clôturer",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                    },
+                        "Rechercher Mission à Clôturer":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "Calculer Clôture \u0026 État de Paiement",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "Calculer Clôture \u0026 État de Paiement":  {
+                                                                         "main":  [
+                                                                                      [
+                                                                                          {
+                                                                                              "node":  "PATCH Clôture Mission NocoDB",
+                                                                                              "type":  "main",
+                                                                                              "index":  0
+                                                                                          }
+                                                                                      ]
+                                                                                  ]
+                                                                     },
+                        "PATCH Clôture Mission NocoDB":  {
+                                                             "main":  [
+                                                                          [
+                                                                              {
+                                                                                  "node":  "Réponse JSON 200 Recette",
+                                                                                  "type":  "main",
+                                                                                  "index":  0
+                                                                              },
+                                                                              {
+                                                                                  "node":  "Expert Option B Assigné ?",
+                                                                                  "type":  "main",
+                                                                                  "index":  0
+                                                                              }
+                                                                          ]
+                                                                      ]
+                                                         },
+                        "Expert Option B Assigné ?":  {
+                                                          "main":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "Lire Fiche Expert Accrédité",
+                                                                               "type":  "main",
+                                                                               "index":  0
+                                                                           }
+                                                                       ],
+                                                                       [
+
+                                                                       ]
+                                                                   ]
+                                                      },
+                        "Lire Fiche Expert Accrédité":  {
+                                                            "main":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "Préparer Libération Expert \u0026 Mail",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                        },
+                        "Préparer Libération Expert \u0026 Mail":  {
+                                                                       "main":  [
+                                                                                    [
+                                                                                        {
+                                                                                            "node":  "PATCH Libérer Expert NocoDB",
+                                                                                            "type":  "main",
+                                                                                            "index":  0
+                                                                                        },
+                                                                                        {
+                                                                                            "node":  "Envoyer État de Paiement Zimbra",
+                                                                                            "type":  "main",
+                                                                                            "index":  0
+                                                                                        }
+                                                                                    ]
+                                                                                ]
+                                                                   }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1"
+                 }
+}

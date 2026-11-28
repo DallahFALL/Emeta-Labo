@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b0e">
+    <meta name="description" content="Politique de confidentialité, gouvernance des données et secret des affaires d'e-META LABS.">
+    <title>Confidentialité &amp; Secret des Affaires | e-META LABS</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,5 95,25 95,75 50,95 5,75 5,25' stroke='%23d4af37' stroke-width='5' fill='%230a192f'/><circle cx='50' cy='50' r='12' fill='%23d4af37'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        ebony: '#0a0b0e',
+                        ebonyCard: '#12141c',
+                        ebonyElevated: '#171a26',
+                        ebonyBorder: '#232634',
+                        gold: '#d4af37',
+                        goldLight: '#f3e5ab',
+                        goldDark: '#aa8c2c',
+                        goldMuted: 'rgba(212, 175, 55, 0.15)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Cinzel', 'serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { background-color: #0a0b0e; color: #f8fafc; font-family: 'Inter', sans-serif; min-height: 100vh; overflow-x: hidden; }
+        .gold-gradient { background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8c2c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-border-glow { border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 0 30px rgba(212, 175, 55, 0.1); }
+        .glass-card { background: rgba(18, 20, 28, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(212, 175, 55, 0.2); }
+        .legal-content h2 { color: #d4af37; font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding-bottom: 0.5rem; letter-spacing: 0.05em; }
+        .legal-content p, .legal-content ul { color: #cbd5e1; font-size: 0.925rem; line-height: 1.8; margin-bottom: 1rem; font-weight: 300; }
+        .legal-content ul { list-style-type: disc; padding-left: 1.5rem; }
+        .legal-content li { margin-bottom: 0.5rem; }
+        .legal-content strong { color: #f8fafc; font-weight: 600; }
+        .legal-content a { color: #d4af37; text-decoration: underline; transition: color 0.2s; }
+        .legal-content a:hover { color: #f3e5ab; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0a0b0e; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #232634; border-radius: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+    </style>
+</head>
+<body class="bg-ebony text-slate-100 antialiased selection:bg-gold selection:text-ebony flex flex-col min-h-screen overflow-x-hidden max-w-[100vw] custom-scrollbar">
+
+    <!-- Top Status Bar -->
+    <div class="bg-gradient-to-r from-ebony via-ebonyCard to-ebony border-b border-gold/20 py-2 px-4 sm:px-8 text-xs text-slate-300 flex justify-between items-center z-50 sticky top-0 backdrop-blur-md">
+        <div class="flex items-center gap-2 font-mono text-[11px]">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-gold font-semibold">GOUVERNANCE DES DONNÉES &amp; SECRET BANCAIRE / AFFAIRES</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-mono flex-wrap">
+            <a href="protocole-apport-affaires.html" class="hover:text-gold transition">Protocole</a>
+            <span class="text-slate-600">|</span>
+            <a href="mentions-legales.html" class="hover:text-gold transition">Mentions</a>
+            <span class="text-slate-600">|</span>
+            <a href="cgv.html" class="hover:text-gold transition">CGV</a>
+            <span class="text-slate-600">|</span>
+            <a href="confidentialite.html" class="text-gold hover:underline transition">Confidentialité</a>
+            <span class="text-slate-600">|</span>
+            <a href="remboursement.html" class="hover:text-gold transition">Remboursement</a>
+        </div>
+    </div>
+
+    <!-- Header Institutionnel -->
+    <header class="sticky top-[37px] z-40 bg-ebony/90 backdrop-blur-xl border-b border-ebonyBorder shadow-2xl">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group min-w-0 overflow-hidden">
+                <svg class="w-10 h-10 shrink-0 drop-shadow-lg gold-border-glow rounded-xl transition transform group-hover:scale-105" viewBox="0 0 100 100">
+                    <polygon points="50,5 95,25 95,75 50,95 5,75 5,25" stroke="#d4af37" stroke-width="4" fill="#0a192f"/>
+                    <circle cx="50" cy="50" r="12" fill="#d4af37"/>
+                </svg>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-serif text-lg sm:text-xl font-bold tracking-wider text-white whitespace-nowrap">e-META <span class="gold-gradient">LABS</span></span>
+                        <span class="text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-gold/10 text-gold border border-gold/30 font-mono">SASU</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 tracking-wider truncate font-mono">CABINET DE HAUTE DÉCISION &amp; STRATEGIC ENGINE</p>
+                </div>
+            </a>
+
+            <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ebonyCard border border-ebonyBorder text-xs text-slate-300 hover:text-gold hover:border-gold/40 transition font-mono group shrink-0">
+                <span class="transition transform group-hover:-translate-x-1">←</span>
+                <span class="hidden sm:inline">Retour au Cockpit</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10 w-full box-border flex-1">
+        <article class="glass-card rounded-3xl p-6 sm:p-12 gold-border-glow shadow-2xl relative z-10 legal-content w-full box-border">
+            <div class="text-center pb-6 border-b border-ebonyBorder mb-8">
+                <span class="inline-block px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-[10px] font-mono uppercase tracking-widest text-gold mb-2">
+                    Gouvernance des Données
+                </span>
+                <h1 class="font-serif text-2xl sm:text-4xl font-bold text-white tracking-wide">
+                    Confidentialité &amp; Secret des Affaires
+                </h1>
+                <p class="text-xs text-slate-400 font-mono mt-2">
+                    Politique Applicable aux Dossiers, Saisines &amp; Mandats Décisionnels · Octobre 2026
+                </p>
+            </div>
+
+            <p>La présente politique détaille les engagements stricts de sécurité, d'étanchéité et de souveraineté pris par <strong>E-META LABS SASU</strong> vis-à-vis des données stratégiques, trames financières, documents d'exploitation et pièces d'audit confiés par ses mandants[cite: 42].</p>
+
+            <h2>1. Responsable du Traitement &amp; Rôles Contractuels</h2>
+            <p>Le traitement des données opérationnelles et de contact est supervisé par E-META LABS SASU (Rosso, Sénégal)[cite: 42]. Pour l'ensemble des données d'ingestion transmises par les directoires, e-META LABS intervient en qualité de <strong>tiers de confiance technique et délégataire probatoire</strong> agissant strictement sur les instructions du donneur d'ordre[cite: 42].</p>
+            <p>Les mandants sont invités à ne transmettre que les données strictement indispensables à l'investigation (états financiers, schémas de flux, plans d'implantation) et à exclure les mots de passe maîtres ou identifiants personnels superflus[cite: 42].</p>
+
+            <h2>2. Finalités Légitimes des Traitements Algorithmiques</h2>
+            <ul>
+                <li>Ingestion, normalisation et vectorisation sémantique au sein de la base privée Qdrant[cite: 42] ;</li>
+                <li>Génération de synthèses d'aide à la décision via les cortex n8n isolés et modèles LLM sécurisés[cite: 42] ;</li>
+                <li>Calcul de l'empreinte numérique SHA-256 et ancrage d'antériorité immuable via OpenTimestamps[cite: 42] ;</li>
+                <li>Séquestre financier, facturation et délivrance chiffrée des rapports finaux[cite: 42].</li>
+            </ul>
+
+            <h2>3. Sanctuaire d'Étanchéité : Non-Entraînement des Modèles Publics</h2>
+            <div class="p-5 rounded-2xl bg-ebony border border-gold/30 my-4 space-y-2">
+                <h4 class="text-xs font-mono text-gold uppercase flex items-center gap-2">
+                    <i data-lucide="shield-alert" class="w-4 h-4"></i> Règle Fondamentale de Souveraineté
+                </h4>
+                <p class="text-xs text-slate-300 font-light leading-relaxed">
+                    e-META LABS s'interdit formellement et contractuellement d'exploiter, réinjecter ou faire transiter les données et trames documentaires de ses mandants dans des jeux d'entraînement ou d'optimisation de modèles d'IA publics tiers[cite: 42]. Toutes les requêtes d'inférence s'exécutent avec les paramètres stricts de non-persistance (Zero Data Retention)[cite: 42].
+                </p>
+            </div>
+
+            <h2>4. Cryptographie Probatoire &amp; Ancrage OpenTimestamps</h2>
+            <p>L'empreinte cryptographique SHA-256 générée lors de la saisine constitue une empreinte unidirectionnelle canonique de 64 caractères hexadécimaux[cite: 42]. Elle permet de démontrer avec une force probante incontestable qu'un ensemble de documents existait sous une forme identique à un instant précis $T+0$[cite: 42].</p>
+            <p>Seule l'empreinte mathématique (hash) est ancrée sur la Blockchain Bitcoin via le protocole OpenTimestamps[cite: 42]. Aucun texte en clair, nom d'entreprise ou secret d'affaires n'est jamais publié sur le registre distribué public[cite: 42].</p>
+
+            <h2>5. Conservation, Épuration &amp; Cycle de Vie des Dossiers</h2>
+            <p>Les pièces d'audit brutes transmises lors d'une saisine sont conservées dans le coffre sécurisé NocoDB durant la seule durée d'instruction de la mission[cite: 42]. Sauf convention d'archivage permanent conclue dans le cadre du Palier 3 (Chambre Exécutive), l'ensemble des fichiers temporaires fait l'objet d'une <strong>épuration sécurisée 30 jours calendaires</strong> après la clôture définitive du mandat[cite: 42].</p>
+            <p>Seuls l'empreinte SHA-256 scellée et le certificat OTS horodaté sont conservés au registre souverain pour assurer la vérification d'antériorité à long terme par le client[cite: 42].</p>
+
+            <h2>6. Sécurité de l'Infrastructure &amp; Canaux d'Échange</h2>
+            <p>Toutes les communications en transit bénéficient du chiffrement SSL/TLS haute sécurité[cite: 42]. L'infrastructure de traitement repose sur des conteneurs isolés (Docker), protégés par pare-feu applicatif et restriction d'accès aux seuls membres assermentés du Desk Exécutif[cite: 42].</p>
+
+            <h2>7. Droits des Mandants &amp; Contact DPO</h2>
+            <p>Les mandants peuvent solliciter à tout moment la purge intégrale, la rectification ou l'export de leurs données d'audit auprès de notre Délégué à la Protection des Données : <a href="mailto:contact@e-metalabs.com">contact@e-metalabs.com</a>[cite: 42].</p>
+        </article>
+    </main>
+
+    <!-- Footer Discret -->
+    <footer class="border-t border-ebonyBorder py-6 text-center text-xs text-slate-500 font-mono">
+        © 2026 E-META LABS SASU · <a href="mailto:contact@e-metalabs.com" class="text-gold hover:underline">contact@e-metalabs.com</a> · <a href="mailto:support@e-metalabs.com" class="text-gold hover:underline">support@e-metalabs.com</a>[cite: 42]
+    </footer>
+
+    <script>
+        if (window.lucide) window.lucide.createIcons();
+    </script>
+</body>
+</html>

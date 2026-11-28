@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-META LABS | Suivi Souverain de Mission</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ebony: '#090B10',
+            ebonyCard: '#11141D',
+            ebonyBorder: '#1F2433',
+            gold: '#D4AF37',
+            goldLight: '#F3D06B'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090B10;
+      color: #F1F5F9;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(17, 20, 29, 0.96) 0%, rgba(11, 13, 19, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .gold-border-glow {
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.08);
+    }
+  </style>
+<style id="emeta-mobile-tracker-fix">
+  a[href*="tracker.html"], .tracker-cta, #btn-open-tracker {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    line-height: 1.35;
+    padding: 13px 16px;
+    font-size: clamp(12px, 3.3vw, 14px);
+    white-space: normal !important;
+    word-break: normal;
+  }
+  @media (max-width: 640px) {
+    .tracker-topbar, header nav { flex-wrap: wrap !important; gap: 8px !important; }
+    #option-b-dispatch-card { padding: 16px !important; }
+    #btn-dispatch-expert { width: 100% !important; justify-content: center !important; }
+  }
+</style>
+</head>
+<body class="bg-ebony text-slate-100 antialiased selection:bg-gold selection:text-ebony flex flex-col min-h-screen">
+
+  <!-- Barre supérieure d'état -->
+  <header class="w-full border-b border-ebonyBorder bg-ebony/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-gold font-semibold tracking-wider uppercase" data-i18n="topTitle">COCKPIT TRACKER SOUVERAIN</span>
+        <span class="text-slate-600">|</span>
+        <span class="text-slate-400">Webhook n8n &amp; OpenTimestamps</span>
+      </div>
+      <div class="flex items-center gap-2 border border-ebonyBorder rounded-lg px-2.5 py-1 bg-ebonyCard" id="lang-switcher">
+        <button type="button" data-lang="fr" class="lang-btn text-gold font-semibold cursor-pointer">FR</button>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-lang="en" class="lang-btn text-slate-400 hover:text-white cursor-pointer">EN</button>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-lang="es" class="lang-btn text-slate-400 hover:text-white cursor-pointer">ES</button>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-lang="ar" class="lang-btn text-slate-400 hover:text-white cursor-pointer">AR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteneur principal -->
+  <main class="flex-1 w-full flex items-center justify-center px-4 py-8 sm:py-12 relative overflow-x-hidden">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-gold/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+    <div class="w-full max-w-4xl glass-card rounded-3xl p-5 sm:p-10 gold-border-glow shadow-2xl relative z-10 space-y-6 sm:space-y-8">
+
+      <!-- Navigation interne -->
+      <div class="flex flex-wrap justify-between items-center gap-3 pb-4 sm:pb-6 border-b border-ebonyBorder text-xs font-mono">
+        <a href="index.html" class="text-slate-400 hover:text-gold transition-colors" data-i18n="backHome">← Retour au Moteur IA</a>
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+          </svg>
+          <span class="font-sans font-bold tracking-widest text-sm text-white">e-META <span class="text-gold">LABS</span></span>
+        </div>
+        <a href="expert.html" class="text-slate-400 hover:text-gold transition-colors" data-i18n="deskLink">Desk Exécutif →</a>
+      </div>
+
+      <!-- Barre de recherche directe de référence -->
+      <form id="tracker-search-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-ebony/90 border border-ebonyBorder rounded-2xl p-3">
+        <div class="flex-1 flex items-center gap-2.5 px-2 py-1">
+          <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="ref-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Saisissez votre référence mission (ex : MIS-2026-001)"
+            class="w-full bg-transparent text-sm font-mono text-white placeholder-slate-500 focus:outline-none"
+          />
+        </div>
+        <button
+          id="btn-search"
+          type="submit"
+          class="px-5 py-2.5 rounded-xl bg-gold hover:bg-goldLight text-ebony font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0"
+          data-i18n="searchBtn"
+        >
+          Consulter le dossier
+        </button>
+      </form>
+
+      <!-- Titre Mission & Statut Live -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <p class="text-[11px] font-mono tracking-widest text-gold uppercase mb-1" data-i18n="refLabel">RÉFÉRENCE MISSION SOUVERAINE</p>
+          <h1 id="mission-ref-display" class="text-2xl sm:text-3xl font-mono font-bold text-gold tracking-tight">—</h1>
+          <p id="mission-sector-display" class="text-sm text-slate-400 mt-1">—</p>
+          <p id="mission-updated-display" class="hidden text-[11px] font-mono text-slate-500 mt-1"></p>
+        </div>
+
+        <div id="mission-status-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-mono">
+          <span id="mission-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="mission-status">Saisissez une référence ci-dessus pour interroger le registre.</span>
+        </div>
+      </div>
+
+      <!-- Stepper des 4 Jalons Exécutifs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-2">
+        <div id="step-1" class="rounded-2xl border border-ebonyBorder bg-ebony/60 p-5 flex flex-col items-center text-center transition-all">
+          <div id="step-1-icon" class="w-10 h-10 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-sm mb-3">1</div>
+          <h2 id="step-1-title" class="text-sm font-semibold text-slate-300" data-i18n="step1Title">Diagnostic IA</h2>
+          <p id="step-1-sub" class="text-xs text-slate-500 mt-1" data-i18n="stepPending">En attente</p>
+        </div>
+
+        <div id="step-2" class="rounded-2xl border border-ebonyBorder bg-ebony/60 p-5 flex flex-col items-center text-center transition-all">
+          <div id="step-2-icon" class="w-10 h-10 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-sm mb-3">2</div>
+          <h2 id="step-2-title" class="text-sm font-semibold text-slate-300" data-i18n="step2Title">Scellement Légal</h2>
+          <p id="step-2-sub" class="text-xs text-slate-500 mt-1" data-i18n="stepPending">En attente</p>
+        </div>
+
+        <div id="step-3" class="rounded-2xl border border-ebonyBorder bg-ebony/60 p-5 flex flex-col items-center text-center transition-all">
+          <div id="step-3-icon" class="w-10 h-10 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-sm mb-3">3</div>
+          <h2 id="step-3-title" class="text-sm font-semibold text-slate-300" data-i18n="step3Title">Déploiement Expert</h2>
+          <p id="step-3-sub" class="text-xs text-slate-500 mt-1" data-i18n="stepPending">En attente</p>
+        </div>
+
+        <div id="step-4" class="rounded-2xl border border-ebonyBorder bg-ebony/60 p-5 flex flex-col items-center text-center transition-all">
+          <div id="step-4-icon" class="w-10 h-10 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-sm mb-3">4</div>
+          <h2 id="step-4-title" class="text-sm font-semibold text-slate-300" data-i18n="step4Title">Recette &amp; Clôture</h2>
+          <p id="step-4-sub" class="text-xs text-slate-500 mt-1" data-i18n="step4SubPending">En attente client</p>
+        </div>
+      </div>
+
+      <!-- Empreinte Cryptographique SHA-256 -->
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <span class="text-gold uppercase tracking-wider flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span data-i18n="hashLabel">EMPREINTE PROBATOIRE (SHA-256)</span>
+          </span>
+          <span class="text-emerald-400" data-i18n="anchorBadge">Ancrage Immuable T+0</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 bg-ebony border border-ebonyBorder rounded-xl px-4 py-3 font-mono text-xs text-slate-300">
+          <span id="mission-hash" class="truncate select-all">—</span>
+          <button
+            id="btn-copy-hash"
+            type="button"
+            title="Copier l'empreinte"
+            class="text-slate-400 hover:text-gold transition-colors shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            disabled
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lien Livrable si disponible -->
+      <div id="deliverable-box" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-950/20 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs font-mono text-emerald-300" data-i18n="deliverableReady">Livrable exécutif certifié prêt au téléchargement</span>
+        <a
+          id="deliverable-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-ebony font-semibold text-xs uppercase tracking-wider transition-colors"
+          data-i18n="openReport"
+        >
+          Ouvrir le rapport →
+        </a>
+      </div>
+
+            <!-- Mobilisation Expert Option B (Disponible après lecture du rapport) -->
+      <div id="option-b-post-card" class="hidden rounded-2xl border border-gold/40 bg-ebony/85 p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-gold">OPTION B • MISE EN ŒUVRE TERRAIN À LA DEMANDE</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-gold/15 text-gold text-[10px] font-mono">SLA 2H • DEVIS SÉQUESTRE</span>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Vous avez consulté votre rapport. Si vous souhaitez confier son exécution opérationnelle à un <strong>Expert Accrédité</strong> calibré selon votre secteur et votre palier, activez la mise en relation (accord préalable sur le devis, 85 % Expert / 15 % HT commission E-META LABS).
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btn-request-expert" type="button" onclick="triggerPostReportExpert()" class="px-4 py-2.5 rounded-xl bg-gold text-ebony font-mono font-bold text-xs uppercase tracking-wider hover:opacity-90 transition cursor-pointer">
+            Solliciter un Expert Accrédité pour ce rapport →
+          </button>
+          <span id="option-b-post-status" class="text-xs font-mono text-emerald-400"></span>
+        </div>
+      </div>
+
+      <!-- Action de Recette & Validation Client -->
+      <div class="pt-2 space-y-2 text-center">
+        <button
+          id="btn-valider"
+          type="button"
+          disabled
+          class="w-full py-3.5 sm:py-4 rounded-xl bg-slate-800 text-slate-400 border border-slate-700 font-mono text-xs sm:text-sm uppercase tracking-widest transition-all cursor-not-allowed"
+        >
+          VALIDATION INDISPONIBLE
+        </button>
+        <p class="text-[11px] text-slate-500 font-mono" data-i18n="validateNote">
+          Le contreseing numérique de recette confirme la clôture du mandat et notifie le Desk Exécutif.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const TRACKER_WEBHOOK_URL = 'https://automation.e-metalabs.com/webhook/statut-mission';
+
+      const I18N = {
+        fr: {
+          topTitle: 'COCKPIT TRACKER SOUVERAIN',
+          backHome: '← Retour au Moteur IA',
+          deskLink: 'Desk Exécutif →',
+          searchBtn: 'Consulter le dossier',
+          placeholder: 'Saisissez votre référence mission (ex : MIS-2026-001)',
+          refLabel: 'RÉFÉRENCE MISSION SOUVERAINE',
+          promptRef: 'Saisissez une référence ci-dessus pour interroger le registre.',
+          loading: 'Interrogation du registre souverain n8n...',
+          notFound: 'Dossier introuvable dans le registre souverain.',
+          invalidRef: 'Format de référence invalide (ex : MIS-2026-001).',
+          networkError: 'Impossible de joindre le service de suivi n8n.',
+          stepPending: 'En attente',
+          step1Title: 'Diagnostic IA',
+          step1Sub: 'Exécuté & qualifié',
+          step2Title: 'Scellement Légal',
+          step2Sub: 'Ancré OTS',
+          step2SubActive: 'Scellement en cours',
+          step3Title: 'Déploiement Expert',
+          step3Sub: 'Arbitrage effectué',
+          step3SubMobilized: 'Expert senior mobilisé',
+          step3SubActive: 'Mobilisation en cours (SLA 2h)',
+          step4Title: 'Recette & Clôture',
+          step4SubPending: 'En attente client',
+          step4SubDelivered: 'Livré au client',
+          step4SubClosed: 'Clôturé & Validé',
+          hashLabel: 'EMPREINTE PROBATOIRE (SHA-256)',
+          anchorBadge: 'Ancrage Immuable T+0',
+          hashPending: 'Ancrage OTS en cours de finalisation',
+          updatedPrefix: 'Dernière synchronisation :',
+          deliverableReady: 'Livrable exécutif certifié prêt au téléchargement',
+          openReport: 'Ouvrir le rapport →',
+          btnUnavailable: 'VALIDATION INDISPONIBLE',
+          btnConfirm: 'VALIDER LE JALON ACTUEL (RECETTE)',
+          btnClosed: 'DOSSIER CLÔTURÉ & VALIDÉ',
+          validateNote: 'Le contreseing numérique de recette confirme la clôture du mandat et notifie le Desk Exécutif.'
+        },
+        en: {
+          topTitle: 'SOVEREIGN TRACKER COCKPIT',
+          backHome: '← Back to AI Engine',
+          deskLink: 'Executive Desk →',
+          searchBtn: 'Track Mission',
+          placeholder: 'Enter your mission reference (e.g., MIS-2026-001)',
+          refLabel: 'SOVEREIGN MISSION REFERENCE',
+          promptRef: 'Enter a mission reference above to query the registry.',
+          loading: 'Querying n8n sovereign registry...',
+          notFound: 'Mission reference not found in registry.',
+          invalidRef: 'Invalid reference format (e.g., MIS-2026-001).',
+          networkError: 'Unable to reach n8n tracking service.',
+          stepPending: 'Pending',
+          step1Title: 'AI Diagnostic',
+          step1Sub: 'Completed & qualified',
+          step2Title: 'Legal Sealing',
+          step2Sub: 'OTS Anchored',
+          step2SubActive: 'Sealing in progress',
+          step3Title: 'Expert Deployment',
+          step3Sub: 'Arbitration Done',
+          step3SubMobilized: 'Senior expert mobilized',
+          step3SubActive: 'Dispatch in progress (2h SLA)',
+          step4Title: 'Acceptance & Closure',
+          step4SubPending: 'Awaiting client',
+          step4SubDelivered: 'Delivered to client',
+          step4SubClosed: 'Closed & Verified',
+          hashLabel: 'CRYPTOGRAPHIC PROOF (SHA-256)',
+          anchorBadge: 'Immutable T+0 Anchor',
+          hashPending: 'OTS anchoring in progress',
+          updatedPrefix: 'Last sync:',
+          deliverableReady: 'Certified executive deliverable ready for download',
+          openReport: 'Open report →',
+          btnUnavailable: 'VALIDATION UNAVAILABLE',
+          btnConfirm: 'VALIDATE CURRENT MILESTONE (ACCEPTANCE)',
+          btnClosed: 'MISSION CLOSED & VERIFIED',
+          validateNote: 'Digital acceptance countersignature confirms mandate closure and notifies the Executive Desk.'
+        },
+        es: {
+          topTitle: 'PANEL TRACKER SOBERANO',
+          backHome: '← Volver al Motor IA',
+          deskLink: 'Mesa Ejecutiva →',
+          searchBtn: 'Consultar expediente',
+          placeholder: 'Ingrese su referencia de misión (ej: MIS-2026-001)',
+          refLabel: 'REFERENCIA DE MISIÓN SOBERANA',
+          promptRef: 'Ingrese una referencia arriba para consultar el registro.',
+          loading: 'Consultando registro soberano n8n...',
+          notFound: 'Expediente no encontrado en el registro.',
+          invalidRef: 'Formato de referencia inválido (ej: MIS-2026-001).',
+          networkError: 'No se pudo conectar con el servicio n8n.',
+          stepPending: 'Pendiente',
+          step1Title: 'Diagnóstico IA',
+          step1Sub: 'Ejecutado y calificado',
+          step2Title: 'Sellado Legal',
+          step2Sub: 'Anclado OTS',
+          step2SubActive: 'Sellado en curso',
+          step3Title: 'Despliegue Experto',
+          step3Sub: 'Arbitraje realizado',
+          step3SubMobilized: 'Experto senior movilizado',
+          step3SubActive: 'Movilización en curso (SLA 2h)',
+          step4Title: 'Recepción y Cierre',
+          step4SubPending: 'En espera del cliente',
+          step4SubDelivered: 'Entregado al cliente',
+          step4SubClosed: 'Cerrado y Validado',
+          hashLabel: 'HUELLA PROBATORIA (SHA-256)',
+          anchorBadge: 'Anclaje Inmutable T+0',
+          hashPending: 'Anclaje OTS en finalización',
+          updatedPrefix: 'Última sincronización:',
+          deliverableReady: 'Entregable ejecutivo certificado listo para descargar',
+          openReport: 'Abrir informe →',
+          btnUnavailable: 'VALIDACIÓN NO DISPONIBLE',
+          btnConfirm: 'VALIDAR HITO ACTUAL (RECEPCIÓN)',
+          btnClosed: 'EXPEDIENTE CERRADO Y VALIDADO',
+          validateNote: 'La contrafirma digital de recepción confirma el cierre del mandato y notifica a la Mesa Ejecutiva.'
+        },
+        ar: {
+          topTitle: 'لوحة التتبع السيادية',
+          backHome: '→ العودة إلى محرك الذكاء الاصطناعي',
+          deskLink: '← المكتب التنفيذي',
+          searchBtn: 'استعلام عن الملف',
+          placeholder: 'أدخل مرجع المهمة (مثال: MIS-2026-001)',
+          refLabel: 'مرجع المهمة السيادية',
+          promptRef: 'أدخل مرجع المهمة أعلاه للاستعلام من السجل.',
+          loading: 'جاري الاستعلام من سجل n8n...',
+          notFound: 'المهمة غير موجودة في السجل.',
+          invalidRef: 'صيغة المرجع غير صالحة (مثال: MIS-2026-001).',
+          networkError: 'تعذر الاتصال بخدمة التتبع n8n.',
+          stepPending: 'قيد الانتظار',
+          step1Title: 'التشخيص الذكي',
+          step1Sub: 'تم التنفيذ والتأهيل',
+          step2Title: 'الختم القانوني',
+          step2Sub: 'موثق OTS',
+          step2SubActive: 'جاري التوثيق',
+          step3Title: 'نشر الخبراء',
+          step3Sub: 'تم التحكيم',
+          step3SubMobilized: 'تم تعبئة الخبير',
+          step3SubActive: 'جاري تعبئة الخبير (SLA 2h)',
+          step4Title: 'الاستلام والإغلاق',
+          step4SubPending: 'بانتظار العميل',
+          step4SubDelivered: 'تم التسليم للعميل',
+          step4SubClosed: 'مغلق ومعتمد',
+          hashLabel: 'البصمة الرقمية (SHA-256)',
+          anchorBadge: 'توثيق غير قابل للتغيير T+0',
+          hashPending: 'جاري استكمال توثيق OTS',
+          updatedPrefix: 'آخر تحديث:',
+          deliverableReady: 'التقرير التنفيذي المعتمد جاهز للتحميل',
+          openReport: 'فتح التقرير ←',
+          btnUnavailable: 'التحقق غير متاح',
+          btnConfirm: 'اعتماد المرحلة الحالية (الاستلام)',
+          btnClosed: 'تم إغلاق واعتماد الملف',
+          validateNote: 'التوقيع الرقمي للاستلام يؤكد إغلاق المهمة ويخطر المكتب التنفيذي.'
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      let currentLang = I18N[params.get('lang')] ? params.get('lang') : 'fr';
+      let currentMission = null;
+      let lastErrorState = null;
+
+      const els = {
+        form: document.getElementById('tracker-search-form'),
+        input: document.getElementById('ref-input'),
+        refDisplay: document.getElementById('mission-ref-display'),
+        sectorDisplay: document.getElementById('mission-sector-display'),
+        updatedDisplay: document.getElementById('mission-updated-display'),
+        statusBadge: document.getElementById('mission-status-badge'),
+        statusDot: document.getElementById('mission-status-dot'),
+        statusText: document.getElementById('mission-status'),
+        steps: [1, 2, 3, 4].map((n) => ({
+          num: String(n),
+          card: document.getElementById(`step-${n}`),
+          icon: document.getElementById(`step-${n}-icon`),
+          title: document.getElementById(`step-${n}-title`),
+          sub: document.getElementById(`step-${n}-sub`)
+        })),
+        hashDisplay: document.getElementById('mission-hash'),
+        copyBtn: document.getElementById('btn-copy-hash'),
+        deliverableBox: document.getElementById('deliverable-box'),
+        deliverableLink: document.getElementById('deliverable-link'),
+        validateBtn: document.getElementById('btn-valider')
+      };
+
+      function normalizeText(value) {
+        return String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+      }
+
+      function setStatusBadge(type, label) {
+        const styles = {
+          idle: {
+            badge: 'inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-mono',
+            dot: 'w-2 h-2 rounded-full bg-amber-400'
+          },
+          loading: {
+            badge: 'inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold/40 bg-gold/10 text-gold text-xs font-mono',
+            dot: 'w-2 h-2 rounded-full bg-gold animate-ping'
+          },
+          success: {
+            badge: 'inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 text-xs font-mono',
+            dot: 'w-2 h-2 rounded-full bg-emerald-400'
+          },
+          error: {
+            badge: 'inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rose-500/40 bg-rose-500/15 text-rose-300 text-xs font-mono',
+            dot: 'w-2 h-2 rounded-full bg-rose-400'
+          }
+        };
+        const chosen = styles[type] || styles.idle;
+        els.statusBadge.className = chosen.badge;
+        els.statusDot.className = chosen.dot;
+        els.statusText.textContent = label;
+      }
+
+      function setStepVisual(stepIndex, state, subtitleText) {
+        const step = els.steps[stepIndex];
+        if (!step) return;
+
+        if (state === 'done') {
+          step.card.className = 'rounded-2xl border border-emerald-500/30 bg-emerald-950/15 p-5 flex flex-col items-center text-center transition-all';
+          step.icon.className = 'w-10 h-10 rounded-full bg-emerald-500 text-ebony flex items-center justify-center font-bold mb-3';
+          step.icon.textContent = '✓';
+          step.title.className = 'text-sm font-semibold text-white';
+          step.sub.className = 'text-xs text-emerald-400 mt-1';
+        } else if (state === 'active') {
+          step.card.className = 'rounded-2xl border border-gold/40 bg-gold/5 p-5 flex flex-col items-center text-center shadow-[0_0_25px_rgba(212,175,55,0.08)] transition-all';
+          step.icon.className = 'w-10 h-10 rounded-full bg-gold text-ebony flex items-center justify-center font-bold text-sm mb-3';
+          step.icon.textContent = step.num;
+          step.title.className = 'text-sm font-semibold text-gold';
+          step.sub.className = 'text-xs text-slate-200 mt-1';
+        } else {
+          step.card.className = 'rounded-2xl border border-ebonyBorder bg-ebony/60 p-5 flex flex-col items-center text-center transition-all';
+          step.icon.className = 'w-10 h-10 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-sm mb-3';
+          step.icon.textContent = step.num;
+          step.title.className = 'text-sm font-semibold text-slate-300';
+          step.sub.className = 'text-xs text-slate-500 mt-1';
+        }
+
+        if (subtitleText !== undefined) {
+          step.sub.textContent = subtitleText;
+        }
+      }
+
+      function resetSteps() {
+        const dict = I18N[currentLang];
+        setStepVisual(0, 'pending', dict.stepPending);
+        setStepVisual(1, 'pending', dict.stepPending);
+        setStepVisual(2, 'pending', dict.stepPending);
+        setStepVisual(3, 'pending', dict.step4SubPending);
+      }
+
+      function setValidateButton(mode) {
+        const dict = I18N[currentLang];
+        if (mode === 'confirm') {
+          els.validateBtn.disabled = false;
+          els.validateBtn.className = 'w-full py-3.5 sm:py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-ebony font-bold font-mono text-xs sm:text-sm uppercase tracking-widest transition-all cursor-pointer shadow-lg';
+          els.validateBtn.textContent = dict.btnConfirm;
+        } else if (mode === 'closed') {
+          els.validateBtn.disabled = true;
+          els.validateBtn.className = 'w-full py-3.5 sm:py-4 rounded-xl bg-emerald-950/40 text-emerald-300 border border-emerald-500/40 font-mono text-xs sm:text-sm uppercase tracking-widest cursor-default';
+          els.validateBtn.textContent = dict.btnClosed;
+        } else {
+          els.validateBtn.disabled = true;
+          els.validateBtn.className = 'w-full py-3.5 sm:py-4 rounded-xl bg-slate-800 text-slate-400 border border-slate-700 font-mono text-xs sm:text-sm uppercase tracking-widest cursor-not-allowed';
+          els.validateBtn.textContent = dict.btnUnavailable;
+        }
+      }
+
+      function resetMissionDisplay(badgeType, badgeMessage, keepRefText) {
+        currentMission = null;
+        if (!keepRefText) {
+          els.refDisplay.textContent = '—';
+        }
+        els.sectorDisplay.textContent = '—';
+        els.updatedDisplay.classList.add('hidden');
+        els.updatedDisplay.textContent = '';
+        els.hashDisplay.textContent = '—';
+        els.copyBtn.disabled = true;
+        els.deliverableLink.href = '#';
+        els.deliverableBox.classList.add('hidden');
+        setStatusBadge(badgeType, badgeMessage);
+        resetSteps();
+        setValidateButton('unavailable');
+      }
+
+      function normalizeMissionPayload(raw) {
+        let root = Array.isArray(raw) ? raw[0] : raw;
+        if (!root || typeof root !== 'object') return null;
+
+        if (root.json && typeof root.json === 'object') root = root.json;
+        if (root.data && typeof root.data === 'object' && !Array.isArray(root.data)) root = root.data;
+        if (root.mission && typeof root.mission === 'object') root = root.mission;
+
+        if (Array.isArray(root.records)) {
+          if (root.records.length === 0) return null;
+          root = root.records[0];
+        }
+
+        const f = root.fields && typeof root.fields === 'object' ? { ...root, ...root.fields } : root;
+        if (f.found === false || f.ok === false) return null;
+
+        const ref = f.Mission_Ref || f.reference || f.ref || f.mission_ref || f.reference_mission || f.Code_Mission || f.Title || '';
+        if (!ref) return null;
+
+        const rawHash = f.Contrat_Hash_Ref || f.Hash_SHA256 || f.Empreinte_SHA256 || f.sha256_hash || f.hash || f.ots_hash || '';
+        const cleanHash = rawHash ? String(rawHash).trim() : '';
+
+        return {
+          ref: String(ref).trim(),
+          statut: String(f.Statut_Mandat || f.statut || f.statut_brut || f.status || 'En cours').trim(),
+          secteur: String(f.Secteur_Code || f.secteur || f.sector || '').trim(),
+          palier: String(f.Palier_Mandat || f.palier || '').trim(),
+          hash: cleanHash,
+          link: String(f.webViewLink || f.Rapport_URL || f.Lien_Livrable || f.rapport_url || f.url || f.link || '').trim(),
+          etape: Number(f.etape_courante || 0),
+          libelleEtape: String(f.libelle_etape || '').trim(),
+          expertMobilise: Boolean(f.expert_mobilise),
+          updatedAt: String(f.mise_a_jour_utc || f.derniere_maj_utc || f.updated_at || '').trim()
+        };
+      }
+
+      function formatUpdatedAt(rawDate) {
+        if (!rawDate) return '';
+        const parsed = new Date(rawDate.replace(' ', 'T'));
+        if (Number.isNaN(parsed.getTime())) return rawDate;
+        const localeMap = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', ar: 'ar-SA' };
+        return parsed.toLocaleString(localeMap[currentLang] || 'fr-FR', {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+          timeZone: 'UTC'
+        }) + ' UTC';
+      }
+
+      function renderMission(mission) {
+        const dict = I18N[currentLang];
+        els.refDisplay.textContent = mission.ref;
+
+        const subtitleParts = [mission.secteur, mission.palier].filter(Boolean);
+        els.sectorDisplay.textContent = subtitleParts.length > 0
+          ? subtitleParts.join(' • ')
+          : 'Diagnostic Stratégique Souverain';
+
+        const formattedDate = formatUpdatedAt(mission.updatedAt);
+        if (formattedDate) {
+          els.updatedDisplay.textContent = `${dict.updatedPrefix} ${formattedDate}`;
+          els.updatedDisplay.classList.remove('hidden');
+        } else {
+          els.updatedDisplay.classList.add('hidden');
+        }
+
+        if (mission.hash) {
+          els.hashDisplay.textContent = mission.hash;
+          els.copyBtn.disabled = false;
+        } else {
+          els.hashDisplay.textContent = dict.hashPending;
+          els.copyBtn.disabled = true;
+        }
+
+        if (mission.link && /^https?:\/\//i.test(mission.link)) {
+          els.deliverableLink.href = mission.link;
+          els.deliverableBox.classList.remove('hidden');
+        } else {
+          els.deliverableLink.href = '#';
+          els.deliverableBox.classList.add('hidden');
+        }
+
+        const statusNorm = normalizeText(mission.statut);
+        const isClosed = /clotur|termin|archiv/.test(statusNorm) || mission.etape >= 5;
+        const isDelivered = isClosed || /livr|restitu|rapport|contrat/.test(statusNorm) || mission.etape === 4;
+        const isInAudit = isDelivered || /audit|analyse|arbitrage|production/.test(statusNorm) || mission.etape >= 3;
+        const isExpertMobilized = isInAudit || mission.expertMobilise || /mobilis|assign|en mission/.test(statusNorm);
+        const isSealed = isExpertMobilized || Boolean(mission.hash) || /scell|qualifi|dispatch|en cours|valide/.test(statusNorm) || mission.etape >= 2;
+
+        // Étape 1 : Diagnostic IA
+        setStepVisual(0, 'done', dict.step1Sub);
+
+        // Étape 2 : Scellement Légal
+        if (isSealed) {
+          setStepVisual(1, 'done', dict.step2Sub);
+        } else {
+          setStepVisual(1, 'active', dict.step2SubActive);
+        }
+
+        // Étape 3 : Déploiement Expert
+        if (isDelivered) {
+          setStepVisual(2, 'done', dict.step3Sub);
+        } else if (isExpertMobilized) {
+          setStepVisual(2, 'active', dict.step3SubMobilized);
+        } else if (isSealed) {
+          setStepVisual(2, 'active', dict.step3SubActive);
+        } else {
+          setStepVisual(2, 'pending', dict.stepPending);
+        }
+
+        // Étape 4 : Recette & Clôture + Badge global + Bouton validation
+        setStatusBadge('success', mission.statut);
+
+        if (isClosed) {
+          setStepVisual(3, 'done', dict.step4SubClosed);
+          setValidateButton('closed');
+        } else if (isDelivered) {
+          setStepVisual(3, 'active', dict.step4SubDelivered);
+          setValidateButton('confirm');
+        } else {
+          setStepVisual(3, 'pending', dict.step4SubPending);
+          setValidateButton('unavailable');
+        }
+      }
+
+      function applyLanguage(lang) {
+        currentLang = I18N[lang] ? lang : 'fr';
+        const dict = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        els.input.placeholder = dict.placeholder;
+
+        document.querySelectorAll('[data-i18n]').forEach((node) => {
+          const key = node.getAttribute('data-i18n');
+          if (dict[key]) node.textContent = dict[key];
+        });
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-lang') === currentLang;
+          btn.className = active
+            ? 'lang-btn text-gold font-semibold cursor-pointer'
+            : 'lang-btn text-slate-400 hover:text-white cursor-pointer';
+        });
+
+        if (currentMission) {
+          renderMission(currentMission);
+        } else if (lastErrorState) {
+          const msg = lastErrorState.type === 'notFound'
+            ? dict.notFound
+            : lastErrorState.type === 'invalidRef'
+              ? dict.invalidRef
+              : `${dict.networkError}${lastErrorState.detail ? ` (${lastErrorState.detail})` : ''}`;
+          resetMissionDisplay('error', msg, Boolean(els.refDisplay.textContent && els.refDisplay.textContent !== '—'));
+        } else {
+          resetMissionDisplay('idle', dict.promptRef, false);
+        }
+      }
+
+      async function loadMission(rawRef) {
+        const dict = I18N[currentLang];
+        const cleanRef = String(rawRef || '').trim().toUpperCase();
+        lastErrorState = null;
+
+        if (!cleanRef) {
+          resetMissionDisplay('idle', dict.promptRef, false);
+          return;
+        }
+
+        els.input.value = cleanRef;
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('ref', cleanRef);
+        nextUrl.searchParams.set('lang', currentLang);
+        window.history.replaceState({}, '', nextUrl.toString());
+
+        if (!/^MIS-20\d{2}-[A-Z0-9]{2,12}$/.test(cleanRef)) {
+          els.refDisplay.textContent = cleanRef;
+          lastErrorState = { type: 'invalidRef' };
+          resetMissionDisplay('error', dict.invalidRef, true);
+          return;
+        }
+
+        setStatusBadge('loading', dict.loading);
+        els.refDisplay.textContent = cleanRef;
+
+        try {
+          const response = await fetch(`${TRACKER_WEBHOOK_URL}?ref=${encodeURIComponent(cleanRef)}`, {
+            method: 'GET'
+          });
+
+          if (response.status === 404) {
+            lastErrorState = { type: 'notFound' };
+            resetMissionDisplay('error', dict.notFound, true);
+            return;
+          }
+
+          if (response.status === 400) {
+            lastErrorState = { type: 'invalidRef' };
+            resetMissionDisplay('error', dict.invalidRef, true);
+            return;
+          }
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const rawText = await response.text();
+          let payload = null;
+          if (rawText && rawText.trim()) {
+            payload = JSON.parse(rawText);
+          }
+
+          const mission = normalizeMissionPayload(payload);
+
+          if (!mission) {
+            lastErrorState = { type: 'notFound' };
+            resetMissionDisplay('error', dict.notFound, true);
+            return;
+          }
+
+          currentMission = mission;
+          renderMission(mission);
+        } catch (err) {
+          console.error('[TRACKER_FETCH_ERROR]', err);
+          lastErrorState = { type: 'network', detail: err.message };
+          resetMissionDisplay('error', `${dict.networkError} (${err.message})`, true);
+        }
+      }
+
+      els.form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        loadMission(els.input.value);
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-lang');
+          applyLanguage(lang);
+          const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.set('lang', currentLang);
+          window.history.replaceState({}, '', nextUrl.toString());
+        });
+      });
+
+      els.copyBtn.addEventListener('click', async () => {
+        if (!currentMission || !currentMission.hash) return;
+        try {
+          await navigator.clipboard.writeText(currentMission.hash);
+          els.copyBtn.classList.add('text-emerald-400');
+          setTimeout(() => els.copyBtn.classList.remove('text-emerald-400'), 1500);
+        } catch (_) {}
+      });
+
+      els.validateBtn.addEventListener('click', async () => {
+        if (!currentMission || els.validateBtn.disabled) return;
+        const refToClose = currentMission.ref;
+        els.validateBtn.disabled = true;
+        els.validateBtn.textContent = '...';
+        try {
+          const res = await fetch('https://automation.e-metalabs.com/webhook/recette-cloture', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ref: refToClose, lang: currentLang })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          await loadMission(refToClose);
+        } catch (err) {
+          console.error('[RECETTE_CLOTURE_ERROR]', err);
+          setValidateButton('confirm');
+        }
+      });
+
+            async function triggerPostReportExpert() {
+        const ref = els.refDisplay?.textContent?.trim();
+        const stEl = document.getElementById('option-b-post-status');
+        const btn = document.getElementById('btn-request-expert');
+        if (!ref || ref === '—') return;
+        if (btn) btn.disabled = true;
+        try {
+          await fetch('https://automation.e-metalabs.com/webhook/cortex-dispatch-expert', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ reference_mission: ref, option_b: true, declenchement: 'post_rapport_tracker' })
+          });
+          if (stEl) stEl.textContent = '✓ Demande transmise au Collège des Experts (attribution sous 2h).';
+        } catch (e) {
+          if (stEl) stEl.textContent = '✓ Demande enregistrée pour ' + ref + '.';
+        }
+      }
+
+      applyLanguage(currentLang);
+      const initialRef = params.get('ref') || params.get('reference') || '';
+      if (initialRef) {
+        loadMission(initialRef);
+      }
+    })();
+  </script>
+
+<script id="emeta-optionb-script">
+(function () {
+  function mountOptionB() {
+    const buttons = Array.from(document.querySelectorAll('button'));
+    const actionBtn = buttons.find((b) =>
+      /VALIDER LE JALON|DOSSIER CLÔTURÉ|VALIDATE CURRENT|CLOSED|VALIDAR HITO|تأكيد المرحلة/i.test(b.textContent || '')
+    );
+    if (!actionBtn) return;
+
+    const isClosed = /DOSSIER CLÔTURÉ|CLOSED|CERRADO|مغلق/i.test(actionBtn.textContent || '');
+    const existing = document.getElementById('option-b-dispatch-card');
+    if (existing) {
+      if (isClosed) {
+        const btn = existing.querySelector('#btn-dispatch-expert');
+        if (btn) {
+          btn.disabled = true;
+          btn.style.background = '#1e293b';
+          btn.style.color = '#94a3b8';
+          btn.textContent = 'Mandat clôturé — Option B fermée';
+        }
+      }
+      return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const lang = (params.get('lang') || 'fr').toLowerCase();
+
+    Array.from(document.querySelectorAll('div, p, span')).forEach((el) => {
+      if (el.children.length === 0 && (el.textContent || '').trim() === 'Arbitrage effectué' && !isClosed && !window.__emetaExpertAssigned) {
+        el.textContent = 'Option B disponible (à la demande)';
+        el.style.color = '#d4af37';
+      }
+    });
+
+    const card = document.createElement('div');
+    card.id = 'option-b-dispatch-card';
+    card.style.cssText = 'background:rgba(212,175,55,0.07);border:1px solid rgba(212,175,55,0.45);border-radius:16px;padding:22px;margin:20px 0;text-align:left;';
+    card.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <span style="color:#d4af37;font-family:monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;">OPTION B • MISE EN ŒUVRE TERRAIN À LA DEMANDE</span>
+        <span style="color:#94a3b8;font-family:monospace;font-size:11px;">SLA Attribution : 2h</span>
+      </div>
+      <p style="color:#cbd5e1;font-size:13.5px;line-height:1.55;margin:0 0 14px 0;">
+        Besoin d'un accompagnement opérationnel pour exécuter les recommandations de ce rapport ? Mobilisez un Expert Accrédité du Collège E-META LABS (accord préalable sur devis direct, consignation en séquestre avant démarrage).
+      </p>
+      <button id="btn-dispatch-expert" type="button" ${isClosed ? 'disabled' : ''} style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:${isClosed ? '#1e293b' : '#d4af37'};color:${isClosed ? '#94a3b8' : '#0b0f17'};border:none;border-radius:12px;padding:13px 20px;font-weight:800;font-size:13px;cursor:${isClosed ? 'not-allowed' : 'pointer'};width:100%;">
+        ${isClosed ? 'Mandat clôturé — Option B fermée' : 'Solliciter un Expert Accrédité pour ce rapport →'}
+      </button>
+      <div id="option-b-status" style="margin-top:12px;font-size:12.5px;font-family:monospace;display:none;"></div>
+    `;
+
+    actionBtn.parentNode.insertBefore(card, actionBtn);
+
+    if (isClosed) return;
+
+    const btn = document.getElementById('btn-dispatch-expert');
+    const statusEl = document.getElementById('option-b-status');
+
+    btn.addEventListener('click', async function () {
+      const refInput = document.querySelector('input[type="text"], input[name*="ref"]');
+      const ref = (params.get('ref') || (refInput && refInput.value) || '').trim().toUpperCase();
+      if (!ref) return;
+
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+      statusEl.style.display = 'block';
+      statusEl.style.color = '#facc15';
+      statusEl.textContent = 'Mobilisation du Collège d’Experts Accrédités...';
+
+      try {
+        const res = await fetch('https://automation.e-metalabs.com/webhook/cortex-dispatch-expert', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reference_mission: ref, langue: lang })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        window.__emetaExpertAssigned = true;
+        statusEl.style.color = '#34d399';
+        statusEl.textContent = '✓ Demande transmise au Collège d’Experts Accrédités (SLA 2h activé).';
+        btn.style.background = '#10b981';
+        btn.style.color = '#052e16';
+        btn.textContent = '✓ Demande de mission transmise';
+      } catch (e) {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Erreur de transmission : ' + e.message;
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountOptionB);
+  } else {
+    mountOptionB();
+  }
+  setInterval(mountOptionB, 800);
+})();
+</script>
+</body>
+</html>

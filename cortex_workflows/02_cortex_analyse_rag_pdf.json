@@ -1,0 +1,442 @@
+{
+    "name":  "02 - CORTEX Analyse RAG PDF",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "httpMethod":  "POST",
+                                         "path":  "cortex-analyse-rag-pdf",
+                                         "authentication":  "headerAuth",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "a08038a6-db91-45ff-a17d-e86dc193ebed",
+                      "name":  "Webhook Analyse",
+                      "type":  "n8n-nodes-base.webhook",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -1424,
+                                       128
+                                   ],
+                      "webhookId":  "cortex-analyse-rag-pdf",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "return [{ json: { urls: { nocodb_base: \u0027https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if\u0027, desk_portal: \u0027https://desk.e-metalabs.com\u0027, whatsapp_api: \u0027https://graph.facebook.com/v20.0\u0027, pdf_engine: \u0027http://pdf_engine:5000/generate-pdf\u0027 }, tables: { missions: \u0027mv1cb6xm00g6rf5\u0027, experts: \u0027m4705kfa0sqavqb\u0027, claims: \u0027cortex_mission_claims\u0027 }, sla: { delai_expiration_heures: 2, secret_signature: null }, mission: $input.first().json } }];"
+                                     },
+                      "id":  "82c7315e-6f23-4923-8b78-4d7d72249cb1",
+                      "name":  "Initialisation standardisée",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -1248,
+                                       128
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "=https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "sendHeaders":  true,
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "Content-Type",
+                                                                                         "value":  "application/json"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{\n  {\n    model: \"models/gemini-embedding-001\",\n    content: {\n      parts: [\n        {\n          text: $json.texte_embedding || $json.mission_contexte || $json.problematique || \"Diagnostic stratégique e-META LABS\"\n        }\n      ]\n    },\n    outputDimensionality: 768\n  }\n}}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "eff7f148-bc89-4ec4-9517-79aec403d8ec",
+                      "name":  "Embedding Gemini",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       -1104,
+                                       128
+                                   ],
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "Z8VXGCfru16faWm9",
+                                                                 "name":  "Header Auth account"
+                                                             }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "http://qdrant:6333/collections/e_meta_archives_768/points/search",
+                                         "sendHeaders":  true,
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "Content-Type",
+                                                                                         "value":  "application/json"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{ { vector: $json.embedding.values, limit: 8, with_payload: true, score_threshold: 0.35 } }}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "6b460a9c-30e8-4b40-8271-f6f4bd5357e8",
+                      "name":  "Recherche vectorielle Qdrant",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       -944,
+                                       128
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "try {\n  const rows = $input.all();\n  const mission = $(\u0027Initialisation standardisée\u0027).first().json.mission.body || $(\u0027Initialisation standardisée\u0027).first().json.mission;\n  const contexts = rows\n    .flatMap((row) =\u003e row.json.result || [])\n    .map((hit, index) =\u003e `Source ${index + 1} (score ${hit.score}): ${JSON.stringify(hit.payload || {})}`)\n    .join(\u0027\\n\u0027);\n\n  const norm = (v) =\u003e String(v || \u0027\u0027).normalize(\u0027NFD\u0027).replace(/[\\u0300-\\u036f]/g, \u0027\u0027).toLowerCase().trim();\n  const palierRaw = String(mission.palier_mandat || mission.palier || \u0027Palier_2_Certifie\u0027).trim();\n  const pNorm = norm(palierRaw);\n  const langue = norm(mission.langue || mission.langue_dossier || \u0027fr\u0027) || \u0027fr\u0027;\n\n  const rawOptB = mission.option_b_detectee ?? mission.option_b;\n  const explicitOptionB = rawOptB === true || /^(true|1|oui|yes)$/i.test(String(rawOptB || \u0027\u0027).trim());\n  const isPalier1 = /decouver|palier_1|option a|p1/.test(pNorm);\n  const isPalier3 = /chambre|palier_3|option c|p3|souverain/.test(pNorm);\n\n  // Palier 3 inclut systématiquement un Associé / Expert Senior (Option B)\n  const optionB = isPalier3 || explicitOptionB || /option\\s*b|arbitrage\\s*terrain|expert\\s*terrain/i.test(`${mission.action || \u0027\u0027} ${mission.mission_contexte || \u0027\u0027} ${mission.message || \u0027\u0027}`);\n\n  let chapters = [];\n  let tierDirective = \u0027\u0027;\n\n  if (isPalier1) {\n    chapters = [\n      \u0027Synthèse de la situation décrite\u0027,\n      \u0027Top 3 failles et points de vigilance prioritaires\u0027,\n      \u0027Score de maturité sectorielle (/100) et justification\u0027,\n      \u0027Recommandations immédiates hiérarchisées (Horizon 15 jours)\u0027\n    ];\n    tierDirective = \u0027PALIER 01 — DIAGNOSTIC DÉCOUVERTE : Produis une note de cadrage concise, percutante et immédiatement actionnable centrée strictement sur ces 4 sections, sans modélisation financière lourde.\u0027;\n  } else if (isPalier3) {\n    chapters = [\n      \u0027Synthèse exécutive pour Comité de Direction\u0027,\n      \u0027Vision consolidée groupe, filiales et gouvernance\u0027,\n      \u0027Contexte macroéconomique, réglementaire et géopolitique\u0027,\n      \u0027Modèle opérationnel et chaîne de valeur\u0027,\n      \u0027Analyse financière consolidée et structure de capital\u0027,\n      \u0027Trésorerie, financement et covenants\u0027,\n      \u0027Arbitrages d’investissement et allocation du capital\u0027,\n      \u0027Stress-tests multi-scénarios et sensibilités\u0027,\n      \u0027Cartographie périodique des risques stratégiques et opérationnels\u0027,\n      \u0027Systèmes d’information, données et cybersécurité\u0027,\n      \u0027Feuille de route exécutive trimestrielle (30 / 60 / 90 / 180 jours)\u0027,\n      \u0027Indicateurs clés de pilotage (KPIs Comité) et annexes\u0027\n    ];\n    tierDirective = \u0027PALIER 03 — CHAMBRE EXÉCUTIVE : Produis un mémorandum de niveau Conseil d’Administration intégrant vision consolidée groupe, lecture macroéconomique/géopolitique, arbitrages d’allocation du capital et revue des risques.\u0027;\n  } else {\n    chapters = [\n      \u0027Synthèse exécutive\u0027,\u0027Périmètre et méthode\u0027,\u0027Contexte organisationnel\u0027,\u0027Gouvernance\u0027,\n      \u0027Modèle opérationnel\u0027,\u0027Marché et parties prenantes\u0027,\u0027Analyse financière\u0027,\u0027Trésorerie et financement\u0027,\n      \u0027Ressources humaines\u0027,\u0027Systèmes et données\u0027,\u0027Cybersécurité et continuité\u0027,\u0027Conformité et réglementation\u0027,\n      \u0027Risques stratégiques\u0027,\u0027Risques opérationnels\u0027,\u0027Scénarios et sensibilités\u0027,\u0027Indicateurs de performance\u0027,\n      \u0027Options d’arbitrage\u0027,\u0027Plan d’action priorisé (30 / 60 / 90 jours)\u0027,\u0027Limites et hypothèses\u0027,\u0027Sources et annexes\u0027\n    ];\n    tierDirective = \u0027PALIER 02 — MANDAT CERTIFIÉ : Produis un audit décisionnel approfondi en 20 chapitres intégrant grilles sectorielles, matrice de maturité, stress-tests financiers chiffrés et plan d’action 30/60/90 jours.\u0027;\n  }\n\n  const prompt = `Tu es analyste senior e-META LABS. Rédige un audit factuel dans la langue du dossier (${langue}), sans inventer de données. Distingue explicitement faits, hypothèses et recommandations, et signale toute information manquante.\\n\\n${tierDirective}\\n\\nStructure impérativement le rapport selon ces ${chapters.length} chapitres, dans cet ordre exact : ${chapters.map((name, index) =\u003e `${index + 1}. ${name}`).join(\u0027; \u0027)}.\\n\\nSaisine : ${JSON.stringify(mission)}\\n\\nContexte documentaire récupéré :\\n${contexts}`;\n\n  return [{\n    json: {\n      ...mission,\n      palier_mandat: palierRaw,\n      rag_context: contexts,\n      audit_prompt: prompt,\n      option_b: optionB,\n      option_b_detectee: optionB\n    }\n  }];\n} catch (err) {\n  throw new Error(`Mapping contexte RAG impossible: ${err.message}`);\n}"
+                                     },
+                      "id":  "bf87e3e5-f07b-4f59-8eb3-885b50592968",
+                      "name":  "Assembler contexte et audit 20 chapitres",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -752,
+                                       128
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  false,
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  2
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "leftValue":  "={{ $json.option_b }}",
+                                                                                   "rightValue":  true,
+                                                                                   "operator":  {
+                                                                                                    "type":  "boolean",
+                                                                                                    "operation":  "true",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "d3262294-9e16-4c66-afc8-741ae2ec1537",
+                      "name":  "Détecteur Option B",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       -528,
+                                       16
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "https://automation.e-metalabs.com/webhook/cortex-dispatch-expert",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "sendHeaders":  true,
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "Content-Type",
+                                                                                         "value":  "application/json"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{ { reference: $json.reference_mission || $json.Code_Mission, action: \u0027solliciter_arbitrage_terrain\u0027, expediteur: $json.telephone || \u0027\u0027, nom_contact: $json.nom_client || \u0027\u0027, texte_message: $json.mission_contexte || $json.message || \u0027\u0027 } }}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "9db92078-90d5-406e-98bd-3fe0b46385d5",
+                      "name":  "Relai sécurisé Option B",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       -272,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "sendHeaders":  true,
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "Content-Type",
+                                                                                         "value":  "application/json"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{\n  {\n    contents: [\n      {\n        parts: [\n          {\n            text: $json.audit_prompt || \"Génère le rapport d\u0027audit stratégique complet.\"\n          }\n        ]\n      }\n    ],\n    generationConfig: {\n      temperature: 0.2,\n      responseMimeType: \"text/plain\"\n    }\n  }\n}}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "0431ce53-e1a7-4980-991f-6a9d61022fc1",
+                      "name":  "Inférence Google Gemini",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       -416,
+                                       224
+                                   ],
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "Z8VXGCfru16faWm9",
+                                                                 "name":  "Header Auth account"
+                                                             }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "=http://browserless:3000/pdf",
+                                         "sendHeaders":  true,
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "Content-Type",
+                                                                                         "value":  "application/json"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{\n  {\n    html: \"\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027fr\u0027\u003e\u003chead\u003e\u003cmeta charset=\u0027UTF-8\u0027\u003e\u003cstyle\u003ebody{font-family:Arial,sans-serif;margin:40px;line-height:1.6;color:#1a1a1a;}h1{color:#0f2942;border-bottom:2px solid #0f2942;padding-bottom:8px;}pre{white-space:pre-wrap;font-family:inherit;}\u003c/style\u003e\u003c/head\u003e\u003cbody\u003e\u003ch1\u003eRapport d\u0027audit stratégique — e-META LABS\u003c/h1\u003e\u003cpre\u003e\" + $(\u0027Inférence Google Gemini\u0027).first().json.candidates[0].content.parts[0].text + \"\u003c/pre\u003e\u003c/body\u003e\u003c/html\u003e\",\n    options: {\n      format: \"A4\",\n      printBackground: true,\n      margin: { top: \"20mm\", right: \"15mm\", bottom: \"20mm\", left: \"15mm\" }\n    }\n  }\n}}",
+                                         "options":  {
+                                                         "response":  {
+                                                                          "response":  {
+                                                                                           "responseFormat":  "file",
+                                                                                           "outputPropertyName":  "=data"
+                                                                                       }
+                                                                      }
+                                                     }
+                                     },
+                      "id":  "ac5122fa-bfa5-4a6f-9809-eb0fadf8ba4b",
+                      "name":  "Compilation PDF vectorielle HD",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       -208,
+                                       224
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "https://automation.e-metalabs.com/webhook/cortex-desk-telegram-hitl",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "sendHeaders":  true,
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "Content-Type",
+                                                                                         "value":  "application/json"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{\n  {\n    ...$(\u0027Assembler contexte et audit 20 chapitres\u0027).first().json,\n    report_text: $(\u0027Inférence Google Gemini\u0027).first().json.candidates[0].content.parts[0].text,\n    pdf_url: $json.webViewLink || $json.url || \u0027\u0027,\n    webViewLink: $json.webViewLink || $json.url || \u0027\u0027,\n    pdf_base64: $(\u0027Encoder PDF Base64\u0027).first().json.pdf_base64,\n    telegram_chat_id: \u00278878273150\u0027\n  }\n}}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "74a00f64-4ce5-47f2-905c-4e0c95bcef97",
+                      "name":  "Transmettre au Desk HITL",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       256,
+                                       224
+                                   ],
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const buffer = await this.helpers.getBinaryDataBuffer(0, \u0027data\u0027);\nreturn [{\n  json: {\n    ...$input.first().json,\n    pdf_base64: buffer.toString(\u0027base64\u0027)\n  }\n}];"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       16,
+                                       224
+                                   ],
+                      "id":  "8faf8359-2e09-494b-a4e2-db9a8a3463aa",
+                      "name":  "Encoder PDF Base64"
+                  }
+              ],
+    "pinData":  {
+
+                },
+    "connections":  {
+                        "Webhook Analyse":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Initialisation standardisée",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "Initialisation standardisée":  {
+                                                            "main":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "Embedding Gemini",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                        },
+                        "Embedding Gemini":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "Recherche vectorielle Qdrant",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Recherche vectorielle Qdrant":  {
+                                                             "main":  [
+                                                                          [
+                                                                              {
+                                                                                  "node":  "Assembler contexte et audit 20 chapitres",
+                                                                                  "type":  "main",
+                                                                                  "index":  0
+                                                                              }
+                                                                          ]
+                                                                      ]
+                                                         },
+                        "Assembler contexte et audit 20 chapitres":  {
+                                                                         "main":  [
+                                                                                      [
+                                                                                          {
+                                                                                              "node":  "Détecteur Option B",
+                                                                                              "type":  "main",
+                                                                                              "index":  0
+                                                                                          },
+                                                                                          {
+                                                                                              "node":  "Inférence Google Gemini",
+                                                                                              "type":  "main",
+                                                                                              "index":  0
+                                                                                          }
+                                                                                      ]
+                                                                                  ]
+                                                                     },
+                        "Détecteur Option B":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Relai sécurisé Option B",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ],
+                                                                [
+
+                                                                ]
+                                                            ]
+                                               },
+                        "Inférence Google Gemini":  {
+                                                        "main":  [
+                                                                     [
+                                                                         {
+                                                                             "node":  "Compilation PDF vectorielle HD",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                    },
+                        "Compilation PDF vectorielle HD":  {
+                                                               "main":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "Encoder PDF Base64",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                           },
+                        "Encoder PDF Base64":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Transmettre au Desk HITL",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               }
+                    },
+    "active":  true,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate",
+                     "availableInMCP":  false
+                 },
+    "versionId":  "9b09fcdc-73ed-47e5-9ace-d34cc8a9a5a7",
+    "meta":  {
+                 "templateCredsSetupCompleted":  true,
+                 "instanceId":  "ea8fa31aa22966a954dc961c81514f022c83fc78d659cee5ee3c2bdbd3975381"
+             },
+    "id":  "EkhF9oCTJ9TeWXxj",
+    "tags":  [
+
+             ]
+}

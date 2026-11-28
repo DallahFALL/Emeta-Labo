@@ -1,0 +1,1008 @@
+{
+    "name":  "05 - CORTEX Dispatch Expert SLA",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "httpMethod":  "POST",
+                                         "path":  "cortex-dispatch-expert",
+                                         "authentication":  "none",
+                                         "responseMode":  "onReceived",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000001",
+                      "name":  "Webhook Dispatch",
+                      "type":  "n8n-nodes-base.webhook",
+                      "typeVersion":  2,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "webhookId":  "cortex-dispatch-expert",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "httpMethod":  "GET",
+                                         "path":  "cortex-expert-claim",
+                                         "responseMode":  "responseNode",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000002",
+                      "name":  "Webhook Réclamation Expert",
+                      "type":  "n8n-nodes-base.webhook",
+                      "typeVersion":  2,
+                      "position":  [
+                                       0,
+                                       480
+                                   ],
+                      "webhookId":  "cortex-expert-claim"
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "runOnceForAllItems",
+                                         "jsCode":  "return [{ json: { urls: { nocodb_base: \"https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if\", desk_portal: \"https://e-metalabs.com/expert.html\", whatsapp_api: \"https://graph.facebook.com/v20.0\", pdf_engine: \"http://pdf_engine:5000/generate-pdf\" }, tables: { missions: \"mv1cb6xm00g6rf5\", experts: \"mphgy69rmbhb7es\", dispatch: \"mx7qf4wk9q12dyu\", claims: \"cortex_mission_claims\" }, sla: { delai_expiration_heures: 2, secret_signature: null }, mission: $input.first().json } }];"
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000003",
+                      "name":  "Initialisation standardisée",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       240,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "runOnceForAllItems",
+                                         "jsCode":  "return [{ json: { urls: { nocodb_base: \"https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if\", desk_portal: \"https://e-metalabs.com/expert.html\", whatsapp_api: \"https://graph.facebook.com/v20.0\", pdf_engine: \"http://pdf_engine:5000/generate-pdf\" }, tables: { missions: \"mv1cb6xm00g6rf5\", experts: \"mphgy69rmbhb7es\", dispatch: \"mx7qf4wk9q12dyu\", claims: \"cortex_mission_claims\" }, sla: { delai_expiration_heures: 2, secret_signature: null }, mission: $input.first().json } }];"
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000004",
+                      "name":  "Initialisation Réclamation",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       240,
+                                       480
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "url":  "={{ $(\u0027Initialisation standardisée\u0027).first().json.urls.nocodb_base + \u0027/\u0027 + $(\u0027Initialisation standardisée\u0027).first().json.tables.experts + \u0027/records\u0027 }}",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000005",
+                      "name":  "Lire profils Desk_Experts",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       500,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "runOnceForAllItems",
+                                         "jsCode":  "const __c = (() =\u003e {\n  const sha256Js = (s) =\u003e {\n    const ascii = unescape(encodeURIComponent(String(s)));\n    const rr = (v, a) =\u003e (v \u003e\u003e\u003e a) | (v \u003c\u003c (32 - a));\n    const mw = Math.pow(2, 32);\n    let res = \"\", words = [], bitLen = ascii.length * 8;\n    let hash = [], k = [], pc = 0, comp = {};\n    for (let c = 2; pc \u003c 64; c++) {\n      if (!comp[c]) {\n        for (let i = 0; i \u003c 313; i += c) comp[i] = c;\n        hash[pc] = (Math.pow(c, 0.5) * mw) | 0;\n        k[pc++] = (Math.pow(c, 1 / 3) * mw) | 0;\n      }\n    }\n    let msg = ascii + \"\\x80\";\n    while ((msg.length % 64) - 56) msg += \"\\x00\";\n    for (let i = 0; i \u003c msg.length; i++) {\n      words[i \u003e\u003e 2] |= msg.charCodeAt(i) \u003c\u003c (((3 - i) % 4) * 8);\n    }\n    words[words.length] = (bitLen / mw) | 0;\n    words[words.length] = bitLen;\n    for (let j = 0; j \u003c words.length; ) {\n      const w = words.slice(j, (j += 16)), oh = hash;\n      hash = hash.slice(0, 8);\n      for (let i = 0; i \u003c 64; i++) {\n        const w15 = w[i - 15], w2 = w[i - 2];\n        const a = hash[0], e = hash[4];\n        const s1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);\n        const ch = (e \u0026 hash[5]) ^ (~e \u0026 hash[6]);\n        const wv = i \u003c 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 \u003e\u003e\u003e 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 \u003e\u003e\u003e 10))) | 0;\n        const t1 = hash[7] + s1 + ch + k[i] + (w[i] = wv);\n        const s0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);\n        const mj = (a \u0026 hash[1]) ^ (a \u0026 hash[2]) ^ (hash[1] \u0026 hash[2]);\n        hash = [(t1 + s0 + mj) | 0].concat(hash);\n        hash[4] = (hash[4] + t1) | 0;\n      }\n      for (let i = 0; i \u003c 8; i++) hash[i] = (hash[i] + oh[i]) | 0;\n    }\n    for (let i = 0; i \u003c 8; i++) {\n      for (let j = 3; j + 1; j--) {\n        const b = (hash[i] \u003e\u003e (j * 8)) \u0026 255;\n        res += (b \u003c 16 ? 0 : \"\") + b.toString(16);\n      }\n    }\n    return res;\n  };\n  const hex32 = () =\u003e Array.from({ length: 64 }, () =\u003e Math.floor(Math.random() * 16).toString(16)).join(\"\");\n  return { hex32, sha256: sha256Js };\n})();\n\ntry {\n  const response = $input.first().json || {};\n  const records = response.records || response.list || (Array.isArray(response) ? response : []);\n  const initRaw = $(\u0027Initialisation standardisée\u0027).first().json.mission || {};\n  const missionIn = (initRaw.body \u0026\u0026 typeof initRaw.body === \u0027object\u0027) ? initRaw.body : initRaw;\n\n  const mResp = $(\u0027Lire Contexte Mission NocoDB\u0027).first().json || {};\n  const mRec = (mResp.records || mResp.list || [])[0] || {};\n  const mf = mRec.fields || mRec;\n  const missionRecordId = Number(mRec.id || mRec.id_fields?.Id || mf.Id || 0);\n\n  const reference = String(\n    missionIn.reference_mission || missionIn.reference || missionIn.ref || mf.Mission_Ref || \u0027\u0027\n  ).trim().toUpperCase();\n\n  if (!/^MIS-\\d{4}-\\d+$/i.test(reference)) {\n    throw new Error(`Référence mission invalide (${reference || \u0027vide\u0027}).`);\n  }\n\n  const norm = (v) =\u003e String(v || \u0027\u0027).normalize(\u0027NFD\u0027).replace(/[\\u0300-\\u036f]/g, \u0027\u0027).toLowerCase().trim();\n  const toSectorCode = (s) =\u003e {\n    const n = norm(s);\n    if (/ener|mine|solair/.test(n)) return \u0027energy\u0027;\n    if (/banq|fintech|assur|monet/.test(n)) return \u0027banking\u0027;\n    if (/logist|port|supply|transport/.test(n)) return \u0027logistics\u0027;\n    if (/sant|pharma|bio/.test(n)) return \u0027health\u0027;\n    if (/telecom|cloud|cyber|infrastruct/.test(n)) return \u0027telecom\u0027;\n    if (/immob|btp|foncier|travaux/.test(n)) return \u0027property\u0027;\n    if (/industr|manufact|transfo/.test(n)) return \u0027manufacturing\u0027;\n    if (/public|parapublic|etat|ppp/.test(n)) return \u0027public\u0027;\n    if (/distrib|retail|negoce|commerc/.test(n)) return \u0027retail\u0027;\n    return \u0027agro\u0027;\n  };\n\n  const palier = String(missionIn.palier_mandat || missionIn.palier || mf.Palier_Mandat || \u0027Palier_2_Certifie\u0027).trim();\n  const targetSecteur = norm(missionIn.secteur_code || missionIn.secteur || mf.Secteur_Code || \u0027agro\u0027);\n  const targetLangue = norm(missionIn.langue || missionIn.langue_dossier || mf.Langue_Dossier || \u0027fr\u0027);\n  const missionTitle = String(missionIn.mission_nom || mf.Title || reference).trim();\n\n  // Calibration hiérarchique du grade expert selon le palier du dossier\n  let targetGrade = \u0027Senior Advisor\u0027;\n  if (/palier_3|chambre/i.test(palier)) {\n    targetGrade = \u0027Executive Fellow\u0027;\n  } else if (/palier_1|decouverte/i.test(palier)) {\n    targetGrade = \u0027Praticien Opérationnel\u0027;\n  }\n\n  const mapped = records\n    .map((row) =\u003e {\n      const f = row.fields || row;\n      const recordId = Number(row.id || row.id_fields?.Id || f.Id || f.id);\n      const emailPro = String(f.Email_Pro || f.Email || \u0027\u0027).trim().toLowerCase();\n      const sectorsRaw = Array.isArray(f.Secteurs_Clefs) ? f.Secteurs_Clefs.join(\u0027 \u0027) : String(f.Secteurs_Clefs || \u0027\u0027);\n      const langsRaw = Array.isArray(f.Langues_Travail) ? f.Langues_Travail.join(\u0027 \u0027) : String(f.Langues_Travail || \u0027fr\u0027);\n      const gradeExpert = String(f.Niveau_Accreditation || \u0027Senior Advisor\u0027).trim();\n      const slaScore = Number(f.Note_Fiabilite_SLA || 95);\n      const actives = Number(f.Missions_Actives || 0);\n      const chargeScore = Math.max(0, 100 - actives * 25);\n\n      let score = slaScore * 0.7 + chargeScore * 0.3;\n      const expertCodes = (Array.isArray(f.Secteurs_Clefs) ? f.Secteurs_Clefs : [sectorsRaw]).map(toSectorCode); if (targetSecteur \u0026\u0026 expertCodes.includes(targetSecteur)) score += 1000;\n      if (norm(gradeExpert) === norm(targetGrade)) score += 600;\n      else if (norm(gradeExpert).includes(\u0027senior\u0027)) score += 200;\n      if (targetLangue \u0026\u0026 norm(langsRaw).includes(targetLangue)) score += 150;\n\n      return {\n        ...f,\n        recordId,\n        Email_Pro: emailPro,\n        Niveau_Accreditation: gradeExpert,\n        _actives: actives,\n        _dispo: String(f.Statut_Disponibilite || \u0027Disponible\u0027),\n        _signed: f.Protocole_Signe === true || String(f.Protocole_Signe).toLowerCase() === \u0027true\u0027,\n        _score: Math.round(score * 100) / 100\n      };\n    })\n    .filter((e) =\u003e\n      Number.isSafeInteger(e.recordId) \u0026\u0026\n      /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(e.Email_Pro) \u0026\u0026\n      !/indisponible|suspendu|en_mission/i.test(e._dispo) \u0026\u0026\n      e._actives \u003c 3\n    )\n    .sort((a, b) =\u003e b._score - a._score);\n\n  // Priorité aux experts ayant signé le Protocole Cadre (repli souple si vivier en cours d\u0027accréditation)\n  const signedPool = mapped.filter((e) =\u003e e._signed);\n  const pool = signedPool.length \u003e 0 ? signedPool : mapped;\n\n  if (pool.length === 0) {\n    throw new Error(\u0027Aucun expert disponible avec Email_Pro valide dans Référentiel des Consultants Accrédités (mphgy69rmbhb7es).\u0027);\n  }\n\n  const expert1 = pool[0];\n  const expert2 = pool[1] || {\n    ...expert1,\n    _isDeskFallback: true,\n    Nom_Complet: `${expert1.Nom_Complet || \u0027Desk Exécutif\u0027} (Escalade SLA)`,\n    Email_Pro: \u0027contact@e-metalabs.com\u0027\n  };\n\n  const token = __c.hex32();\n  const token_hash = __c.sha256(token);\n  const slaMinutes = /palier_3|chambre/i.test(palier) ? 60 : 120;\n  const nowIso = new Date().toISOString();\n  const expIso = new Date(Date.now() + slaMinutes * 60 * 1000).toISOString();\n\n  const cascadeFields = {\n    Title: `${reference} — ${expert1.Nom_Complet || \u0027Expert #\u0027 + expert1.recordId}`,\n    Expert_ID: [{ id: expert1.recordId }],\n    Rang: 1,\n    Token_Acceptation: token_hash.slice(0, 32),\n    Statut_Reponse: \u0027En_Attente\u0027,\n    Timestamp_Envoi: nowIso\n  };\n  if (Number.isSafeInteger(missionRecordId) \u0026\u0026 missionRecordId \u003e 0) {\n    cascadeFields.Mission_Liee = [{ id: missionRecordId }];\n  }\n\n  return [{\n    json: {\n      ...missionIn,\n      reference_mission: reference,\n      mission_title: missionTitle,\n      palier_mandat: palier,\n      secteur_code: targetSecteur,\n      grade_requis: targetGrade,\n      expert1,\n      expert2,\n      solo_fallback_mode: pool.length === 1,\n      token,\n      token_hash,\n      sla_minutes: slaMinutes,\n      expires_at: expIso,\n      cascade_records: [{ fields: cascadeFields }]\n    }\n  }];\n} catch (err) {\n  throw new Error(`Sélection des experts impossible: ${err.message}`);\n}"
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000006",
+                      "name":  "Sélectionner profils et générer token",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       760,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "executeQuery",
+                                         "query":  "INSERT INTO cortex_mission_claims (mission_ref, expert_ref, token_hash, statut, created_at, expires_at) VALUES ($1, $2, $3, \u0027en_attente\u0027, NOW(), NOW() + INTERVAL \u00272 hours\u0027) ON CONFLICT (mission_ref) DO UPDATE SET expert_ref = EXCLUDED.expert_ref, token_hash = EXCLUDED.token_hash, statut = \u0027en_attente\u0027, created_at = NOW(), expires_at = EXCLUDED.expires_at WHERE cortex_mission_claims.statut \u003c\u003e \u0027accepte\u0027 RETURNING mission_ref, expert_ref, statut, expires_at;",
+                                         "options":  {
+                                                         "queryReplacement":  "={{ [$json.reference_mission, $json.expert1.recordId, $json.token_hash] }}"
+                                                     }
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000007",
+                      "name":  "Verrou atomique PostgreSQL",
+                      "type":  "n8n-nodes-base.postgres",
+                      "typeVersion":  2.6,
+                      "position":  [
+                                       1020,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "postgres":  {
+                                                           "id":  "yXVlE8lNk3yeKhuj",
+                                                           "name":  "Postgres e-META Production"
+                                                       }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "useDataOfInput":  1,
+                                         "mode":  "chooseBranch"
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000008",
+                      "name":  "Conserver données de dispatch",
+                      "type":  "n8n-nodes-base.merge",
+                      "typeVersion":  3.2,
+                      "position":  [
+                                       1260,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "html":  "={{ \u0027\u003cdiv style=\"background:#0a192f;color:#f8fafc;font-family:Arial,sans-serif;padding:20px 16px;border-radius:14px;width:100%;max-width:600px;box-sizing:border-box;margin:0 auto;border:1px solid #1e293b;\"\u003e\u003cdiv style=\"color:#d4af37;font-family:monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;\"\u003eE-META LABS SASU \u0026bull; DESK EX\u0026Eacute;CUTIF\u003c/div\u003e\u003ch2 style=\"color:#ffffff;font-size:19px;margin:0 0 12px 0;\"\u003eOpportunit\u0026eacute; de Mandat Option B\u003c/h2\u003e\u003cp style=\"color:#cbd5e1;font-size:14px;line-height:1.55;margin:0 0 14px 0;\"\u003eBonjour \u003cstrong\u003e\u0027 + ($json.expert1.Nom_Complet || \u0027Expert\u0027) + \u0027\u003c/strong\u003e,\u003c/p\u003e\u003cp style=\"color:#cbd5e1;font-size:13.5px;line-height:1.55;margin:0 0 16px 0;\"\u003eUne mission qualifi\u0026eacute;e (\u003cstrong\u003e\u0027 + $json.grade_requis + \u0027\u003c/strong\u003e) est disponible pour ex\u0026eacute;cution terrain :\u003c/p\u003e\u003cdiv style=\"background:#112240;border:1px solid #233554;border-radius:10px;padding:14px;margin-bottom:18px;font-size:13px;line-height:1.6;\"\u003e\u003cdiv\u003e\u003cspan style=\"color:#94a3b8;\"\u003eR\u0026eacute;f\u0026eacute;rence :\u003c/span\u003e \u003cstrong style=\"color:#d4af37;font-family:monospace;\"\u003e\u0027 + $json.reference_mission + \u0027\u003c/strong\u003e\u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:#94a3b8;\"\u003eDossier :\u003c/span\u003e \u003cstrong style=\"color:#ffffff;\"\u003e\u0027 + $json.mission_title + \u0027\u003c/strong\u003e\u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:#94a3b8;\"\u003eFen\u0026ecirc;tre SLA :\u003c/span\u003e \u003cstrong style=\"color:#34d399;\"\u003e\u0027 + $json.sla_minutes + \u0027 min\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e\u003ca href=\"https://automation.e-metalabs.com/webhook/cortex-expert-claim?token=\u0027 + $json.token + \u0027\" style=\"display:block;width:100%;max-width:100%;box-sizing:border-box;background-color:#d4af37;color:#0a192f !important;-webkit-text-fill-color:#0a192f;text-decoration:none;font-weight:800;font-family:sans-serif;font-size:13px;line-height:1.45;padding:14px 12px;border-radius:10px;text-align:center;white-space:normal;word-break:break-word;\"\u003e\u003cspan style=\"color:#0a192f !important;-webkit-text-fill-color:#0a192f;font-weight:800;\"\u003eACCEPTER \u0026amp; SCELLER LE MANDAT \u0026rarr;\u003c/span\u003e\u003c/a\u003e\u003cp style=\"color:#64748b;font-size:11.5px;line-height:1.5;margin:16px 0 0 0;\"\u003eAttribution exclusive au premier expert accr\u0026eacute;dit\u0026eacute; validant ce lien. R\u0026eacute;mun\u0026eacute;ration garantie en s\u0026eacute;questre (85 % net / 15 %).\u003c/p\u003e\u003c/div\u003e\u0027 }}",
+                                         "emailFormat":  "html",
+                                         "fromEmail":  "E-META LABS \u003ccontact@e-metalabs.com\u003e",
+                                         "subject":  "={{ \u0027Opportunité Mandat Option B — \u0027 + $json.reference_mission + \u0027 (\u0027 + $json.grade_requis + \u0027)\u0027 }}",
+                                         "toEmail":  "={{ $json.expert1.Email_Pro }}",
+                                         "options":  {
+                                                         "appendAttribution":  false
+                                                     },
+                                         "operation":  "send"
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000009",
+                      "name":  "Notifier profil expert n°1",
+                      "type":  "n8n-nodes-base.emailSend",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       1500,
+                                       0
+                                   ],
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "resume":  "timeInterval",
+                                         "amount":  2,
+                                         "unit":  "hours",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000010",
+                      "name":  "Wait SLA 2 heures",
+                      "type":  "n8n-nodes-base.wait",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       1740,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "executeQuery",
+                                         "query":  "SELECT mission_ref, expert_ref, statut, expires_at FROM cortex_mission_claims WHERE mission_ref = $1 LIMIT 1;",
+                                         "options":  {
+                                                         "queryReplacement":  "={{ [$(\u0027Conserver données de dispatch\u0027).first().json.reference_mission] }}"
+                                                     }
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000011",
+                      "name":  "Vérifier réclamation après SLA",
+                      "type":  "n8n-nodes-base.postgres",
+                      "typeVersion":  2.6,
+                      "position":  [
+                                       1980,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "postgres":  {
+                                                           "id":  "yXVlE8lNk3yeKhuj",
+                                                           "name":  "Postgres e-META Production"
+                                                       }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "runOnceForAllItems",
+                                         "jsCode":  "const claim = $input.first().json;\nconst dispatch = $(\u0027Conserver données de dispatch\u0027).first().json;\nreturn [{ json: { ...dispatch, claim_status: claim.statut || \u0027\u0027, claimed: claim.statut === \u0027reclamee\u0027 || claim.statut === \u0027réclamée\u0027 } }];"
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000012",
+                      "name":  "Décider cascade anti-ghosting",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       2220,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  2
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "leftValue":  "={{ $json.claimed }}",
+                                                                                   "rightValue":  true,
+                                                                                   "operator":  {
+                                                                                                    "type":  "boolean",
+                                                                                                    "operation":  "true",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000013",
+                      "name":  "Mission déjà réclamée ?",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       2460,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "PATCH",
+                                         "url":  "={{ $(\u0027Initialisation standardisée\u0027).first().json.urls.nocodb_base + \u0027/\u0027 + $(\u0027Initialisation standardisée\u0027).first().json.tables.experts + \u0027/records\u0027 }}",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "sendHeaders":  true,
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "Content-Type",
+                                                                                         "value":  "application/json"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{ JSON.stringify([{ id: $json.expert1.recordId, fields: { Statut_Disponibilite: \"Indisponible\" } }]) }}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000014",
+                      "name":  "Marquer profil n°1 delai_expire",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       2700,
+                                       120
+                                   ],
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "runOnceForAllItems",
+                                         "jsCode":  "const __c = (() =\u003e {\n  const sha256Js = (s) =\u003e {\n    const ascii = unescape(encodeURIComponent(String(s)));\n    const rr = (v, a) =\u003e (v \u003e\u003e\u003e a) | (v \u003c\u003c (32 - a));\n    const mw = Math.pow(2, 32);\n    let res = \"\", words = [], bitLen = ascii.length * 8;\n    let hash = [], k = [], pc = 0, comp = {};\n    for (let c = 2; pc \u003c 64; c++) {\n      if (!comp[c]) {\n        for (let i = 0; i \u003c 313; i += c) comp[i] = c;\n        hash[pc] = (Math.pow(c, 0.5) * mw) | 0;\n        k[pc++] = (Math.pow(c, 1 / 3) * mw) | 0;\n      }\n    }\n    let msg = ascii + \"\\x80\";\n    while ((msg.length % 64) - 56) msg += \"\\x00\";\n    for (let i = 0; i \u003c msg.length; i++) {\n      words[i \u003e\u003e 2] |= msg.charCodeAt(i) \u003c\u003c (((3 - i) % 4) * 8);\n    }\n    words[words.length] = (bitLen / mw) | 0;\n    words[words.length] = bitLen;\n    for (let j = 0; j \u003c words.length; ) {\n      const w = words.slice(j, (j += 16)), oh = hash;\n      hash = hash.slice(0, 8);\n      for (let i = 0; i \u003c 64; i++) {\n        const w15 = w[i - 15], w2 = w[i - 2];\n        const a = hash[0], e = hash[4];\n        const s1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);\n        const ch = (e \u0026 hash[5]) ^ (~e \u0026 hash[6]);\n        const wv = i \u003c 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 \u003e\u003e\u003e 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 \u003e\u003e\u003e 10))) | 0;\n        const t1 = hash[7] + s1 + ch + k[i] + (w[i] = wv);\n        const s0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);\n        const mj = (a \u0026 hash[1]) ^ (a \u0026 hash[2]) ^ (hash[1] \u0026 hash[2]);\n        hash = [(t1 + s0 + mj) | 0].concat(hash);\n        hash[4] = (hash[4] + t1) | 0;\n      }\n      for (let i = 0; i \u003c 8; i++) hash[i] = (hash[i] + oh[i]) | 0;\n    }\n    for (let i = 0; i \u003c 8; i++) {\n      for (let j = 3; j + 1; j--) {\n        const b = (hash[i] \u003e\u003e (j * 8)) \u0026 255;\n        res += (b \u003c 16 ? 0 : \"\") + b.toString(16);\n      }\n    }\n    return res;\n  };\n  const hex32 = () =\u003e Array.from({ length: 64 }, () =\u003e Math.floor(Math.random() * 16).toString(16)).join(\"\");\n  return { hex32, sha256: sha256Js };\n})();\nconst dispatch = $(\u0027Décider cascade anti-ghosting\u0027).first().json;\nconst token = __c.hex32(); const token_hash = __c.sha256(token);\nreturn [{ json: { ...dispatch, token, token_hash } }];"
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000015",
+                      "name":  "Préparer relais expert n°2",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       2940,
+                                       120
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "executeQuery",
+                                         "query":  "UPDATE cortex_mission_claims SET expert_ref = $2, token_hash = $3, statut = \u0027en_attente\u0027, created_at = NOW(), expires_at = NOW() + INTERVAL \u00272 hours\u0027, claimed_at = NULL WHERE mission_ref = $1 AND statut \u003c\u003e \u0027reclamee\u0027 RETURNING mission_ref, expert_ref, statut, expires_at;",
+                                         "options":  {
+                                                         "queryReplacement":  "={{ [$json.reference_mission, $json.expert2.recordId, $json.token_hash] }}"
+                                                     }
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000016",
+                      "name":  "Réassignation atomique profil n°2",
+                      "type":  "n8n-nodes-base.postgres",
+                      "typeVersion":  2.6,
+                      "position":  [
+                                       3180,
+                                       120
+                                   ],
+                      "credentials":  {
+                                          "postgres":  {
+                                                           "id":  "yXVlE8lNk3yeKhuj",
+                                                           "name":  "Postgres e-META Production"
+                                                       }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "html":  "={{ \u0027\u003cdiv style=\"background:#0a192f;color:#f8fafc;font-family:Arial,sans-serif;padding:20px 16px;border-radius:14px;width:100%;max-width:600px;box-sizing:border-box;margin:0 auto;border:1px solid #1e293b;\"\u003e\u003cdiv style=\"color:#d4af37;font-family:monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;\"\u003eE-META LABS SASU \u0026bull; DESK EX\u0026Eacute;CUTIF\u003c/div\u003e\u003ch2 style=\"color:#ffffff;font-size:19px;margin:0 0 12px 0;\"\u003eOpportunit\u0026eacute; de Mandat Option B\u003c/h2\u003e\u003cp style=\"color:#cbd5e1;font-size:14px;line-height:1.55;margin:0 0 14px 0;\"\u003eBonjour \u003cstrong\u003e\u0027 + ($json.expert2.Nom_Complet || \u0027Expert\u0027) + \u0027\u003c/strong\u003e,\u003c/p\u003e\u003cp style=\"color:#cbd5e1;font-size:13.5px;line-height:1.55;margin:0 0 16px 0;\"\u003eUne mission qualifi\u0026eacute;e (\u003cstrong\u003e\u0027 + $json.grade_requis + \u0027\u003c/strong\u003e) est disponible pour ex\u0026eacute;cution terrain :\u003c/p\u003e\u003cdiv style=\"background:#112240;border:1px solid #233554;border-radius:10px;padding:14px;margin-bottom:18px;font-size:13px;line-height:1.6;\"\u003e\u003cdiv\u003e\u003cspan style=\"color:#94a3b8;\"\u003eR\u0026eacute;f\u0026eacute;rence :\u003c/span\u003e \u003cstrong style=\"color:#d4af37;font-family:monospace;\"\u003e\u0027 + $json.reference_mission + \u0027\u003c/strong\u003e\u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:#94a3b8;\"\u003eDossier :\u003c/span\u003e \u003cstrong style=\"color:#ffffff;\"\u003e\u0027 + $json.mission_title + \u0027\u003c/strong\u003e\u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:#94a3b8;\"\u003eFen\u0026ecirc;tre SLA :\u003c/span\u003e \u003cstrong style=\"color:#34d399;\"\u003e\u0027 + $json.sla_minutes + \u0027 min\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e\u003ca href=\"https://automation.e-metalabs.com/webhook/cortex-expert-claim?token=\u0027 + $json.token + \u0027\" style=\"display:block;width:100%;max-width:100%;box-sizing:border-box;background-color:#d4af37;color:#0a192f !important;-webkit-text-fill-color:#0a192f;text-decoration:none;font-weight:800;font-family:sans-serif;font-size:13px;line-height:1.45;padding:14px 12px;border-radius:10px;text-align:center;white-space:normal;word-break:break-word;\"\u003e\u003cspan style=\"color:#0a192f !important;-webkit-text-fill-color:#0a192f;font-weight:800;\"\u003eACCEPTER \u0026amp; SCELLER LE MANDAT \u0026rarr;\u003c/span\u003e\u003c/a\u003e\u003cp style=\"color:#64748b;font-size:11.5px;line-height:1.5;margin:16px 0 0 0;\"\u003eAttribution exclusive au premier expert accr\u0026eacute;dit\u0026eacute; validant ce lien. R\u0026eacute;mun\u0026eacute;ration garantie en s\u0026eacute;questre (85 % net / 15 %).\u003c/p\u003e\u003c/div\u003e\u0027 }}",
+                                         "emailFormat":  "html",
+                                         "fromEmail":  "E-META LABS \u003ccontact@e-metalabs.com\u003e",
+                                         "subject":  "={{ \u0027[Escalade SLA] Opportunité Mandat Option B — \u0027 + $json.reference_mission + \u0027 (\u0027 + $json.grade_requis + \u0027)\u0027 }}",
+                                         "toEmail":  "={{ $json.expert2.Email_Pro }}",
+                                         "options":  {
+                                                         "appendAttribution":  false
+                                                     },
+                                         "operation":  "send"
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000017",
+                      "name":  "Notifier immédiatement profil n°2",
+                      "type":  "n8n-nodes-base.emailSend",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       3420,
+                                       120
+                                   ],
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "runOnceForAllItems",
+                                         "jsCode":  "const __c = (() =\u003e {\n  const sha256Js = (s) =\u003e {\n    const ascii = unescape(encodeURIComponent(String(s)));\n    const rr = (v, a) =\u003e (v \u003e\u003e\u003e a) | (v \u003c\u003c (32 - a));\n    const mw = Math.pow(2, 32);\n    let res = \"\", words = [], bitLen = ascii.length * 8;\n    let hash = [], k = [], pc = 0, comp = {};\n    for (let c = 2; pc \u003c 64; c++) {\n      if (!comp[c]) {\n        for (let i = 0; i \u003c 313; i += c) comp[i] = c;\n        hash[pc] = (Math.pow(c, 0.5) * mw) | 0;\n        k[pc++] = (Math.pow(c, 1 / 3) * mw) | 0;\n      }\n    }\n    let msg = ascii + \"\\x80\";\n    while ((msg.length % 64) - 56) msg += \"\\x00\";\n    for (let i = 0; i \u003c msg.length; i++) {\n      words[i \u003e\u003e 2] |= msg.charCodeAt(i) \u003c\u003c (((3 - i) % 4) * 8);\n    }\n    words[words.length] = (bitLen / mw) | 0;\n    words[words.length] = bitLen;\n    for (let j = 0; j \u003c words.length; ) {\n      const w = words.slice(j, (j += 16)), oh = hash;\n      hash = hash.slice(0, 8);\n      for (let i = 0; i \u003c 64; i++) {\n        const w15 = w[i - 15], w2 = w[i - 2];\n        const a = hash[0], e = hash[4];\n        const s1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);\n        const ch = (e \u0026 hash[5]) ^ (~e \u0026 hash[6]);\n        const wv = i \u003c 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 \u003e\u003e\u003e 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 \u003e\u003e\u003e 10))) | 0;\n        const t1 = hash[7] + s1 + ch + k[i] + (w[i] = wv);\n        const s0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);\n        const mj = (a \u0026 hash[1]) ^ (a \u0026 hash[2]) ^ (hash[1] \u0026 hash[2]);\n        hash = [(t1 + s0 + mj) | 0].concat(hash);\n        hash[4] = (hash[4] + t1) | 0;\n      }\n      for (let i = 0; i \u003c 8; i++) hash[i] = (hash[i] + oh[i]) | 0;\n    }\n    for (let i = 0; i \u003c 8; i++) {\n      for (let j = 3; j + 1; j--) {\n        const b = (hash[i] \u003e\u003e (j * 8)) \u0026 255;\n        res += (b \u003c 16 ? 0 : \"\") + b.toString(16);\n      }\n    }\n    return res;\n  };\n  const hex32 = () =\u003e Array.from({ length: 64 }, () =\u003e Math.floor(Math.random() * 16).toString(16)).join(\"\");\n  return { hex32, sha256: sha256Js };\n})();\n\nconst input = $input.first().json || {};\nconst m = input.mission || {};\nconst token = String(\n  m.query?.token ||\n  input.query?.token ||\n  m.params?.token ||\n  m.body?.token ||\n  m.token ||\n  input.token ||\n  \u0027\u0027\n).trim();\n\nif (!/^[a-f0-9]{64}$/i.test(token)) {\n  throw new Error(\u0027Token de réclamation absent ou mal formé.\u0027);\n}\n\nreturn [{ json: { token_hash: __c.sha256(token.toLowerCase()) } }];"
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000018",
+                      "name":  "Hacher le token entrant",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       500,
+                                       480
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "executeQuery",
+                                         "query":  "UPDATE cortex_mission_claims SET statut = \u0027reclamee\u0027, claimed_at = NOW() WHERE token_hash = $1 AND expires_at \u003e NOW() AND statut = \u0027en_attente\u0027 RETURNING mission_ref, expert_ref, statut, claimed_at;",
+                                         "options":  {
+                                                         "queryReplacement":  "={{ [$json.token_hash] }}"
+                                                     }
+                                     },
+                      "id":  "55000000-0000-4000-8000-000000000019",
+                      "name":  "Valider réclamation atomiquement",
+                      "type":  "n8n-nodes-base.postgres",
+                      "typeVersion":  2.6,
+                      "position":  [
+                                       760,
+                                       480
+                                   ],
+                      "credentials":  {
+                                          "postgres":  {
+                                                           "id":  "yXVlE8lNk3yeKhuj",
+                                                           "name":  "Postgres e-META Production"
+                                                       }
+                                      },
+                      "alwaysOutputData":  true
+                  },
+                  {
+                      "id":  "55000000-0000-4000-8000-000000000020",
+                      "name":  "Verrou réclamation valide ?",
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "typeValidation":  "loose",
+                                                                            "leftValue":  "",
+                                                                            "caseSensitive":  true
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "operator":  {
+                                                                                                    "operation":  "notEmpty",
+                                                                                                    "type":  "string"
+                                                                                                },
+                                                                                   "rightValue":  "",
+                                                                                   "id":  "cond-claim-ref",
+                                                                                   "leftValue":  "={{ String($json.mission_ref || \"\") }}"
+                                                                               },
+                                                                               {
+                                                                                   "operator":  {
+                                                                                                    "operation":  "equals",
+                                                                                                    "type":  "string"
+                                                                                                },
+                                                                                   "rightValue":  "reclamee",
+                                                                                   "id":  "cond-claim-statut",
+                                                                                   "leftValue":  "={{ String($json.statut || \"\") }}"
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "position":  [
+                                       1000,
+                                       480
+                                   ],
+                      "typeVersion":  2.2
+                  },
+                  {
+                      "id":  "55000000-0000-4000-8000-000000000021",
+                      "name":  "Lire Mission NocoDB",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account"
+                                                             }
+                                      },
+                      "parameters":  {
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "queryParameters":  {
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "value":  "={{ \u0027(Mission_Ref,eq,\u0027 + $(\u0027Valider réclamation atomiquement\u0027).first().json.mission_ref + \u0027)\u0027 }}",
+                                                                                        "name":  "where"
+                                                                                    },
+                                                                                    {
+                                                                                        "value":  "1",
+                                                                                        "name":  "limit"
+                                                                                    }
+                                                                                ]
+                                                             },
+                                         "method":  "GET",
+                                         "sendQuery":  true,
+                                         "url":  "https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if/mv1cb6xm00g6rf5/records"
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "position":  [
+                                       1260,
+                                       400
+                                   ],
+                      "typeVersion":  4.2
+                  },
+                  {
+                      "id":  "55000000-0000-4000-8000-000000000022",
+                      "name":  "Lire Expert NocoDB",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account"
+                                                             }
+                                      },
+                      "parameters":  {
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "queryParameters":  {
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "value":  "100",
+                                                                                        "name":  "limit"
+                                                                                    },
+                                                                                    {
+                                                                                        "value":  "0",
+                                                                                        "name":  "offset"
+                                                                                    }
+                                                                                ]
+                                                             },
+                                         "method":  "GET",
+                                         "sendQuery":  true,
+                                         "url":  "https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if/mphgy69rmbhb7es/records"
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "position":  [
+                                       1500,
+                                       400
+                                   ],
+                      "typeVersion":  4.2
+                  },
+                  {
+                      "id":  "55000000-0000-4000-8000-000000000023",
+                      "name":  "Sceller Contrat Tripartite NDA",
+                      "parameters":  {
+                                         "jsCode":  "const __c = (() =\u003e {\n  const sha256Js = (s) =\u003e {\n    const ascii = unescape(encodeURIComponent(String(s)));\n    const rr = (v, a) =\u003e (v \u003e\u003e\u003e a) | (v \u003c\u003c (32 - a));\n    const mw = Math.pow(2, 32);\n    let res = \"\", words = [], bitLen = ascii.length * 8;\n    let hash = [], k = [], pc = 0, comp = {};\n    for (let c = 2; pc \u003c 64; c++) {\n      if (!comp[c]) {\n        for (let i = 0; i \u003c 313; i += c) comp[i] = c;\n        hash[pc] = (Math.pow(c, 0.5) * mw) | 0;\n        k[pc++] = (Math.pow(c, 1 / 3) * mw) | 0;\n      }\n    }\n    let msg = ascii + \"\\x80\";\n    while ((msg.length % 64) - 56) msg += \"\\x00\";\n    for (let i = 0; i \u003c msg.length; i++) {\n      words[i \u003e\u003e 2] |= msg.charCodeAt(i) \u003c\u003c (((3 - i) % 4) * 8);\n    }\n    words[words.length] = (bitLen / mw) | 0;\n    words[words.length] = bitLen;\n    for (let j = 0; j \u003c words.length; ) {\n      const w = words.slice(j, (j += 16)), oh = hash;\n      hash = hash.slice(0, 8);\n      for (let i = 0; i \u003c 64; i++) {\n        const w15 = w[i - 15], w2 = w[i - 2];\n        const a = hash[0], e = hash[4];\n        const s1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);\n        const ch = (e \u0026 hash[5]) ^ (~e \u0026 hash[6]);\n        const wv = i \u003c 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 \u003e\u003e\u003e 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 \u003e\u003e\u003e 10))) | 0;\n        const t1 = hash[7] + s1 + ch + k[i] + (w[i] = wv);\n        const s0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);\n        const mj = (a \u0026 hash[1]) ^ (a \u0026 hash[2]) ^ (hash[1] \u0026 hash[2]);\n        hash = [(t1 + s0 + mj) | 0].concat(hash);\n        hash[4] = (hash[4] + t1) | 0;\n      }\n      for (let i = 0; i \u003c 8; i++) hash[i] = (hash[i] + oh[i]) | 0;\n    }\n    for (let i = 0; i \u003c 8; i++) {\n      for (let j = 3; j + 1; j--) {\n        const b = (hash[i] \u003e\u003e (j * 8)) \u0026 255;\n        res += (b \u003c 16 ? 0 : \"\") + b.toString(16);\n      }\n    }\n    return res;\n  };\n  const hex32 = () =\u003e Array.from({ length: 64 }, () =\u003e Math.floor(Math.random() * 16).toString(16)).join(\"\");\n  return { hex32, sha256: sha256Js };\n})();\nconst claim = $(\u0027Valider réclamation atomiquement\u0027).first().json || {};\nconst mResp = $(\u0027Lire Mission NocoDB\u0027).first().json || {};\nconst eResp = $(\u0027Lire Expert NocoDB\u0027).first().json || {};\n\nconst mRec = (mResp.records || mResp.list || [])[0] || {};\nconst mFields = mRec.fields || mRec;\nconst mId = Number(mRec.id || mRec.id_fields?.Id || mFields.Id);\n\nconst targetExpId = Number(claim.expert_ref); const eRec = (eResp.records || eResp.list || []).find((r) =\u003e Number(r.id || r.id_fields?.Id || r.fields?.Id) === targetExpId) || {};\nconst eFields = eRec.fields || eRec;\nconst eId = Number(eRec.id || eRec.id_fields?.Id || eFields.Id || claim.expert_ref);\n\nconst missionRef = String(claim.mission_ref || mFields.Mission_Ref || \u0027\u0027).trim();\nconst expertName = String(eFields.Nom_Complet || `Expert #${eId}`).trim();\nconst acceptedAt = new Date().toISOString();\n\nconst contractPayload = {\n  cadre_juridique: \u0027Protocole d’Apport d’Affaires (Août 2026) \u0026 CGV (Octobre 2026) — Cortex Billing \u0026 Escrow\u0027,\n  apporteur_tiers_sequestre: {\n    denomination: \u0027E-META LABS SASU\u0027,\n    capital: \u0027500 000 XOF\u0027,\n    siege: \u0027Face Débarcadère, Rosso, Sénégal\u0027,\n    rccm: \u0027SN STL 2026 B768\u0027,\n    ninea: \u0027012887553\u0027,\n    representant: \u0027M. Abdoulaye Fall, Président\u0027\n  },\n  partenaire_expert_independant: {\n    id: eId,\n    nom: expertName,\n    email: (eFields.Email_Pro || eFields.Email) || \u0027\u0027,\n    statut_juridique: \u0027Professionnel indépendant — contrat direct avec le Client\u0027\n  },\n  mission: {\n    reference: missionRef,\n    client_prospect: mFields.Title || missionRef,\n    palier: mFields.Palier_Mandat || \u0027Palier_2_Certifie\u0027,\n    secteur: mFields.Secteur_Code || \u0027agro\u0027,\n    empreinte_saisine_sha256: mFields.Empreinte_SHA256 || \u0027\u0027\n  },\n  clauses_imperatives: {\n    commission_apporteur_ht: \u002715 % HT (85 % Partenaire) — valable 24 mois sur contrat initial et avenants\u0027,\n    non_contournement: \u0027Pénalité forfaitaire de 5 000 EUR ou 3x la commission dissimulée\u0027,\n    confidentialite_rgpd: true,\n    droit_applicable: \u0027Droit sénégalais \u0026 Actes OHADA — Tribunal de Commerce de Dakar\u0027\n  },\n  accepte_le_utc: acceptedAt\n};\n\nconst contratHash = __c.sha256(JSON.stringify(contractPayload));\n\nconst missionPatch = Number.isSafeInteger(mId)\n  ? [{\n      id: mId,\n      fields: {\n        Statut_Mandat: \u0027Contrat_Accepte\u0027,\n        Expert_Assigne: `${expertName} (#${eId})`,\n        Contrat_Hash_Ref: contratHash\n      }\n    }]\n  : [];\n\nconst expertPatch = Number.isSafeInteger(eId)\n  ? [{ id: eId, fields: { Statut_Disponibilite: \u0027En_Mission\u0027, Missions_Actives: Number(eFields.Missions_Actives || 0) + 1 } }]\n  : [];\n\nconst htmlConfirmation = `\u003c!DOCTYPE html\u003e\u003chtml lang=\"fr\"\u003e\u003chead\u003e\u003cmeta charset=\"utf-8\"\u003e\u003ctitle\u003eMandat Accepté — ${missionRef}\u003c/title\u003e\n\u003cstyle\u003ebody{background:#0b0f17;color:#f8fafc;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px}\n.card{max-width:650px;background:#111827;border:1px solid rgba(212,175,55,.45);border-radius:20px;padding:32px}\n.badge{display:inline-block;background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.4);padding:4px 12px;border-radius:999px;font-size:12px;font-family:monospace}\nh1{font-size:21px;margin:16px 0 8px}p{color:#94a3b8;font-size:13.5px;line-height:1.6}\n.hash{background:#090d14;border:1px solid #1e293b;padding:14px;border-radius:12px;font-family:monospace;font-size:12px;color:#d4af37;word-break:break-all;margin:16px 0}\na.btn{display:inline-block;margin-top:12px;background:#d4af37;color:#0b0f17;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px;font-size:13px}\u003c/style\u003e\u003c/head\u003e\n\u003cbody\u003e\u003cdiv class=\"card\"\u003e\u003cspan class=\"badge\"\u003e✓ CONTRAT DIRECT \u0026 PROTOCOLE D\u0027APPORT SCELLÉS\u003c/span\u003e\n\u003ch1\u003eMission ${missionRef} attribuée à ${expertName}\u003c/h1\u003e\n\u003cp\u003eVotre acceptation vaut contrat de prestation directe avec le Client sous le Protocole d\u0027Apport d\u0027Affaires E-META LABS SASU (accord prealable Expert-Client sur le montant exact de la prestation Option B, dont 15 % HT de commission apporteur affaires percus par E-META LABS SASU (independant des honoraires audit Paliers 02 et 03 acquis a 100 % a E-META LABS), non-contournement 24 mois, Tribunal de Commerce de Dakar). Les fonds sont consignés en séquestre jusqu\u0027à la recette client.\u003c/p\u003e\n\u003cdiv class=\"hash\"\u003e\u003cstrong\u003eEmpreinte Contrat SHA-256 :\u003c/strong\u003e\u003cbr\u003e${contratHash}\u003cbr\u003e\u003cbr\u003e\u003cstrong\u003eHorodatage UTC :\u003c/strong\u003e ${acceptedAt}\u003c/div\u003e\n\u003ca class=\"btn\" href=\"https://e-metalabs.com/expert.html\"\u003eOuvrir le Desk Exécutif\u003c/a\u003e\u003c/div\u003e\u003c/body\u003e\u003c/html\u003e`;\n\nreturn [{\n  json: {\n    mission_ref: missionRef,\n    expert_assigne: `${expertName} (#${eId})`,\n    contrat_hash: contratHash,\n    mission_patch: missionPatch,\n    expert_patch: expertPatch,\n    html_confirmation: htmlConfirmation\n  }\n}];",
+                                         "mode":  "runOnceForAllItems"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "position":  [
+                                       1740,
+                                       400
+                                   ],
+                      "typeVersion":  2
+                  },
+                  {
+                      "id":  "55000000-0000-4000-8000-000000000024",
+                      "name":  "PATCH Mission Contrat_Accepte",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account"
+                                                             }
+                                      },
+                      "parameters":  {
+                                         "specifyBody":  "json",
+                                         "authentication":  "genericCredentialType",
+                                         "sendBody":  true,
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "method":  "PATCH",
+                                         "jsonBody":  "={{ JSON.stringify($(\u0027Sceller Contrat Tripartite NDA\u0027).first().json.mission_patch) }}",
+                                         "url":  "https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if/mv1cb6xm00g6rf5/records"
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "position":  [
+                                       1980,
+                                       400
+                                   ],
+                      "typeVersion":  4.2
+                  },
+                  {
+                      "id":  "55000000-0000-4000-8000-000000000025",
+                      "name":  "PATCH Expert En_Mission",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account"
+                                                             }
+                                      },
+                      "parameters":  {
+                                         "specifyBody":  "json",
+                                         "authentication":  "genericCredentialType",
+                                         "sendBody":  true,
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "method":  "PATCH",
+                                         "jsonBody":  "={{ JSON.stringify($(\u0027Sceller Contrat Tripartite NDA\u0027).first().json.expert_patch) }}",
+                                         "url":  "https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if/mphgy69rmbhb7es/records"
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "position":  [
+                                       2220,
+                                       400
+                                   ],
+                      "typeVersion":  4.2
+                  },
+                  {
+                      "id":  "55000000-0000-4000-8000-000000000026",
+                      "name":  "Réponse HTML Contrat Scellé",
+                      "parameters":  {
+                                         "responseBody":  "={{ $(\u0027Sceller Contrat Tripartite NDA\u0027).first().json.html_confirmation }}",
+                                         "respondWith":  "text",
+                                         "options":  {
+                                                         "responseCode":  200,
+                                                         "responseHeaders":  {
+                                                                                 "entries":  [
+                                                                                                 {
+                                                                                                     "value":  "text/html; charset=utf-8",
+                                                                                                     "name":  "Content-Type"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "value":  "no-store",
+                                                                                                     "name":  "Cache-Control"
+                                                                                                 }
+                                                                                             ]
+                                                                             }
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "position":  [
+                                       2460,
+                                       400
+                                   ],
+                      "typeVersion":  1.1
+                  },
+                  {
+                      "id":  "55000000-0000-4000-8000-000000000027",
+                      "name":  "Réponse HTML Lien Expiré",
+                      "parameters":  {
+                                         "responseBody":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\"fr\"\u003e\u003cbody style=\"background:#0b0f17;color:#f8fafc;font-family:sans-serif;padding:40px;text-align:center\"\u003e\u003ch2\u003eDélai SLA expiré ou mission déjà attribuée\u003c/h2\u003e\u003cp\u003eCe lien de réclamation à usage unique n\u0027est plus actif.\u003c/p\u003e\u003c/body\u003e\u003c/html\u003e",
+                                         "respondWith":  "text",
+                                         "options":  {
+                                                         "responseCode":  409,
+                                                         "responseHeaders":  {
+                                                                                 "entries":  [
+                                                                                                 {
+                                                                                                     "value":  "text/html; charset=utf-8",
+                                                                                                     "name":  "Content-Type"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "value":  "no-store",
+                                                                                                     "name":  "Cache-Control"
+                                                                                                 }
+                                                                                             ]
+                                                                             }
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "position":  [
+                                       1260,
+                                       620
+                                   ],
+                      "typeVersion":  1.1
+                  },
+                  {
+                      "id":  "55000000-0000-4000-8000-000000000091",
+                      "name":  "Lire Contexte Mission NocoDB",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      },
+                      "parameters":  {
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "queryParameters":  {
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "value":  "={{ \"(Mission_Ref,eq,\" + String(($(\"Initialisation standardisée\").first().json.mission.body?.reference_mission || $(\"Initialisation standardisée\").first().json.mission.reference_mission || $(\"Initialisation standardisée\").first().json.mission.ref || \"\").trim().toUpperCase()) + \")\" }}",
+                                                                                        "name":  "where"
+                                                                                    },
+                                                                                    {
+                                                                                        "value":  "1",
+                                                                                        "name":  "limit"
+                                                                                    }
+                                                                                ]
+                                                             },
+                                         "method":  "GET",
+                                         "sendQuery":  true,
+                                         "url":  "={{ $(\"Initialisation standardisée\").first().json.urls.nocodb_base + \"/\" + $(\"Initialisation standardisée\").first().json.tables.missions + \"/records\" }}"
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "position":  [
+                                       -420,
+                                       120
+                                   ],
+                      "typeVersion":  4.2
+                  },
+                  {
+                      "id":  "55000000-0000-4000-8000-000000000092",
+                      "name":  "Journaliser Dispatch_Cascade",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account 2"
+                                                             }
+                                      },
+                      "typeVersion":  4.2,
+                      "onError":  "continueRegularOutput",
+                      "parameters":  {
+                                         "url":  "={{ $(\"Initialisation standardisée\").first().json.urls.nocodb_base + \u0027/\u0027 + $(\"Initialisation standardisée\").first().json.tables.dispatch + \u0027/records\u0027 }}",
+                                         "specifyBody":  "json",
+                                         "method":  "POST",
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "value":  "application/json",
+                                                                                         "name":  "Content-Type"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "sendHeaders":  true,
+                                         "jsonBody":  "={{ JSON.stringify(Array.isArray($json.cascade_records) ? $json.cascade_records[0] : $json.cascade_records) }}",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "authentication":  "genericCredentialType"
+                                     },
+                      "position":  [
+                                       320,
+                                       -140
+                                   ]
+                  }
+              ],
+    "connections":  {
+                        "Webhook Dispatch":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "Initialisation standardisée",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Initialisation standardisée":  {
+                                                            "main":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "Lire Contexte Mission NocoDB",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                        },
+                        "Lire profils Desk_Experts":  {
+                                                          "main":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "Sélectionner profils et générer token",
+                                                                               "type":  "main",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                                      },
+                        "Sélectionner profils et générer token":  {
+                                                                      "main":  [
+                                                                                   [
+                                                                                       {
+                                                                                           "node":  "Conserver données de dispatch",
+                                                                                           "type":  "main",
+                                                                                           "index":  0
+                                                                                       },
+                                                                                       {
+                                                                                           "node":  "Verrou atomique PostgreSQL",
+                                                                                           "type":  "main",
+                                                                                           "index":  0
+                                                                                       },
+                                                                                       {
+                                                                                           "node":  "Journaliser Dispatch_Cascade",
+                                                                                           "type":  "main",
+                                                                                           "index":  0
+                                                                                       }
+                                                                                   ]
+                                                                               ]
+                                                                  },
+                        "Verrou atomique PostgreSQL":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "Conserver données de dispatch",
+                                                                                "type":  "main",
+                                                                                "index":  1
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "Conserver données de dispatch":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "Notifier profil expert n°1",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "Notifier profil expert n°1":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "Wait SLA 2 heures",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "Wait SLA 2 heures":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "Vérifier réclamation après SLA",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "Vérifier réclamation après SLA":  {
+                                                               "main":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "Décider cascade anti-ghosting",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                           },
+                        "Décider cascade anti-ghosting":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "Mission déjà réclamée ?",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "Mission déjà réclamée ?":  {
+                                                        "main":  [
+                                                                     [
+
+                                                                     ],
+                                                                     [
+                                                                         {
+                                                                             "node":  "Marquer profil n°1 delai_expire",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                    },
+                        "Marquer profil n°1 delai_expire":  {
+                                                                "main":  [
+                                                                             [
+                                                                                 {
+                                                                                     "node":  "Préparer relais expert n°2",
+                                                                                     "type":  "main",
+                                                                                     "index":  0
+                                                                                 }
+                                                                             ]
+                                                                         ]
+                                                            },
+                        "Préparer relais expert n°2":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "Réassignation atomique profil n°2",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "Réassignation atomique profil n°2":  {
+                                                                  "main":  [
+                                                                               [
+                                                                                   {
+                                                                                       "node":  "Notifier immédiatement profil n°2",
+                                                                                       "type":  "main",
+                                                                                       "index":  0
+                                                                                   }
+                                                                               ]
+                                                                           ]
+                                                              },
+                        "Webhook Réclamation Expert":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "Initialisation Réclamation",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "Initialisation Réclamation":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "Hacher le token entrant",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "Hacher le token entrant":  {
+                                                        "main":  [
+                                                                     [
+                                                                         {
+                                                                             "node":  "Valider réclamation atomiquement",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                    },
+                        "Valider réclamation atomiquement":  {
+                                                                 "main":  [
+                                                                              [
+                                                                                  {
+                                                                                      "node":  "Verrou réclamation valide ?",
+                                                                                      "type":  "main",
+                                                                                      "index":  0
+                                                                                  }
+                                                                              ]
+                                                                          ]
+                                                             },
+                        "Verrou réclamation valide ?":  {
+                                                            "main":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "Lire Mission NocoDB",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ],
+                                                                         [
+                                                                             {
+                                                                                 "node":  "Réponse HTML Lien Expiré",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                        },
+                        "Lire Mission NocoDB":  {
+                                                    "main":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "Lire Expert NocoDB",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                                },
+                        "Lire Expert NocoDB":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Sceller Contrat Tripartite NDA",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "Sceller Contrat Tripartite NDA":  {
+                                                               "main":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "PATCH Mission Contrat_Accepte",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                           },
+                        "PATCH Mission Contrat_Accepte":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "PATCH Expert En_Mission",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "PATCH Expert En_Mission":  {
+                                                        "main":  [
+                                                                     [
+                                                                         {
+                                                                             "node":  "Réponse HTML Contrat Scellé",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                    },
+                        "Lire Contexte Mission NocoDB":  {
+                                                             "main":  [
+                                                                          [
+                                                                              {
+                                                                                  "node":  "Lire profils Desk_Experts",
+                                                                                  "type":  "main",
+                                                                                  "index":  0
+                                                                              }
+                                                                          ]
+                                                                      ]
+                                                         }
+                    },
+    "active":  false,
+    "settings":  {
+                     "executionOrder":  "v1"
+                 },
+    "versionId":  "55000000-0000-4000-8000-000000000020",
+    "meta":  {
+                 "templateCredsSetupCompleted":  false
+             },
+    "tags":  [
+
+             ]
+}

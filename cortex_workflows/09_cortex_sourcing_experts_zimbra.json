@@ -1,0 +1,168 @@
+{
+    "name":  "09 - CORTEX Sourcing Experts \u0026 Zimbra Outreach",
+    "nodes":  [
+                  {
+                      "id":  "99000000-0000-4000-8000-000000000001",
+                      "name":  "Webhook Sourcing Experts",
+                      "type":  "n8n-nodes-base.webhook",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -640,
+                                       120
+                                   ],
+                      "webhookId":  "cortex-sourcing-expert",
+                      "parameters":  {
+                                         "httpMethod":  "POST",
+                                         "path":  "cortex-sourcing-expert",
+                                         "responseMode":  "responseNode",
+                                         "options":  {
+
+                                                     }
+                                     }
+                  },
+                  {
+                      "id":  "99000000-0000-4000-8000-000000000002",
+                      "name":  "Calibrer Profils \u0026 Grades",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -400,
+                                       120
+                                   ],
+                      "parameters":  {
+                                         "mode":  "runOnceForAllItems",
+                                         "jsCode":  "const raw = $input.first().json || {};\nconst body = raw.body \u0026\u0026 typeof raw.body === \u0027object\u0027 ? raw.body : raw;\nconst list = Array.isArray(body.candidats) ? body.candidats : (Array.isArray(body) ? body : [body]);\n\nconst norm = (v) =\u003e String(v || \u0027\u0027).normalize(\u0027NFD\u0027).replace(/[\\u0300-\\u036f]/g, \u0027\u0027).toLowerCase().trim();\n\nconst mapSector = (s) =\u003e {\n  const n = norm(s);\n  if (/ener|mine|solair|petrol/.test(n)) return \u0027energy\u0027;\n  if (/banq|fintech|assur|monet|finance/.test(n)) return \u0027banking\u0027;\n  if (/logist|port|supply|transport/.test(n)) return \u0027logistics\u0027;\n  if (/sant|pharma|bio|medic/.test(n)) return \u0027health\u0027;\n  if (/telecom|cloud|cyber|numer|it/.test(n)) return \u0027telecom\u0027;\n  if (/btp|immob|foncier|construc/.test(n)) return \u0027property\u0027;\n  if (/industr|transfo|usine/.test(n)) return \u0027manufacturing\u0027;\n  if (/public|etat|minist|ppp|diplom/.test(n)) return \u0027public\u0027;\n  if (/retail|distrib|negoce|commerc/.test(n)) return \u0027retail\u0027;\n  return \u0027agro\u0027;\n};\n\nconst out = [];\nfor (const c of list) {\n  const email = String(c.email || \u0027\u0027).trim().toLowerCase();\n  const nom = String(c.nom_complet || c.nom || \u0027\u0027).trim();\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !nom) continue;\n\n  const exp = Number(c.annees_experience || c.experience || 5);\n  const titre = String(c.titre || c.poste || \u0027\u0027).trim();\n  const tNorm = norm(titre);\n\n  let grade = \u0027Grade_I_Praticien\u0027;\n  let gradeLabel = \u0027Praticien Opérationnel\u0027;\n  if (exp \u003e= 18 || /directeur general|\\bdg\\b|ceo|partner|associe|ancien ministre|gouverneur|bceao/.test(tNorm)) {\n    grade = \u0027Grade_III_Executive_Fellow\u0027;\n    gradeLabel = \u0027Executive Fellow\u0027;\n  } else if (exp \u003e= 10 || /directeur|daf|cfo|coo|cto|ingénieur en chef|ingenieur en chef/.test(tNorm)) {\n    grade = \u0027Grade_II_Senior\u0027;\n    gradeLabel = \u0027Senior Advisor\u0027;\n  }\n\n  const secteur = mapSector(c.secteur || c.domaine);\n  const sectorLabelMap = {\"property\":\"Immobilier / BTP \\u0026 Grands Travaux\",\"agro\":\"Agro-industrie \\u0026 Souveraineté Alimentaire\",\"energy\":\"Énergie / Mines \\u0026 Transition\",\"banking\":\"Banque / FinTech \\u0026 Assurance\",\"logistics\":\"Logistique / Ports \\u0026 Chaîne d\\u0027approvisionnement\",\"health\":\"Santé - Pharma \\u0026 Biotechnologies\",\"telecom\":\"Télécoms / Cloud \\u0026 Infrastructures\",\"manufacturing\":\"Industrie manufacturière \\u0026 Transformation\",\"public\":\"Secteur public \\u0026 parapublic\",\"retail\":\"Distribution / Retail \\u0026 Négoce\"};\n  const secteur_label = sectorLabelMap[secteur] || \u0027Agro-industrie \u0026 Souveraineté alimentaire\u0027;\n  const cooptCode = \u0027COOPT-\u0027 + Math.floor(100000 + Math.random() * 900000);\n  const inviteUrl = `https://e-metalabs.com/expert.html?secteur=${encodeURIComponent(secteur)}\u0026grade=${encodeURIComponent(grade)}\u0026email=${encodeURIComponent(email)}`;\n\n  out.push({\n    json: {\n      nom_complet: nom,\n      email,\n      whatsapp: String(c.whatsapp || c.telephone || \u0027\u0027).trim(),\n      linkedin: String(c.linkedin || \u0027\u0027).trim(),\n      secteur_code: secteur, secteur_label,\n      annees_experience: exp,\n      grade_accreditation: grade,\n      grade_label: gradeLabel,\n      source_sourcing: String(c.source || \u0027OSINT_Zimbra\u0027).trim(),\n      code_parrain_attribue: cooptCode,\n      parrain_ref: String(c.code_parrain || \u0027\u0027).trim().toUpperCase(),\n      invite_url: inviteUrl\n    }\n  });\n}\n\nif (!out.length) throw new Error(\u0027Aucun profil valide (nom + email requis).\u0027);\nreturn out;"
+                                     }
+                  },
+                  {
+                      "id":  "99000000-0000-4000-8000-000000000003",
+                      "name":  "Enregistrer Candidat Vivier NocoDB",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       -140,
+                                       120
+                                   ],
+                      "credentials":  {
+                                          "httpHeaderAuth":  {
+                                                                 "id":  "AYFV4CoauevzSq4r",
+                                                                 "name":  "Header Auth account"
+                                                             }
+                                      },
+                      "parameters":  {
+                                         "url":  "https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if/mphgy69rmbhb7es/records",
+                                         "specifyBody":  "json",
+                                         "method":  "POST",
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "value":  "application/json",
+                                                                                         "name":  "Content-Type"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "sendBody":  true,
+                                         "sendHeaders":  true,
+                                         "jsonBody":  "={{ JSON.stringify({ fields: { Title: $json.nom_complet, Nom_Complet: $json.nom_complet, Email_Pro: $json.email, WhatsApp_E164: $json.whatsapp, Profil_LinkedIn: $json.linkedin, Code_Cooptation: $json.code_parrain_attribue, Niveau_Accreditation: $json.grade_label, Secteurs_Clefs: [$json.secteur_label], Statut_Disponibilite: \"Disponible\", Protocole_Signe: false } }) }}",
+                                         "genericAuthType":  "httpHeaderAuth",
+                                         "authentication":  "genericCredentialType"
+                                     }
+                  },
+                  {
+                      "id":  "99000000-0000-4000-8000-000000000004",
+                      "name":  "Invitation Zimbra Desk Exécutif",
+                      "type":  "n8n-nodes-base.emailSend",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       120,
+                                       120
+                                   ],
+                      "onError":  "continueRegularOutput",
+                      "parameters":  {
+                                         "fromEmail":  "desk@e-metalabs.com",
+                                         "toEmail":  "={{ $(\u0027Calibrer Profils \u0026 Grades\u0027).item.json.email }}",
+                                         "subject":  "={{ \u0027Invitation Collège d’Experts e-META LABS — Accréditation \u0027 + $(\u0027Calibrer Profils \u0026 Grades\u0027).item.json.grade_label }}",
+                                         "emailType":  "html",
+                                         "html":  "={{ `\u003cdiv style=\"font-family:Georgia,serif;background:#0a192f;color:#f8fafc;padding:32px;border-radius:16px;max-width:620px;margin:auto;border:1px solid #d4af37\"\u003e\u003cp style=\"color:#d4af37;font-family:monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase\"\u003eE-META LABS SASU • COLLÈGE DES EXPERTS ACCRÉDITÉS\u003c/p\u003e\u003ch2 style=\"color:#ffffff;margin-top:8px\"\u003eBonjour ${$(\u0027Calibrer Profils \u0026 Grades\u0027).item.json.nom_complet},\u003c/h2\u003e\u003cp style=\"color:#cbd5e1;font-size:14px;line-height:1.6\"\u003eAu regard de votre parcours sectoriel (${$(\u0027Calibrer Profils \u0026 Grades\u0027).item.json.annees_experience} ans d\u0027expérience), le Comité d\u0027Accréditation d\u0027\u003cstrong\u003ee-META LABS\u003c/strong\u003e vous invite à rejoindre notre Collège privé au rang de \u003cstrong\u003e${$(\u0027Calibrer Profils \u0026 Grades\u0027).item.json.grade_label}\u003c/strong\u003e.\u003c/p\u003e\u003cul style=\"color:#cbd5e1;font-size:13px;line-height:1.7\"\u003e\u003cli\u003e\u003cstrong\u003eDossiers pré-qualifiés par IA :\u003c/strong\u003e mandats déjà audités et chiffrés (20 chapitres).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eSécurité financière intégrale :\u003c/strong\u003e honoraires négociés d\u0027un commun accord avec le client et consignés en séquestre avant démarrage (85 % reversés à la recette, 15 % HT de commission d\u0027apporteur).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eZéro frais d\u0027adhésion :\u003c/strong\u003e inscription gratuite sur validation de vos références.\u003c/li\u003e\u003c/ul\u003e\u003cp style=\"margin:24px 0\"\u003e\u003ca href=\"${$(\u0027Calibrer Profils \u0026 Grades\u0027).item.json.invite_url}\" style=\"display:block;width:100%;max-width:100%;box-sizing:border-box;background-color:#d4af37;color:#0a192f !important;-webkit-text-fill-color:#0a192f;text-decoration:none;font-weight:800;font-family:sans-serif;font-size:13px;line-height:1.45;padding:14px 12px;border-radius:10px;text-align:center;white-space:normal;word-break:break-word;\"\u003eACTIVER MON DOSSIER D\u0027ACCRÉDITATION →\u003c/a\u003e\u003c/p\u003e\u003cp style=\"color:#64748b;font-size:11px;font-family:monospace\"\u003eCode de cooptation réservé (2 pairs) : ${$(\u0027Calibrer Profils \u0026 Grades\u0027).item.json.code_parrain_attribue} • Desk Exécutif e-META LABS SASU\u003c/p\u003e\u003c/div\u003e` }}"
+                                     }
+                  },
+                  {
+                      "id":  "99000000-0000-4000-8000-000000000005",
+                      "name":  "Réponse JSON Sourcing",
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       360,
+                                       120
+                                   ],
+                      "parameters":  {
+                                         "respondWith":  "text",
+                                         "responseBody":  "={{ JSON.stringify({ ok: true, invites_envoyees: $(\u0027Calibrer Profils \u0026 Grades\u0027).all().length, canal: \u0027NocoDB + Zimbra (@e-metalabs.com)\u0027 }) }}",
+                                         "options":  {
+                                                         "responseCode":  200,
+                                                         "responseHeaders":  {
+                                                                                 "entries":  [
+                                                                                                 {
+                                                                                                     "name":  "Content-Type",
+                                                                                                     "value":  "application/json; charset=utf-8"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "name":  "Cache-Control",
+                                                                                                     "value":  "no-store"
+                                                                                                 }
+                                                                                             ]
+                                                                             }
+                                                     }
+                                     }
+                  }
+              ],
+    "connections":  {
+                        "Webhook Sourcing Experts":  {
+                                                         "main":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "Calibrer Profils \u0026 Grades",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                     },
+                        "Calibrer Profils \u0026 Grades":  {
+                                                               "main":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "Enregistrer Candidat Vivier NocoDB",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                           },
+                        "Enregistrer Candidat Vivier NocoDB":  {
+                                                                   "main":  [
+                                                                                [
+                                                                                    {
+                                                                                        "node":  "Invitation Zimbra Desk Exécutif",
+                                                                                        "type":  "main",
+                                                                                        "index":  0
+                                                                                    }
+                                                                                ]
+                                                                            ]
+                                                               },
+                        "Invitation Zimbra Desk Exécutif":  {
+                                                                "main":  [
+                                                                             [
+                                                                                 {
+                                                                                     "node":  "Réponse JSON Sourcing",
+                                                                                     "type":  "main",
+                                                                                     "index":  0
+                                                                                 }
+                                                                             ]
+                                                                         ]
+                                                            }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1"
+                 }
+}

@@ -1,0 +1,504 @@
+{
+  "name": "03 - CORTEX Desk Telegram HITL",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cortex-desk-telegram-hitl",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "8216a1fe-8bbf-4996-b198-3e4296230caf",
+      "name": "Webhook Rapport",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -832,
+        128
+      ],
+      "webhookId": "cortex-desk-telegram-hitl",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "AYFV4CoauevzSq4r",
+          "name": "Header Auth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { urls: { nocodb_base: 'https://base.e-metalabs.com/api/v3/data/pch2k3ljr1ut4if', desk_portal: 'https://desk.e-metalabs.com', whatsapp_api: 'https://graph.facebook.com/v20.0', pdf_engine: 'http://pdf_engine:5000/generate-pdf' }, tables: { missions: 'mv1cb6xm00g6rf5', experts: 'm4705kfa0sqavqb', claims: 'cortex_mission_claims' }, sla: { delai_expiration_heures: 2, secret_signature: null }, mission: $input.first().json } }];"
+      },
+      "id": "97ac1507-b1a4-448b-962b-8cfb0085b8fd",
+      "name": "Initialisation standardisée",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -672,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "try {\n  const mission = $json.mission?.body || $json.mission || $json;\n  const report = mission.report_text || 'Rapport disponible via le lien sécurisé.';\n  const summary = report.replace(/[#*_`>]/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 850);\n  const chatId = String(mission.telegram_chat_id || $json.telegram_chat_id || '8878273150');\n  const pdfBase64 = mission.pdf_base64 || $json.pdf_base64 || '';\n  const pdfUrl = mission.pdf_url || mission.webViewLink || '';\n  const hasBinary = typeof $binary !== 'undefined' && $binary && Object.keys($binary).length > 0;\n\n  if (!pdfUrl && !pdfBase64 && !hasBinary) {\n    throw new Error('URL ou fichier binaire du rapport PDF manquant.');\n  }\n\n  const fileName = `${mission.reference_mission || mission.Code_Mission || 'Rapport_Audit_eMETA'}.pdf`;\n  const binaryOutput = pdfBase64\n    ? { data: { data: pdfBase64, mimeType: 'application/pdf', fileName } }\n    : (hasBinary ? $binary : undefined);\n\n  return [{\n    json: {\n      ...mission,\n      summary,\n      pdf_url: pdfUrl,\n      telegram_chat_id: chatId\n    },\n    ...(binaryOutput ? { binary: binaryOutput } : {})\n  }];\n} catch (err) {\n  throw new Error(`Préparation Desk impossible: ${err.message}`);\n}"
+      },
+      "id": "6702ffa8-7c80-443a-8661-e59013537a4f",
+      "name": "Préparer synthèse Desk",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -496,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "8878273150",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "={{ '📑 ' + ($json.reference_mission || $json.Code_Mission || 'Mission') + '\\n\\n' + $json.summary }}"
+        }
+      },
+      "id": "d4839e91-ee00-4d8a-a84b-ce9b5120624f",
+      "name": "Telegram sendDocument et synthèse",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -304,
+        128
+      ],
+      "webhookId": "0af5638c-df04-4fdf-9ede-bcc631d0a086",
+      "credentials": {
+        "telegramApi": {
+          "id": "OZEJ1H3HWx6oPSiP",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "try {\n  const context = $('Préparer synthèse Desk').first().json;\n  return [{ json: { ...context, telegram_response: $input.first().json } }];\n} catch (err) { throw new Error(`Conservation du contexte HITL impossible: ${err.message}`); }"
+      },
+      "id": "99b1f8ee-3de9-4605-88e4-427a3f1e0127",
+      "name": "Conserver contexte initial HITL",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -112,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  {\n    contents: [\n      {\n        parts: [\n          {\n            text: \"Tu es l'auditeur qualité senior d'e-META LABS. Évalue ce rapport d'audit stratégique. Vérifie qu'il est complet, structuré sur l'ensemble des chapitres, sans texte tronqué ni erreur manifeste. Réponds UNIQUEMENT en JSON valide avec la structure exacte : {\\\"action\\\": \\\"validate\\\", \\\"consignes\\\": \\\"\\\"} si le rapport est conforme, ou {\\\"action\\\": \\\"revise\\\", \\\"consignes\\\": \\\"<liste précise des corrections à apporter>\\\"} si une révision est nécessaire.\\n\\nRAPPORT À AUDITER :\\n\" + ($('Préparer synthèse Desk').first().json.report_text || '')\n          }\n        ]\n      }\n    ],\n    generationConfig: {\n      temperature: 0.1,\n      responseMimeType: \"application/json\"\n    }\n  }\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        144,
+        128
+      ],
+      "id": "c1fd7b3f-de85-402c-a7f4-db5252047414",
+      "name": "AI Quality Gate",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Z8VXGCfru16faWm9",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $runIndex >= 1 ? 'validate' : JSON.parse($json.candidates[0].content.parts[0].text).action }}",
+              "rightValue": "validate",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "66b93a0b-8c02-4c4e-b10f-916b192da262"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0eb2e317-b8a2-4c2f-bf40-7fcff8dad4bf",
+      "name": "Décision validation ou révision",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://automation.e-metalabs.com/webhook/cortex-04-delivrance-client",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  (() => {\n    const safeFirst = (name) => {\n      try { return $(name).first()?.json || {}; } catch (_) { return {}; }\n    };\n\n    const rawWebhook = safeFirst('Webhook Rapport');\n    const webhookBody = (rawWebhook.body && typeof rawWebhook.body === 'object') ? rawWebhook.body : rawWebhook;\n    const initData = safeFirst('Initialisation standardisée');\n    const initialCtx = safeFirst('Conserver contexte initial HITL');\n    const revisedCtx = safeFirst('Conserver contexte révisé');\n\n    const merged = {\n      ...webhookBody,\n      ...initData,\n      ...initialCtx,\n      ...revisedCtx\n    };\n\n    const ref = String(\n      merged.reference_mission ||\n      merged.mission_ref ||\n      merged.Mission_Ref ||\n      merged.reference ||\n      webhookBody.reference_mission ||\n      webhookBody.mission_ref ||\n      ''\n    ).trim();\n\n    return {\n      ...merged,\n      reference_mission: ref,\n      mission_ref: ref,\n      Mission_Ref: ref,\n      whatsapp: merged.whatsapp || merged.telephone || webhookBody.whatsapp || webhookBody.telephone || '',\n      telephone: merged.telephone || merged.whatsapp || webhookBody.telephone || webhookBody.whatsapp || '',\n      empreinte_sha256: merged.empreinte_sha256 || merged.sha256_hash || webhookBody.empreinte_sha256 || '',\n      quality_gate: $json,\n              action: 'validate',\n        pdf_base64: $('Préparer synthèse Desk').first().json.pdf_base64 || $('Initialisation standardisée').first().json.pdf_base64 || ''\n    };\n  })()\n}}",
+        "options": {}
+      },
+      "id": "e4cdb2e9-5f6d-4bfb-80cb-0d9cbb41725d",
+      "name": "Transmission délivrance client",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        704,
+        112
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "AYFV4CoauevzSq4r",
+          "name": "Header Auth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "try {\n  const mission = $('Préparer synthèse Desk').first().json;\n  const instructions = String($json.query.instructions || $json.query.consigne || '').trim();\n  if (!instructions) throw new Error('Une consigne de révision est obligatoire.');\n  return [{ json: { ...mission, revision_instructions: instructions, audit_prompt: `Révise le rapport d’audit ci-dessous en suivant uniquement les consignes, sans inventer de faits. Préserve les 20 chapitres et indique les limites.\\n\\nConsignes : ${instructions}\\n\\nRapport : ${mission.report_text || ''}\\n\\nContexte : ${JSON.stringify(mission)}` } }];\n} catch (err) { throw new Error(`Capture des consignes impossible: ${err.message}`); }"
+      },
+      "id": "6c92040c-be76-437d-bc26-18da046d26ca",
+      "name": "Capturer consignes de révision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { contents: [{ parts: [{ text: $json.audit_prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'text/plain' } }}",
+        "options": {}
+      },
+      "id": "bcd06bc0-31c4-4183-b6bf-f7509a4fa123",
+      "name": "Réinférence Gemini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        688,
+        336
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "AYFV4CoauevzSq4r",
+          "name": "Header Auth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "try {\n  const mission = $('Capturer consignes de révision').first().json;\n  const response = $input.first().json;\n  const report = response.candidates?.[0]?.content?.parts?.[0]?.text;\n  if (!report) throw new Error('Gemini n’a retourné aucun rapport révisé.');\n  return [{ json: { ...mission, report_text: report } }];\n} catch (err) { throw new Error(`Mapping rapport révisé impossible: ${err.message}`); }"
+      },
+      "id": "1d6c22ed-ecc2-455f-a6bc-3e64abd61af6",
+      "name": "Préparer contenu révisé",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        864,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Initialisation standardisée').first().json.urls.pdf_engine }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { reference_mission: $('Préparer contenu révisé').first().json.reference_mission, title: 'Rapport d’audit e-META LABS - révisé', markdown: $('Préparer contenu révisé').first().json.report_text, format: 'pdf', quality: 'hd', vector: true } }}",
+        "options": {
+          "response": {}
+        }
+      },
+      "id": "a351930d-3b9f-4bc0-b152-64240b94ab6f",
+      "name": "Recompiler PDF révisé",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "try {\n  const mission = $('Préparer contenu révisé').first().json;\n  const result = $input.first().json;\n  const link = result.webViewLink || result.url;\n  if (!link) throw new Error('Le moteur PDF n’a retourné aucun lien de consultation.');\n  const summary = mission.report_text.replace(/[#*_`>]/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 850);\n  return [{ json: { ...mission, pdf_url: link, webViewLink: link, summary } }];\n} catch (err) { throw new Error(`Mapping PDF révisé impossible: ${err.message}`); }"
+      },
+      "id": "fe2273c8-427f-4654-bfeb-2dabe0a154ec",
+      "name": "Préparer renvoi Telegram révisé",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $json.telegram_chat_id }}",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "={{ '📑 Version révisée - ' + ($json.reference_mission || 'Mission') + '\\n\\n' + $json.summary }}"
+        }
+      },
+      "id": "f6b6e4e6-1eab-4659-b8ff-b00edbace6a5",
+      "name": "Telegram renvoyer version révisée",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1392,
+        336
+      ],
+      "webhookId": "873619de-b454-471d-a8d2-ecf94a60adc9",
+      "credentials": {
+        "telegramApi": {
+          "id": "OZEJ1H3HWx6oPSiP",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "try {\n  const context = $('Préparer renvoi Telegram révisé').first().json;\n  return [{ json: { ...context, telegram_response: $input.first().json } }];\n} catch (err) { throw new Error(`Conservation du contexte révisé impossible: ${err.message}`); }"
+      },
+      "id": "72f84c78-6979-467b-af8d-77533f6803d7",
+      "name": "Conserver contexte révisé",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        336
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook Rapport": {
+      "main": [
+        [
+          {
+            "node": "Initialisation standardisée",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initialisation standardisée": {
+      "main": [
+        [
+          {
+            "node": "Préparer synthèse Desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer synthèse Desk": {
+      "main": [
+        [
+          {
+            "node": "Telegram sendDocument et synthèse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram sendDocument et synthèse": {
+      "main": [
+        [
+          {
+            "node": "Conserver contexte initial HITL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conserver contexte initial HITL": {
+      "main": [
+        [
+          {
+            "node": "AI Quality Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Quality Gate": {
+      "main": [
+        [
+          {
+            "node": "Décision validation ou révision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Décision validation ou révision": {
+      "main": [
+        [
+          {
+            "node": "Transmission délivrance client",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Capturer consignes de révision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Capturer consignes de révision": {
+      "main": [
+        [
+          {
+            "node": "Réinférence Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Réinférence Gemini": {
+      "main": [
+        [
+          {
+            "node": "Préparer contenu révisé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer contenu révisé": {
+      "main": [
+        [
+          {
+            "node": "Recompiler PDF révisé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recompiler PDF révisé": {
+      "main": [
+        [
+          {
+            "node": "Préparer renvoi Telegram révisé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer renvoi Telegram révisé": {
+      "main": [
+        [
+          {
+            "node": "Telegram renvoyer version révisée",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram renvoyer version révisée": {
+      "main": [
+        [
+          {
+            "node": "Conserver contexte révisé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conserver contexte révisé": {
+      "main": [
+        [
+          {
+            "node": "AI Quality Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a9748ac0-0d35-4c65-81fb-d82a814ecb06",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ea8fa31aa22966a954dc961c81514f022c83fc78d659cee5ee3c2bdbd3975381"
+  },
+  "id": "pkV47fhjNFLbHRdO",
+  "tags": []
+}

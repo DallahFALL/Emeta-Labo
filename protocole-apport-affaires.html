@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b0e">
+    <title>Protocole d'Apport d'Affaires | e-META LABS</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,5 95,25 95,75 50,95 5,75 5,25' stroke='%23d4af37' stroke-width='5' fill='%230a192f'/><circle cx='50' cy='50' r='12' fill='%23d4af37'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        ebony: '#0a0b0e',
+                        ebonyCard: '#12141c',
+                        ebonyElevated: '#171a26',
+                        ebonyBorder: '#232634',
+                        gold: '#d4af37',
+                        goldLight: '#f3e5ab',
+                        goldDark: '#aa8c2c',
+                        goldMuted: 'rgba(212, 175, 55, 0.15)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Cinzel', 'serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { background-color: #0a0b0e; color: #f8fafc; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .gold-gradient { background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8c2c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-border-glow { border: 1px solid rgba(212, 175, 55, 0.25); box-shadow: 0 0 25px rgba(212, 175, 55, 0.08); }
+        .glass-card { background: rgba(18, 20, 28, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(212, 175, 55, 0.16); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0a0b0e; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #232634; border-radius: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+    </style>
+</head>
+<body class="bg-ebony text-slate-100 antialiased selection:bg-gold selection:text-ebony flex flex-col min-h-screen overflow-x-hidden max-w-[100vw] custom-scrollbar">
+
+    <!-- Top Status Bar -->
+    <div class="bg-gradient-to-r from-ebony via-ebonyCard to-ebony border-b border-gold/20 py-2 px-4 sm:px-8 text-xs text-slate-300 flex justify-between items-center z-50 sticky top-0 backdrop-blur-md">
+        <div class="flex items-center gap-2 font-mono text-[11px]">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-gold font-semibold">CADRE CONTRACTUEL B2B &amp; PARTENAIRES</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-mono flex-wrap">
+            <a href="protocole-apport-affaires.html" class="text-gold hover:underline transition">Protocole</a>
+            <span class="text-slate-600">|</span>
+            <a href="mentions-legales.html" class="hover:text-gold transition">Mentions</a>
+            <span class="text-slate-600">|</span>
+            <a href="cgv.html" class="hover:text-gold transition">CGV</a>
+            <span class="text-slate-600">|</span>
+            <a href="confidentialite.html" class="hover:text-gold transition">Confidentialité</a>
+            <span class="text-slate-600">|</span>
+            <a href="remboursement.html" class="hover:text-gold transition">Remboursement</a>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="sticky top-[37px] z-40 bg-ebony/90 backdrop-blur-xl border-b border-ebonyCard shadow-2xl">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group min-w-0 overflow-hidden">
+                <svg class="w-10 h-10 shrink-0 drop-shadow-lg gold-border-glow rounded-xl" viewBox="0 0 100 100">
+                    <polygon points="50,5 95,25 95,75 50,95 5,75 5,25" stroke="#d4af37" stroke-width="4" fill="#0a192f"/>
+                    <circle cx="50" cy="50" r="12" fill="#d4af37"/>
+                </svg>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-serif text-lg sm:text-xl font-bold tracking-wider text-white whitespace-nowrap">e-META <span class="gold-gradient">LABS</span></span>
+                        <span class="text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-gold/10 text-gold border border-gold/30 font-mono">SASU</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 tracking-wider truncate font-mono">CABINET DE HAUTE DÉCISION &amp; STRATEGIC ENGINE</p>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-4 shrink-0">
+                <a href="index.html" class="px-4 py-2 rounded-xl bg-ebonyCard border border-gold/30 text-slate-200 hover:text-gold font-semibold text-xs transition flex items-center gap-2 font-mono">
+                    <span class="transition transform group-hover:-translate-x-1">←</span>
+                    <span class="hidden sm:inline">Retour au Cockpit</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Section -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10 w-full box-border flex-1">
+        <article class="glass-card p-6 sm:p-12 rounded-3xl border border-gold/30 shadow-2xl relative space-y-8 w-full box-border legal-content">
+            
+            <div class="text-center space-y-3 pb-8 border-b border-ebonyBorder">
+                <div class="inline-block px-4 py-1 rounded-full bg-gold/10 text-gold text-xs font-mono uppercase tracking-widest border border-gold/30">
+                    CONDITIONS DE PARTENARIAT • APPORTEUR D'AFFAIRES
+                </div>
+                <h1 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
+                    PROTOCOLE D'APPORT D'AFFAIRES – DESK EXÉCUTIF
+                </h1>
+                <p class="text-xs text-slate-400 font-mono">Dernière mise à jour : Août 2026</p>
+            </div>
+
+            <div class="prose prose-invert max-w-none space-y-6 text-sm text-slate-300 leading-relaxed font-light">
+                
+                <div class="p-4 rounded-xl bg-ebony border border-ebonyBorder text-xs font-mono text-slate-300">
+                    <strong class="text-gold block mb-1 font-bold">ENTRE LES SOUSSIGNÉS :</strong>
+                    <strong>E-META LABS</strong>, Société par Actions Simplifiée Unipersonnelle (SASU) au capital social de 500 000 FCFA, dont le siège social est situé à Face Débarcadère, Rosso, Sénégal, immatriculée au RCCM sous le numéro SN STL 2026 B768, NINEA : 012887553, représentée par M. Abdoulaye Fall, en sa qualité de Président,<br>
+                    Ci-après dénommée <em>"L'Apporteur"</em> ou <em>"e-META LABS"</em>,<br><br>
+                    <strong class="text-gold block mb-1 font-bold">ET</strong>
+                    <strong>L'EXPERT INDÉPENDANT</strong>, s'inscrivant sur le portail Desk Exécutif et acceptant les présentes conditions,<br>
+                    Ci-après dénommé <em>"Le Partenaire"</em>.
+                </div>
+
+                <h3 class="font-serif text-lg font-bold text-white pt-4">1. Objet du protocole</h3>
+                <p>Le présent protocole a pour objet de définir les conditions selon lesquelles l'Apporteur s'engage à présenter au Partenaire des clients potentiels (les "Prospects") en vue d'un contrat de prestation directement entre le Partenaire et le Prospect. L'Apporteur n'agit qu'en qualité d'intermédiaire.</p>
+
+                <h3 class="font-serif text-lg font-bold text-white pt-4">2. Indépendance des parties</h3>
+                <p>Les Parties demeurent des professionnels indépendants. L'accord ne crée aucun lien de subordination ni société en participation. Le Partenaire est seul responsable de l'exécution technique et juridique des missions.</p>
+
+                <h3 class="font-serif text-lg font-bold text-white pt-4">3. Rémunération et Commission</h3>
+                <p><strong>Assiette :</strong> Calculée sur le montant total HT facturé et encaissé par le Partenaire.<br>
+                <strong>Taux :</strong> 15 % HT du montant de la prestation.<br>
+                <strong>Étendue :</strong> S'applique sur le contrat initial et tout avenant pendant 24 mois.</p>
+
+                <h3 class="font-serif text-lg font-bold text-white pt-4">4. Transparence et modalités</h3>
+                <p><strong>Notification :</strong> Le Partenaire doit informer l'Apporteur sous 72h de la signature d'un devis et dès l'encaissement des fonds.<br>
+                <strong>Facturation :</strong> L'Apporteur émettra sa facture de commission payable sous 15 jours.</p>
+
+                <h3 class="font-serif text-lg font-bold text-white pt-4">5. Clause de non-contournement</h3>
+                <p>Le Partenaire s'interdit de contracter directement ou indirectement avec un Prospect sans verser la commission à e-META LABS. En cas de violation, une pénalité forfaitaire de 5 000 Euros ou trois fois la commission dissimulée s'appliquera.</p>
+
+                <h3 class="font-serif text-lg font-bold text-white pt-4">6. Confidentialité</h3>
+                <p>Les données des Prospects transmises par e-META LABS sont strictement confidentielles et ne peuvent être divulguées à des tiers.</p>
+
+                <h3 class="font-serif text-lg font-bold text-white pt-4">7. Durée et Résiliation</h3>
+                <p>Conclu pour une durée indéterminée, résiliable avec 30 jours de préavis. La résiliation ne remet pas en cause le droit à commission pour les affaires déjà initiées.</p>
+
+                <h3 class="font-serif text-lg font-bold text-white pt-4">8. Juridiction Compétente</h3>
+                <p>Soumis au droit sénégalais. Tout litige sera de la compétence exclusive du Tribunal de Commerce de Dakar.</p>
+
+            </div>
+
+            <div class="pt-8 border-t border-ebonyBorder flex justify-between items-center text-xs font-mono">
+                <a href="index.html" class="text-gold hover:underline">← Retour au Cockpit</a>
+                <a href="expert.html" class="text-gold hover:underline">Accéder au Desk Exécutif →</a>
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ebonyCard border-t border-ebonyBorder py-8 text-center text-xs text-slate-500 font-mono">
+        <p>© 2026 E-META LABS SASU. Tous droits réservés. Cadre Partenarial &amp; Apport d'Affaires.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) window.lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

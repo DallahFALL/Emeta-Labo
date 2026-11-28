@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b0e">
+    <meta name="description" content="e-META LABS | Cabinet de Haute Décision Stratégique, Audit Décisionnel & Tiers de Confiance Probatoire." data-i18n-content="meta.description">
+    <title data-i18n="meta.title">e-META LABS | Audit Décisionnel & Strategic Engine</title>
+
+    <!-- Favicon Souverain Géométrique e-META LABS -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,5 95,25 95,75 50,95 5,75 5,25' stroke='%23d4af37' stroke-width='5' fill='%230a192f'/><circle cx='50' cy='50' r='12' fill='%23d4af37'/></svg>">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        ebony: '#0a0b0e',
+                        ebonyCard: '#12141c',
+                        ebonyElevated: '#171a26',
+                        ebonyBorder: '#232634',
+                        gold: '#d4af37',
+                        goldLight: '#f3e5ab',
+                        goldDark: '#aa8c2c',
+                        goldMuted: 'rgba(212, 175, 55, 0.15)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Cinzel', 'serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #0a0b0e;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.08);
+        }
+        .gold-border-glow:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.2);
+        }
+        .glass-card {
+            background: rgba(18, 20, 28, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.16);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0a0b0e;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #232634;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+        @keyframes pulse-gold {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        .pulse-gold {
+            animation: pulse-gold 3s infinite ease-in-out;
+        }
+    </style>
+<style id="emeta-mobile-tracker-fix">
+  a[href*="tracker.html"], .tracker-cta, #btn-open-tracker {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    line-height: 1.35;
+    padding: 13px 16px;
+    font-size: clamp(12px, 3.3vw, 14px);
+    white-space: normal !important;
+    word-break: normal;
+  }
+  @media (max-width: 640px) {
+    .tracker-topbar, header nav { flex-wrap: wrap !important; gap: 8px !important; }
+    #option-b-dispatch-card { padding: 16px !important; }
+    #btn-dispatch-expert { width: 100% !important; justify-content: center !important; }
+  }
+</style>
+</head>
+<body class="overflow-x-hidden bg-ebony text-slate-100 antialiased selection:bg-gold selection:text-ebony custom-scrollbar">
+
+    <!-- 1. BARRE DE STATUT SUPÉRIEURE, OTS & SÉLECTEURS LIVE -->
+    <div class="bg-gradient-to-r from-ebony via-ebonyCard to-ebony border-b border-gold/20 py-2 px-4 sm:px-8 text-xs text-slate-300 flex flex-wrap justify-between items-center z-50 sticky top-0 backdrop-blur-md gap-3">
+        <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[11px] font-mono">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span data-i18n="system.status">Système Connecté • Blockchain OTS Opérationnel</span>
+            </span>
+            <span class="hidden xl:inline text-slate-600">|</span>
+            <span class="hidden xl:inline text-slate-400 font-mono text-[11px]">
+                <span class="counter-seal text-gold mr-1 font-bold">◆</span>
+                <strong id="live-counter-top" class="text-gold font-bold">1,420</strong>
+                <span id="ui-lbl-counter" data-i18n="counter.label">Diagnostics Sécurisés &amp; Scellés Cryptographiquement</span>
+            </span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-4 text-[11px] sm:text-xs font-mono">
+            <!-- Sélecteur de Devise Multi-marchés -->
+            <div class="currency-switch flex items-center gap-1 sm:gap-1.5 bg-ebony px-1.5 sm:px-2.5 py-1 rounded-lg border border-ebonyBorder" role="group" aria-label="Sélecteur de devise" data-i18n-aria-label="a11y.currency">
+                <button type="button" data-currency="EUR" onclick="setIndexCurrency('EUR')" class="curr-btn text-gold font-bold transition" aria-pressed="true">EUR €</button>
+                <span class="text-slate-600">|</span>
+                <button type="button" data-currency="USD" onclick="setIndexCurrency('USD')" class="curr-btn text-slate-400 hover:text-gold transition font-bold" aria-pressed="false">USD $</button>
+                <span class="text-slate-600">|</span>
+                <button type="button" data-currency="XOF" onclick="setIndexCurrency('XOF')" class="curr-btn text-slate-400 hover:text-gold transition font-bold" aria-pressed="false">XOF</button>
+            </div>
+
+            <!-- Sélecteur de Langue Diplomatique -->
+            <div class="lang-switch flex items-center gap-1 sm:gap-1.5 bg-ebony px-1.5 sm:px-2.5 py-1 rounded-lg border border-ebonyBorder" aria-label="Sélecteur de langues" data-i18n-aria-label="a11y.language">
+                <button type="button" data-lang="fr" onclick="switchLang('fr')" class="lang-btn text-gold font-bold" aria-pressed="true" id="langFR">FR</button>
+                <span class="text-slate-600">|</span>
+                <button type="button" data-lang="en" onclick="switchLang('en')" class="lang-btn text-slate-400 hover:text-gold" aria-pressed="false" id="langEN">EN</button>
+                <span class="text-slate-600">|</span>
+                <button type="button" data-lang="es" onclick="switchLang('es')" class="lang-btn text-slate-400 hover:text-gold" aria-pressed="false" id="langES">ES</button>
+                <span class="text-slate-600">|</span>
+                <button type="button" data-lang="ar" onclick="switchLang('ar')" class="lang-btn text-slate-400 hover:text-gold" aria-pressed="false" id="langAR">AR</button>
+            </div>
+
+            <button class="text-slate-400 hover:text-gold transition flex items-center gap-1" type="button" onclick="resetTerminal()" data-i18n="navigation.reset" title="Réinitialiser l'affichage">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline" data-i18n="navigation.reset">Réinitialiser</span>
+            </button>
+        </div>
+    </div>
+
+  <!-- 2. HEADER PRINCIPAL & NAVIGATION SOUVERAINE -->
+<header class="sticky top-[37px] z-40 bg-ebony/95 backdrop-blur-xl border-b border-ebonyCard shadow-2xl w-full max-w-[100vw] overflow-x-hidden">
+    <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-1 sm:gap-3">
+        
+        <!-- Logo Souverain Sécurisé (Anti-troncature multi-langues) -->
+        <a href="#top" class="flex items-center gap-1.5 group min-w-0 flex-1 lg:flex-initial overflow-hidden">
+            <svg class="w-8 h-8 sm:w-11 sm:h-11 shrink-0 drop-shadow-lg gold-border-glow rounded-xl transition transform group-hover:scale-105" viewBox="0 0 100 100">
+                <polygon points="50,5 95,25 95,75 50,95 5,75 5,25" stroke="#d4af37" stroke-width="4" fill="#0a192f"/>
+                <circle cx="50" cy="50" r="12" fill="#d4af37"/>
+            </svg>
+            <div class="min-w-0">
+                <div class="flex items-center gap-1 flex-wrap">
+                    <span class="font-serif text-xs sm:text-2xl font-bold tracking-wider text-white whitespace-nowrap">e-META <span class="gold-gradient">LABS</span></span>
+                    <span class="text-[7px] sm:text-[10px] uppercase tracking-widest px-1 py-0.5 rounded bg-gold/10 text-gold border border-gold/30 font-mono shrink-0">SASU</span>
+                </div>
+                <p class="text-[8px] sm:text-[10px] text-slate-400 tracking-wider font-mono truncate hidden sm:block" data-i18n="brand.tagline">AUDIT DÉCISIONNEL &amp; STRATEGIC ENGINE</p>
+            </div>
+        </a>
+
+        <!-- Navigation Desktop -->
+        <nav class="hidden lg:flex items-center gap-5 text-xs font-medium text-slate-300 font-mono">
+            <a href="#manifeste" class="hover:text-gold transition" data-i18n="nav_manifesto">Manifeste</a>
+            <a href="#piliers" class="hover:text-gold transition" data-i18n="nav_pillars">Trois Piliers</a>
+            <a href="#expertises" class="hover:text-gold transition" data-i18n="nav_sectors">10 Secteurs</a>
+            <a href="#offres" class="hover:text-gold transition" data-i18n="nav_tiers">Protocoles (3 Paliers)</a>
+            <a href="#terminal" class="hover:text-gold transition" data-i18n="nav_terminal">Terminal d'Ingestion</a>
+            <a href="#verification" class="hover:text-gold transition" data-i18n="nav_proof">Preuve SHA-256</a>
+        </nav>
+
+        <!-- Actions Rapides & Menu Mobile (Garantie anti-débordement) -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <a href="tracker.html" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ebonyCard border border-ebonyBorder text-xs text-slate-300 hover:text-gold hover:border-gold/40 transition font-mono" title="Accéder au Cockpit de Suivi" data-i18n-title="a11y.tracker">
+                <i data-lucide="compass" class="w-3.5 h-3.5 text-gold"></i>
+                <span data-i18n="nav_tracker">Cockpit Tracker</span>
+            </a>
+            <a href="expert.html" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ebonyCard border border-ebonyBorder text-xs text-slate-300 hover:text-gold hover:border-gold/40 transition font-mono" title="Portail des Experts Accrédités" data-i18n-title="a11y.experts">
+                <i data-lucide="user-check" class="w-3.5 h-3.5 text-gold"></i>
+                <span data-i18n="nav_desk">Desk Exécutif</span>
+            </a>
+            
+            <!-- Bouton Saisine ultra-compact sur mobile pour libérer la place du menu burger -->
+            <button onclick="openSaisineModal()" class="inline-flex items-center gap-1 px-2 py-1.5 sm:px-5 sm:py-2.5 rounded-xl bg-gradient-to-r from-goldDark via-gold to-goldLight text-ebony font-bold text-[10px] sm:text-xs uppercase tracking-wider shadow-lg gold-glow transition transform hover:-translate-y-0.5 shrink-0" title="Démarrer une Saisine">
+                <i data-lucide="zap" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+                <span class="text-[10px] sm:text-xs" data-i18n="nav_start">Saisine</span>
+            </button>
+
+            <!-- Bouton Menu Burger tactile (Toujours visible et cliquable en FR et autres langues) -->
+            <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-ebonyCard text-slate-300 hover:text-gold border border-ebonyBorder shrink-0" aria-label="Menu Mobile">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Menu Déroulant Mobile Raffiné, Encadré et Scrollable -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-ebonyCard/98 backdrop-blur-2xl border-b border-ebonyBorder px-4 sm:px-6 py-4 space-y-2 font-mono text-xs shadow-2xl max-h-[75vh] overflow-y-auto box-border">
+        <a href="#manifeste" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-gold py-2 border-b border-ebonyBorder/40" data-i18n="nav_manifesto">Manifeste Souverain</a>
+        <a href="#piliers" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-gold py-2 border-b border-ebonyBorder/40" data-i18n="nav_pillars_full">Trois Piliers Fondamentaux</a>
+        <a href="#expertises" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-gold py-2 border-b border-ebonyBorder/40" data-i18n="nav_sectors_full">Cockpit des 10 Secteurs</a>
+        <a href="#offres" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-gold py-2 border-b border-ebonyBorder/40" data-i18n="nav_tiers">Protocoles en 3 Paliers</a>
+        <a href="#terminal" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-gold py-2 border-b border-ebonyBorder/40" data-i18n="nav_terminal">Terminal d'Ingestion</a>
+        <a href="#verification" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-gold py-2 border-b border-ebonyBorder/40" data-i18n="nav_verify">Vérification SHA-256 OTS</a>
+        <div class="pt-3 pb-1 flex gap-2">
+            <a href="tracker.html" class="flex-1 py-2 rounded-xl bg-ebony text-center text-slate-300 border border-ebonyBorder hover:text-gold font-semibold text-[11px]" data-i18n="nav_tracker">Tracker</a>
+            <a href="expert.html" class="flex-1 py-2 rounded-xl bg-ebony text-center text-slate-300 border border-ebonyBorder hover:text-gold font-semibold text-[11px]" data-i18n="nav_desk">Desk Exécutif</a>
+        </div>
+    </div>
+</header>
+    <!-- 3. SECTION HERO & DASHBOARD STRATÉGIQUE CONSOLIDÉ -->
+    <section class="relative pt-20 pb-20 overflow-hidden" id="top">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gold/10 rounded-full blur-[150px] pointer-events-none"></div>
+        <div class="absolute top-10 right-10 w-[350px] h-[350px] bg-blue-600/5 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <div class="lg:col-span-7 space-y-6 text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ebonyCard border border-gold/30 text-xs text-gold uppercase tracking-widest font-mono shadow-inner">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="hero.kicker">Cabinet d'Arbitrage Stratégique Augmenté • Édition 2026</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.12]">
+                        <span data-i18n="hero_title_1">Strategic Intelligence,</span><br>
+                        <span class="gold-gradient" data-i18n="hero_title_2">Audit Décisionnel &amp; Strategic Engine</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed font-light" id="ui-hero-subtitle" data-i18n="hero.subtitle">
+                        e-META LABS conçoit des systèmes d'analyse, de gouvernance et de pilotage stratégique pour transformer les données en décisions rapides, fiables et créatrices de valeur par l'alliance souveraine de l'intelligence algorithmique, de la cryptographie probatoire et du jugement expert de terrain.
+                    </p>
+
+                    <div class="p-4 rounded-2xl glass-card border-l-4 border-l-gold flex items-start gap-3 text-xs text-slate-300 font-mono" id="ui-banner-ots">
+                        <span class="text-gold text-lg shrink-0">🛡️</span>
+                        <p id="hero-sovereignty" data-i18n="hero.sovereignty" data-i18n-rich-text="true"><strong>Souveraineté Absolue :</strong> Vos mandats sont scellés par preuve d'antériorité immuable via <a href="https://opentimestamps.org/" target="_blank" rel="noopener noreferrer" class="text-gold underline hover:text-goldLight">OpenTimestamps.org</a> et ancrés sur la Blockchain Bitcoin dès l'instant T+0.</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
+                        <button onclick="openSaisineModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-goldDark via-gold to-goldLight text-ebony font-bold text-sm shadow-xl gold-glow transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2" data-i18n="hero.cta.mandate">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            <span>Démarrer une Saisine</span>
+                        </button>
+                        <a href="#terminal" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-ebonyCard border border-gold/30 text-slate-200 hover:text-gold font-semibold text-sm transition flex items-center justify-center gap-2 hover:border-gold" data-i18n="hero.cta.terminal">
+                            <i data-lucide="terminal" class="w-4 h-4 text-gold"></i>
+                            <span>Accéder au Terminal</span>
+                        </a>
+                        <a href="#verification" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-ebony text-slate-300 hover:text-gold font-mono text-xs border border-ebonyBorder flex items-center justify-center gap-2 hover:border-gold/40">
+                            <i data-lucide="search" class="w-4 h-4 text-gold"></i>
+                            <span data-i18n="nav_verify">Vérifier SHA-256</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6">
+                        <div class="glass-card p-4 rounded-xl border border-ebonyBorder text-center hover:border-gold/40 transition">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-gold font-mono">+148%</div>
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400 mt-1 font-mono" data-i18n="metric_roi">ROI Projeté</div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border border-ebonyBorder text-center hover:border-gold/40 transition">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono">96.4%</div>
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400 mt-1 font-mono" data-i18n="metric_precision">Précision Audit</div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border border-ebonyBorder text-center hover:border-gold/40 transition">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-gold font-mono">-41%</div>
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400 mt-1 font-mono" data-i18n="metric_time">Délai Décision</div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border border-ebonyBorder text-center hover:border-gold/40 transition">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono">32%</div>
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400 mt-1 font-mono" data-i18n="metric_efficiency">Gain Efficacité</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <aside class="dashboard glass-card p-6 sm:p-8 rounded-3xl border border-gold/30 shadow-2xl relative" aria-label="Dashboard de performance stratégique" data-i18n-aria-label="a11y.dashboard">
+                        <div class="dashboard-head flex justify-between items-center pb-4 mb-4 border-b border-ebonyBorder">
+                            <div>
+                                <span class="text-[10px] font-mono text-gold tracking-widest uppercase block" data-i18n="dashboard.kicker">TABLEAU DE BORD •</span>
+                                <h2 class="font-serif text-lg font-bold text-white tracking-wide" data-i18n="dashboard.title">PERFORMANCE STRATÉGIQUE</h2>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-mono">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span data-i18n="dashboard.status">EN EXPLOITATION</span>
+                            </span>
+                        </div>
+
+                        <p class="text-xs font-mono text-gold mb-3 flex items-center gap-1.5" id="dashboard-sector-title">
+                            <i data-lucide="target" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="sector.agro">Agro-industrie &amp; Souveraineté Alimentaire</span>
+                        </p>
+
+                        <div class="chart-wrap relative bg-ebony rounded-2xl p-4 border border-ebonyBorder mb-6 overflow-hidden">
+                            <div class="flex justify-between items-center text-[10px] font-mono text-slate-400 mb-2">
+                                <span data-i18n="dashboard.impact">INDICE D'IMPACT CONSOLIDÉ</span>
+                                <span class="text-gold">2024 — 2026</span>
+                            </div>
+
+                            <svg class="w-full h-44 performance-chart" viewBox="0 0 600 300" preserveAspectRatio="none" aria-label="Graphique de performance ascendante" data-i18n-aria-label="a11y.performance" role="img">
+                                <defs>
+                                    <linearGradient id="performance-stroke" x1="0" x2="1" y1="0" y2="0">
+                                        <stop offset="0%" stop-color="#aa8620" />
+                                        <stop offset="55%" stop-color="#d4af37" />
+                                        <stop offset="100%" stop-color="#fceaa7" />
+                                    </linearGradient>
+                                    <linearGradient id="performance-fill" x1="0" x2="0" y1="0" y2="1">
+                                        <stop offset="0%" stop-color="#d4af37" stop-opacity=".28" />
+                                        <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
+                                    </linearGradient>
+                                </defs>
+                                <path id="performance-area" d="M0 240 C58 228 65 196 120 207 S192 175 245 182 S310 137 365 150 S428 102 478 112 S540 56 600 44 L600 300 L0 300 Z" fill="url(#performance-fill)" />
+                                <path id="performance-line" d="M0 240 C58 228 65 196 120 207 S192 175 245 182 S310 137 365 150 S428 102 478 112 S540 56 600 44" fill="none" stroke="url(#performance-stroke)" stroke-width="3" vector-effect="non-scaling-stroke" />
+                                <circle id="performance-point-1" cx="120" cy="207" r="5" fill="#d4af37" />
+                                <circle id="performance-point-2" cx="365" cy="150" r="5" fill="#d4af37" />
+                                <circle id="performance-point-3" cx="600" cy="44" r="6" fill="#fceaa7" class="pulse-gold" />
+                            </svg>
+                            <span class="absolute top-8 right-6 text-xl font-bold font-mono text-gold" id="chart-rise">+24%</span>
+                        </div>
+
+                        <div class="metric-row grid grid-cols-3 gap-2.5">
+                            <div class="metric-box bg-ebony p-3 rounded-xl border border-ebonyBorder text-center">
+                                <span id="metric-label-1" class="text-[10px] text-slate-400 font-mono block" data-i18n="metric.agro.1">RENDEMENT</span>
+                                <strong id="metric-value-1" class="text-sm font-bold text-gold font-mono">+24%</strong>
+                            </div>
+                            <div class="metric-box bg-ebony p-3 rounded-xl border border-ebonyBorder text-center">
+                                <span id="metric-label-2" class="text-[10px] text-slate-400 font-mono block" data-i18n="metric.agro.2">PERTES STOCK</span>
+                                <strong id="metric-value-2" class="text-sm font-bold text-emerald-400 font-mono">-18%</strong>
+                            </div>
+                            <div class="metric-box bg-ebony p-3 rounded-xl border border-ebonyBorder text-center">
+                                <span id="metric-label-3" class="text-[10px] text-slate-400 font-mono block" data-i18n="metric.agro.3">CHAÎNE FROID</span>
+                                <strong id="metric-value-3" class="text-sm font-bold text-white font-mono">99.8%</strong>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MANIFESTE SOUVERAIN & LES TROIS PILIERS DE L'AUDIT -->
+    <section id="manifeste" class="py-24 bg-ebonyCard/40 border-y border-ebonyBorder relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs uppercase tracking-widest text-gold font-mono" data-i18n="manifesto_doctrine">Doctrine &amp; Méthode Souveraine</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white" data-i18n="manifesto_title">Le Manifeste Souverain e-META LABS</h2>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="manifesto_desc">
+                    La transformation ne se décrète pas au moyen d’un outil. Elle se conduit à partir d’une compréhension exacte du terrain, d’une analyse disciplinée des faits et d’arbitrages assumés par les personnes responsables.
+                </p>
+            </div>
+
+            <!-- Grille stable des 3 piliers avec alignement items-stretch -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch" id="piliers">
+                <!-- Pilier 1 -->
+                <div class="glass-card p-8 rounded-3xl border border-ebonyBorder hover:border-gold/50 transition duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-6 group-hover:scale-110 transition">
+                            <i data-lucide="cpu" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-3" data-i18n="pillar1_title">Intelligence Algorithmique (CORTEX)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light" data-i18n="pillar1_desc">
+                            Organisation et analyse à distance des éléments transmis, identification des incohérences, vectorisation Qdrant, comparaison de scénarios et préparation des pistes d'orientation.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 font-mono pt-6 border-t border-ebonyBorder">
+                        <li class="flex items-center gap-2" data-i18n="pillar1_item1"><i data-lucide="check" class="w-3.5 h-3.5 text-gold shrink-0"></i> Distinctions faits / hypothèses</li>
+                        <li class="flex items-center gap-2" data-i18n="pillar1_item2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold shrink-0"></i> Modélisation de scénarios critiques</li>
+                        <li class="flex items-center gap-2" data-i18n="pillar1_item3"><i data-lucide="check" class="w-3.5 h-3.5 text-gold shrink-0"></i> Traçabilité des sources documentaires</li>
+                    </ul>
+                </div>
+
+                <!-- Pilier 2 -->
+                <div class="glass-card p-8 rounded-3xl border border-ebonyBorder hover:border-gold/50 transition duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-6 group-hover:scale-110 transition">
+                            <i data-lucide="lock" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-3" data-i18n="pillar2_title">Cryptographie Probatoire</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light" data-i18n="pillar2_desc">
+                            Calcul d'une empreinte cryptographique SHA-256 à partir du jeu de données de la saisine, couplé à un horodatage OpenTimestamps pour attester techniquement de l'intégrité et de l'antériorité.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 font-mono pt-6 border-t border-ebonyBorder">
+                        <li class="flex items-center gap-2" data-i18n="pillar2_item1"><i data-lucide="check" class="w-3.5 h-3.5 text-gold shrink-0"></i> Empreinte SHA-256 immuable</li>
+                        <li class="flex items-center gap-2" data-i18n="pillar2_item2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold shrink-0"></i> Ancrage Bitcoin OpenTimestamps</li>
+                        <li class="flex items-center gap-2" data-i18n="pillar2_item3"><i data-lucide="check" class="w-3.5 h-3.5 text-gold shrink-0"></i> Opposabilité juridique contractuelle</li>
+                    </ul>
+                </div>
+
+                <!-- Pilier 3 : Arbitrage Humain (Desk Exécutif - Option 1 concise & choc) -->
+                <div class="glass-card p-8 rounded-3xl border border-gold/30 hover:border-gold transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-6">
+                            <i data-lucide="user-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-4" data-i18n="pillar3.title">Arbitrage Humain — Desk Exécutif</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6 font-light" data-i18n="pillar3.desc">
+                            « Au-delà de l'algorithme, l'expertise sur-mesure. Notre Desk Exécutif active l'expert idoine pour porter et certifier votre décision. »
+                        </p>
+                    </div>
+                    <ul class="space-y-3 pt-6 border-t border-ebonyBorder text-xs font-mono text-slate-300">
+                        <li class="flex items-center gap-2 text-gold">
+                            <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+                            <span data-i18n="pillar3.item1">Matching d'experts sur-mesure</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gold">
+                            <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+                            <span data-i18n="pillar3.item2">Validation exécutive et signature</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gold">
+                            <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+                            <span data-i18n="pillar3.item3">SLA de saisine garanti (2h)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Chapitre 19 — Vivier Multidisciplinaire -->
+            <div class="mt-16 glass-card p-8 rounded-3xl border border-gold/30 bg-gradient-to-r from-ebonyCard via-ebony to-ebonyCard">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-gold/10 text-gold text-xs font-mono uppercase" data-i18n="ch19.kicker">
+                            <i data-lucide="users" class="w-3.5 h-3.5"></i> Chapitre 19 — Le Vivier Multidisciplinaire du Desk Exécutif
+                        </div>
+                        <h4 class="font-serif text-2xl font-bold text-white" data-i18n="ch19.title">L'Expertise Humaine sur-Mesure dans Tous les Domaines</h4>
+                        <p class="text-slate-400 text-sm max-w-2xl font-light" data-i18n="ch19.desc">
+                            L'IA pose le diagnostic, l'expert humain tranche et s'engage. Quel que soit votre domaine d'activité, notre Desk Exécutif mobilise sur demande le spécialiste idéal pour porter la responsabilité de votre décision.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full lg:w-auto font-mono text-xs">
+                        <div class="px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-center">
+                            <span class="text-gold font-bold block text-sm" data-i18n="ch19.pt1.title">1. Finance &amp; M&amp;A</span>
+                            <span class="text-[11px] text-slate-400" data-i18n="ch19.pt1.sub">Levées &amp; valorisations</span>
+                        </div>
+                        <div class="px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-center">
+                            <span class="text-gold font-bold block text-sm" data-i18n="ch19.pt2.title">2. Droit &amp; Fiscalité</span>
+                            <span class="text-[11px] text-slate-400" data-i18n="ch19.pt2.sub">Conformité &amp; contrats</span>
+                        </div>
+                        <div class="px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-center">
+                            <span class="text-gold font-bold block text-sm" data-i18n="ch19.pt3.title">3. Géographie &amp; Foncier</span>
+                            <span class="text-[11px] text-slate-400" data-i18n="ch19.pt3.sub">Flux &amp; titres</span>
+                        </div>
+                        <div class="px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-center">
+                            <span class="text-gold font-bold block text-sm" data-i18n="ch19.pt4.title">4. Comptabilité &amp; Audit</span>
+                            <span class="text-[11px] text-slate-400" data-i18n="ch19.pt4.sub">Bilan &amp; risques</span>
+                        </div>
+                        <div class="px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-center col-span-2 sm:col-span-2">
+                            <span class="text-gold font-bold block text-sm" data-i18n="ch19.pt5.title">5. Stratégie &amp; Gouvernance</span>
+                            <span class="text-[11px] text-slate-400" data-i18n="ch19.pt5.sub">Management &amp; transformation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. COCKPIT SECTORIEL INTERACTIF (10 SECTEURS D'EXCELLENCE) -->
+    <section class="sector-cockpit py-24 relative" id="expertises" aria-labelledby="sector-title">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="text-xs uppercase tracking-widest text-gold font-mono" data-i18n="sectors.kicker">ESPACE DÉCIDEUR •</span>
+                <h2 id="sector-title" class="font-serif text-3xl sm:text-5xl font-bold text-white" data-i18n="sectors.title">COCKPIT SECTORIEL INTERACTIF</h2>
+                <p class="text-slate-400 text-sm sm:text-base font-light" data-i18n="sectors.description">Sélectionnez une expertise pour charger dynamiquement ses stress-tests, ses indicateurs et préparer votre mandat.</p>
+            </div>
+
+            <div class="sector-selector flex flex-wrap justify-center gap-2 mb-10" role="group" aria-label="Sélectionner un secteur d'expertise" data-i18n-aria-label="sectors.selector">
+                <button class="sector-badge is-active px-3.5 py-2 rounded-xl text-xs font-semibold font-mono border transition bg-gold text-ebony border-gold" type="button" data-sector="agro" data-i18n="sector.agro" aria-pressed="true" onclick="selectSector('agro')">Agro-industrie &amp; Souveraineté</button>
+                <button class="sector-badge px-3.5 py-2 rounded-xl text-xs font-semibold font-mono border transition bg-ebony text-slate-300 border-ebonyBorder hover:border-gold" type="button" data-sector="energy" data-i18n="sector.energy" aria-pressed="false" onclick="selectSector('energy')">Énergie, Mines &amp; Transition</button>
+                <button class="sector-badge px-3.5 py-2 rounded-xl text-xs font-semibold font-mono border transition bg-ebony text-slate-300 border-ebonyBorder hover:border-gold" type="button" data-sector="banking" data-i18n="sector.banking" aria-pressed="false" onclick="selectSector('banking')">Banque, FinTech &amp; Assurance</button>
+                <button class="sector-badge px-3.5 py-2 rounded-xl text-xs font-semibold font-mono border transition bg-ebony text-slate-300 border-ebonyBorder hover:border-gold" type="button" data-sector="logistics" data-i18n="sector.logistics" aria-pressed="false" onclick="selectSector('logistics')">Logistique, Ports &amp; Supply Chain</button>
+                <button class="sector-badge px-3.5 py-2 rounded-xl text-xs font-semibold font-mono border transition bg-ebony text-slate-300 border-ebonyBorder hover:border-gold" type="button" data-sector="health" data-i18n="sector.health" aria-pressed="false" onclick="selectSector('health')">Santé, Pharma &amp; Bio</button>
+                <button class="sector-badge px-3.5 py-2 rounded-xl text-xs font-semibold font-mono border transition bg-ebony text-slate-300 border-ebonyBorder hover:border-gold" type="button" data-sector="telecom" data-i18n="sector.telecom" aria-pressed="false" onclick="selectSector('telecom')">Télécoms, Cloud &amp; Infra</button>
+                <button class="sector-badge px-3.5 py-2 rounded-xl text-xs font-semibold font-mono border transition bg-ebony text-slate-300 border-ebonyBorder hover:border-gold" type="button" data-sector="property" data-i18n="sector.property" aria-pressed="false" onclick="selectSector('property')">BTP, Immobilier &amp; Foncier</button>
+                <button class="sector-badge px-3.5 py-2 rounded-xl text-xs font-semibold font-mono border transition bg-ebony text-slate-300 border-ebonyBorder hover:border-gold" type="button" data-sector="manufacturing" data-i18n="sector.manufacturing" aria-pressed="false" onclick="selectSector('manufacturing')">Industrie &amp; Transformation</button>
+                <button class="sector-badge px-3.5 py-2 rounded-xl text-xs font-semibold font-mono border transition bg-ebony text-slate-300 border-ebonyBorder hover:border-gold" type="button" data-sector="public" data-i18n="sector.public" aria-pressed="false" onclick="selectSector('public')">Secteur Public &amp; Para-public</button>
+                <button class="sector-badge px-3.5 py-2 rounded-xl text-xs font-semibold font-mono border transition bg-ebony text-slate-300 border-ebonyBorder hover:border-gold" type="button" data-sector="retail" data-i18n="sector.retail" aria-pressed="false" onclick="selectSector('retail')">Distribution, Retail &amp; Négoce</button>
+            </div>
+
+            <div class="sector-details-panel glass-card p-8 rounded-3xl border border-gold/30 shadow-2xl relative" id="sector-details-panel" aria-labelledby="sector-details-title" aria-live="polite">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-6 border-b border-ebonyBorder mb-6">
+                    <div>
+                        <span class="text-xs font-mono text-gold tracking-widest uppercase block" data-i18n="sector.details.kicker">ARBITRAGE SECTORIEL •</span>
+                        <h3 id="sector-details-title" class="font-serif text-2xl font-bold text-white">
+                            <span data-i18n="sector.details.title">Axes Stratégiques &amp; Stress-Tests Dédiés</span>
+                            <span aria-hidden="true" class="text-gold"> — </span>
+                            <span id="sector-details-active-name" class="gold-gradient" data-i18n="sector.agro">Agro-industrie &amp; Souveraineté Alimentaire</span>
+                        </h3>
+                    </div>
+                    <button class="button button-gold px-6 py-3.5 rounded-xl bg-gradient-to-r from-goldDark via-gold to-goldLight text-ebony font-bold text-xs uppercase tracking-wider shadow-lg gold-glow transition" type="button" onclick="initializeSectorMandate()" data-i18n="sector.details.button">
+                        INITIALISER MON MANDAT DANS CE SECTEUR →
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="sectorDynamicCards">
+                    <div class="p-5 rounded-2xl bg-ebony border border-ebonyBorder space-y-2">
+                        <h4 class="text-xs font-mono text-gold uppercase flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4"></i><span data-i18n="sector.detail.audit">Grille d'Audit Ciblée</span></h4>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light" id="activeSectorAudit" data-i18n="sector.agro.audit">Approvisionnement, saisonnalité, rendement agricole/industriel, pertes post-récolte, traçabilité des lots et chaîne du froid.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-ebony border border-ebonyBorder space-y-2">
+                        <h4 class="text-xs font-mono text-gold uppercase flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4"></i><span data-i18n="sector.detail.stress">Stress-Tests Structurés</span></h4>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light" id="activeSectorStress" data-i18n="sector.agro.stress">Baisse de rendement climatique, flambée des intrants/transport, panne d'équipement critique et rupture frigorifique.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-ebony border border-ebonyBorder space-y-2">
+                        <h4 class="text-xs font-mono text-gold uppercase flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4"></i><span data-i18n="sector.detail.indicators">Indicateurs Clés Dédiés</span></h4>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light" id="activeSectorIndicators" data-i18n="sector.agro.indicators">Taux de pertes post-récolte, rendement matière unitaire, durée de stockage et BFR saisonnier calibré.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille stable des 10 secteurs d'excellence -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-8 items-stretch" id="sectorsGrid">
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PROTOCOLE EN 3 PALIERS (TARIFICATION MULTI-DEVISE) -->
+    <section class="section accreditation-section py-24 bg-ebonyCard/40 border-y border-ebonyBorder" id="offres">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-xs uppercase tracking-widest text-gold font-mono" data-i18n="offers.number">SECTION 01 • MANDATS &amp; PROTOCOLES</span>
+                <h2 id="ui-title-01" class="font-serif text-3xl sm:text-5xl font-bold text-white" data-i18n="offers.title">Le Protocole d'Audit en 3 Paliers</h2>
+                <p id="ui-offer-intro" class="text-slate-400 text-sm sm:text-base font-light" data-i18n="offers.description">Retenez un niveau de mandat pour initialiser le registre d'ingestion et sceller les livrables opposables.</p>
+            </div>
+
+            <!-- Grille stable alignée items-stretch pour les 3 paliers -->
+            <div class="pricing-grid grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- PALIER 01 : DÉCOUVERTE -->
+                <article class="plan-card glass-card p-8 rounded-3xl border border-ebonyBorder flex flex-col justify-between hover:border-gold/40 transition">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="plan-index text-xs font-mono uppercase px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700" data-i18n="offers.tier.1">PALIER 01</span>
+                            <span class="plan-mark text-gold text-lg font-mono" aria-hidden="true">◇</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-3" data-i18n="offers.plan.discovery">Diagnostic Découverte</h3>
+                        <p class="plan-description text-slate-400 text-xs sm:text-sm leading-relaxed mb-6 font-light" id="ui-starter-desc" data-i18n="offers.starter.description">
+                            Orientation d'urgence et premier cadrage pour faire ressortir les sujets nécessitant une décision ou investigation complémentaire.
+                        </p>
+
+                        <p class="plan-price text-3xl font-extrabold text-white font-mono mb-6" id="ui-price-starter">
+                            <span class="price-amount text-gold" id="price-starter" data-eur="0 €" data-usd="$0" data-xof="0 XOF">0 €</span>
+                            <span class="text-xs text-slate-400 font-normal" data-i18n="offers.price.free">/ Offert</span>
+                        </p>
+
+                        <ul class="plan-features space-y-3 text-xs sm:text-sm text-slate-300 mb-8 font-mono">
+                            <li id="ui-st-1" class="flex items-center gap-2" data-i18n="offers.starter.item.1"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> 1 Diagnostic Découverte offert (3 à 5 pages)</li>
+                            <li id="ui-st-2" class="flex items-center gap-2" data-i18n="offers.starter.item.2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Jusqu'à 3 failles ou points de vigilance prioritaires</li>
+                            <li id="ui-st-3" class="flex items-center gap-2" data-i18n="offers.starter.item.3"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Score de maturité sectorielle préliminaire</li>
+                            <li id="ui-st-4" class="flex items-center gap-2" data-i18n="offers.starter.item.4"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Restitution par e-mail sécurisé</li>
+                            <li class="feature-warning flex items-center gap-2 text-slate-500" data-i18n="offers.starter.warning"><i data-lucide="x" class="w-4 h-4 text-rose-500 shrink-0"></i> Scellement probatoire OTS non inclus</li>
+                        </ul>
+                    </div>
+                    <button class="button button-outline plan-button w-full py-3.5 rounded-xl bg-ebonyCard border border-gold/40 text-gold font-bold text-xs uppercase tracking-wider hover:bg-gold hover:text-ebony transition font-mono" id="ui-btn-starter" type="button" onclick="selectPlan('tier1_name', 'price-starter')" data-i18n="tier1_btn">
+                        SÉLECTIONNER CE PALIER
+                    </button>
+                </article>
+
+                <!-- PALIER 02 : MANDAT CERTIFIÉ -->
+                <article class="plan-card plan-featured glass-card p-8 rounded-3xl border-2 border-gold flex flex-col justify-between shadow-2xl relative gold-border-glow">
+                    <div class="recommended-badge absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-ebony text-[11px] font-extrabold uppercase tracking-widest font-mono shadow-md whitespace-nowrap" id="ui-pro-badge" data-i18n="offers.pro.badge">
+                        RECOMMANDÉ DIRECTION • LE PLUS DEMANDÉ
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-6 mt-2">
+                            <span class="plan-index text-xs font-mono uppercase px-3 py-1 rounded-full bg-gold/10 text-gold border border-gold/30" data-i18n="offers.tier.2">PALIER 02</span>
+                            <span class="plan-mark text-gold text-lg font-mono">✦</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-3" data-i18n="offers.plan.certified">Mandat Certifié</h3>
+                        <p class="plan-description text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 font-light" id="ui-pro-desc" data-i18n="offers.pro.description">
+                            Investigation décisionnelle approfondie, modélisation de stress-tests, rapport certifié de 15 à 25 pages et scellement d'intégrité.
+                        </p>
+
+                        <p class="plan-price text-3xl font-extrabold text-gold font-mono mb-1" id="ui-price-pro">
+                            <span class="price-amount" id="price-certified" data-eur="280 €" data-usd="$305" data-xof="185 000 XOF">280 €</span>
+                            <span class="text-xs text-slate-400 font-normal" data-i18n="offers.price.mandate">/ Pack 3 Missions</span>
+                        </p>
+                        <p class="price-equivalent text-xs text-slate-400 font-mono mb-6" id="price-equivalent-certified" data-i18n="offers.price.equivalent.certified">Équivalent : 185 000 XOF</p>
+
+                        <ul class="plan-features space-y-3 text-xs sm:text-sm text-slate-200 mb-8 font-mono">
+                            <li id="ui-pr-1" class="flex items-center gap-2" data-i18n="offers.pro.item.1"><i data-lucide="check-circle" class="w-4 h-4 text-gold shrink-0"></i> 3 Missions Certifiées incluses (15 à 25 pages / dossier)</li>
+                            <li id="ui-pr-2" class="flex items-center gap-2" data-i18n="offers.pro.item.2"><i data-lucide="check-circle" class="w-4 h-4 text-gold shrink-0"></i> Revue &amp; contreseing de l'Expert Exécutif</li>
+                            <li id="ui-pr-3" class="flex items-center gap-2" data-i18n="offers.pro.item.3"><i data-lucide="check-circle" class="w-4 h-4 text-gold shrink-0"></i> Modélisation de stress-tests sectoriels</li>
+                            <li id="ui-pr-4" class="flex items-center gap-2" data-i18n="offers.pro.item.4"><i data-lucide="check-circle" class="w-4 h-4 text-gold shrink-0"></i> Scellement SHA-256 + Bitcoin OTS</li>
+                            <li class="flex items-center gap-2" data-i18n="offers.pro.item.5"><i data-lucide="check-circle" class="w-4 h-4 text-gold shrink-0"></i> Référence de mission attribuée après scellement</li>
+                            <li class="flex items-center gap-2" data-i18n="offers.pro.item.6"><i data-lucide="check-circle" class="w-4 h-4 text-gold shrink-0"></i> Notification WhatsApp sécurisée directe</li>
+                        </ul>
+                    </div>
+                    <button class="button button-gold plan-button w-full py-4 rounded-xl bg-gradient-to-r from-goldDark via-gold to-goldLight text-ebony font-bold text-xs uppercase tracking-widest shadow-xl gold-glow hover:opacity-95 transition font-mono" id="ui-btn-pro" type="button" onclick="selectPlan('tier2_name', 'price-certified')" data-i18n="tier2_btn">
+                        ENGAGER LE MANDAT CERTIFIÉ
+                    </button>
+                </article>
+
+                <!-- PALIER 03 : CHAMBRE EXÉCUTIVE -->
+                <article class="plan-card glass-card p-8 rounded-3xl border border-ebonyBorder flex flex-col justify-between hover:border-gold/40 transition">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="plan-index text-xs font-mono uppercase px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700" data-i18n="offers.tier.3">PALIER 03</span>
+                            <span class="plan-mark text-gold text-lg font-mono">⬡</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-3" data-i18n="offers.plan.executive">Chambre Exécutive</h3>
+                        <p class="plan-description text-slate-400 text-xs sm:text-sm leading-relaxed mb-6 font-light" id="ui-expert-desc" data-i18n="offers.executive.description">
+                            Accompagnement stratégique permanent ou récurrent pour les comités de direction, groupes, filiales ou institutions majeures.
+                        </p>
+
+                        <p class="plan-price text-3xl font-extrabold text-white font-mono mb-1" id="ui-price-expert">
+                            <span class="price-amount text-gold" id="price-executive" data-eur="1 450 €" data-usd="$1,580" data-xof="950 000 XOF">1 450 €</span>
+                            <span class="text-xs text-slate-400 font-normal" data-i18n="offers.price.month">/ Mois</span>
+                        </p>
+                        <p class="price-equivalent text-xs text-slate-400 font-mono mb-6" id="price-equivalent-executive" data-i18n="offers.price.equivalent.executive">Équivalent : 950 000 XOF</p>
+
+                        <ul class="plan-features space-y-3 text-xs sm:text-sm text-slate-300 mb-8 font-mono">
+                            <li id="ui-ex-1" class="flex items-center gap-2" data-i18n="offers.executive.item.1"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> 10 Missions Stratégiques / mois (groupe &amp; filiales)</li>
+                            <li id="ui-ex-2" class="flex items-center gap-2" data-i18n="offers.executive.item.2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Anticipation macroéconomique &amp; géopolitique</li>
+                            <li id="ui-ex-3" class="flex items-center gap-2" data-i18n="offers.executive.item.3"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Arbitrages d'investissement &amp; allocation de capital</li>
+                            <li id="ui-ex-4" class="flex items-center gap-2" data-i18n="offers.executive.item.4"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Restitution confidentielle avec le collège d'experts</li>
+                            <li class="flex items-center gap-2" data-i18n="offers.executive.item.5"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Registre probatoire privatif &amp; revue périodique</li>
+                        </ul>
+                    </div>
+                    <button class="button button-outline plan-button w-full py-3.5 rounded-xl bg-ebonyCard border border-gold/40 text-gold font-bold text-xs uppercase tracking-wider hover:bg-gold hover:text-ebony transition font-mono" id="ui-btn-expert" type="button" onclick="selectPlan('tier3_name', 'price-executive')" data-i18n="tier3_btn">
+                        MANDATER LA CHAMBRE
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TERMINAL D'INGESTION DÉCISIONNELLE (150 CARACTÈRES) -->
+    <section class="section terminal-section py-24 relative" id="terminal">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="text-xs uppercase tracking-widest text-gold font-mono" data-i18n="terminal.number">SECTION 02 • SOUVERAINETÉ OPÉRATIONNELLE</span>
+                <h2 id="ui-terminal-title" class="font-serif text-3xl sm:text-5xl font-bold text-white" data-i18n="terminal.title">Terminal d'Ingestion Décisionnelle</h2>
+                <p id="ui-terminal-desc" class="text-slate-400 text-sm sm:text-base font-light" data-i18n="terminal.description">Registre sécurisé de recevabilité des mandats, analyse RAG et scellement d'intégrité (T+0).</p>
+            </div>
+
+            <div class="terminal-shell glass-card rounded-3xl border border-gold/40 shadow-2xl overflow-hidden relative" id="terminal-container">
+                <div class="terminal-header bg-ebony p-6 border-b border-ebonyBorder flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <span class="text-[10px] font-mono text-gold tracking-widest uppercase block" data-i18n="terminal.register">REGISTRE SOUVERAIN</span>
+                        <h3 class="font-serif text-lg font-bold text-white" data-i18n="terminal.ingestion">INGESTION &amp; SCELLEMENT CORTEX</h3>
+                    </div>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-[11px] font-mono text-gold">
+                        <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+                        <span data-i18n="terminal.pipeline.ready">REGISTRE PROBATOIRE CERTIFIÉ</span>
+                    </span>
+                </div>
+
+                <div class="terminal-content p-6 sm:p-10 space-y-6">
+                    <div class="reference-row bg-ebony p-4 rounded-2xl border border-ebonyBorder flex flex-wrap justify-between items-center gap-4 text-xs font-mono">
+                        <div>
+                            <span class="text-slate-400 block text-[10px]" data-i18n="terminal.reference.label">RÉFÉRENCE DE MISSION</span>
+                            <strong id="mandate-reference" class="text-gold text-sm tracking-wider" data-i18n="terminal.reference.waiting">Attribution au scellement T+0</strong>
+                            <span class="plan-selected ml-2 px-2 py-0.5 rounded bg-gold/20 text-gold text-[10px]" id="badge-plan-selected" data-i18n="offers.plan.certified">MANDAT CERTIFIÉ</span>
+                        </div>
+                        <div class="selected-sector-row">
+                            <span class="text-slate-400 block text-[10px]" data-i18n="terminal.sector.selected">SECTEUR DU MANDAT</span>
+                            <strong id="terminal-sector-name" class="text-white" data-i18n="sector.agro">Agro-industrie &amp; Souveraineté Alimentaire</strong>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="selected-sector-id" name="secteur_selectionne" value="agro" />
+
+                    <form onsubmit="handleTerminalSubmission(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="form-field space-y-1.5">
+                                <label id="ui-lbl-mission" for="mission_nom" class="block text-xs font-mono text-slate-300" data-i18n="terminal.field.entity">
+                                    NOM DE L'ENTITÉ &amp; SECTEUR D'ACTIVITÉ <span class="text-gold">*</span>
+                                </label>
+                                <input id="mission_nom" name="mission_nom" type="text" autocomplete="organization" required placeholder="Ex. : Société / groupe et domaine d'activité" data-i18n-placeholder="terminal.placeholder.entity" class="w-full px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-white text-sm focus:outline-none focus:border-gold transition font-mono" />
+                            </div>
+
+                            <div class="form-field space-y-1.5">
+                                <label id="ui-lbl-file" for="user-file" class="block text-xs font-mono text-slate-300" data-i18n="terminal.field.file">
+                                    Pièce justificative ou trame comptable <span class="text-[10px] text-slate-500">(PDF, DOCX, XLSX, PNG)</span>
+                                </label>
+                                <input id="user-file" name="piece_justificative" type="file" onchange="handleFileSelect(event)" accept=".pdf,.doc,.docx,.xlsx,.xls,.png,application/pdf" class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold file:text-ebony hover:file:bg-goldLight cursor-pointer bg-ebony border border-ebonyBorder rounded-xl p-1.5" />
+                                <span class="field-hint text-[10px] text-slate-500 font-mono block mt-1" id="file-name" data-i18n="terminal.file.empty">Aucun fichier sélectionné</span>
+                            </div>
+                        </div>
+
+                        <div class="form-field space-y-1.5 mb-4">
+                            <label for="mission_pack_code" class="block text-xs font-mono text-slate-300">
+                                CODE PACK CERTIFIÉ OU CHAMBRE EXÉCUTIVE <span class="text-slate-500">(optionnel — si vous disposez déjà d'un crédit actif)</span>
+                            </label>
+                            <input id="mission_pack_code" name="pack_code" type="text" placeholder="Ex. : PACK-P2-482910 ou CHAMBRE-P3-901244" class="w-full px-4 py-2.5 rounded-xl bg-ebony border border-ebonyBorder text-gold text-xs focus:outline-none focus:border-gold transition font-mono uppercase" />
+                        </div>
+
+                        <div id="sector-plaquette-box" class="rounded-2xl bg-ebony/90 border border-gold/35 p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-ebonyBorder">
+                                <div>
+                                    <span class="text-[10px] font-mono uppercase tracking-widest text-gold block">PLAQUETTE D'ORIENTATION DÉCISIONNELLE • CADRAGE SCIENTIFIQUE</span>
+                                    <h4 id="plaquette-sector-title" class="font-serif text-base font-bold text-white">Agro-industrie &amp; Souveraineté Alimentaire</h4>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-[10px] font-mono text-gold">4 AXES DE PRÉCISION RAG</span>
+                            </div>
+
+                            <div id="plaquette-questions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+                            <div class="space-y-2">
+                                <span class="text-[11px] font-mono text-slate-400 block">Capsules de frictions sectorielles (cliquez pour intégrer à votre dossier) :</span>
+                                <div id="plaquette-tags-list" class="flex flex-wrap gap-2"></div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-ebonyBorder/70">
+                                <span class="text-[11px] text-slate-400 font-light">Renseignez tout ou partie des 4 axes pour générer une formulation calibrée pour l'audit en 20 chapitres.</span>
+                                <button type="button" onclick="synthesizeSectorBrief()" class="px-4 py-2 rounded-xl bg-gold/15 hover:bg-gold text-gold hover:text-ebony border border-gold/40 font-mono text-xs font-bold transition cursor-pointer">
+                                    ⚡ Structurer ma problématique dans le terminal
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-field terminal-context-field space-y-1.5">
+                            <label id="ui-lbl-contexte" for="mission_contexte" class="block text-xs font-mono text-slate-300" data-i18n="terminal.field.context">
+                                PROBLÉMATIQUE, EXPOSÉ DES ENJEUX &amp; VULNÉRABILITÉS <span class="text-gold">*</span>
+                            </label>
+                            <textarea id="mission_contexte" name="mission_contexte" required minlength="150" rows="4" oninput="updateCharCounter(this)" placeholder="Exposez le contexte, les enjeux critiques, les outils en place et les vulnérabilités identifiés (150 caractères minimum exigés pour recevabilité formelle)." data-i18n-placeholder="terminal.placeholder.context" class="w-full px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-white text-sm focus:outline-none focus:border-gold transition font-mono"></textarea>
+
+                            <div class="character-meter flex justify-between items-center text-[11px] font-mono text-slate-500 pt-1">
+                                <span id="context-counter" class="text-amber-400" data-i18n="terminal.counter.minimum">0 / 150 caractères minimum</span>
+                                <span class="text-gold" data-i18n="terminal.counter.ready">Condition formelle de recevabilité du mandat</span>
+                            </div>
+                        </div>
+
+                        <div class="terminal-submit-row flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-ebonyBorder">
+                            <a class="matrix-link text-xs text-gold hover:underline font-mono flex items-center gap-1.5" id="ui-link-matrice" href="#matrixModal" onclick="openModal('matrixModal'); return false;">
+                                <i data-lucide="grid" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="terminal.matrix.link">Matrice des 10 secteurs et grilles d'audit ↗</span>
+                            </a>
+
+                            <button class="button button-submit w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-goldDark via-gold to-goldLight text-ebony font-bold text-xs uppercase tracking-wider shadow-lg disabled:opacity-40 disabled:cursor-not-allowed font-mono transition" id="ui-btn-analyse" type="submit" disabled data-i18n="terminal.submit">
+                                INITIALISER LE SCELLEMENT CRYPTOGRAPHIQUE &amp; L'ANALYSE
+                            </button>
+                        </div>
+                    </form>
+
+                    <p class="form-status text-xs font-mono pt-2 text-center" id="terminal-status" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. VÉRIFICATEUR SHA-256 EN DIRECT & RECHERCHE NOCODB -->
+    <section id="verification" class="py-24 relative overflow-hidden bg-ebonyCard/30 border-t border-ebonyBorder">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="glass-card p-8 sm:p-12 rounded-3xl border border-gold/30 shadow-2xl">
+                <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 text-gold text-xs font-mono uppercase">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="verify_kicker">Registre probatoire &amp; suivi des missions</span>
+                    </div>
+                    <h2 class="font-serif text-3xl font-bold text-white" data-i18n="verify_title">Vérification de Scellement &amp; Suivi de Mission</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm font-light" data-i18n="verify_desc" data-i18n-rich-text="true">
+                        Saisissez une référence de mission attribuée pour consulter son statut, son étape et son empreinte probatoire.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto mb-6">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+                        <input type="text" id="missionInput" placeholder="Référence de mission" data-i18n-placeholder="verify_placeholder" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-ebony border border-ebonyBorder text-white text-xs sm:text-sm focus:outline-none focus:border-gold transition font-mono" />
+                    </div>
+                    <button onclick="simulateVerification()" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-goldDark via-gold to-goldLight text-ebony font-bold text-xs uppercase tracking-wider shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2 font-mono">
+                        <span data-i18n="verify_btn">Interroger</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <p id="verification-status" class="text-center text-xs text-slate-400 font-mono mb-8" role="status" aria-live="polite"></p>
+
+                <div id="simulationResult" class="hidden space-y-6 pt-6 border-t border-ebonyBorder">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-ebony border border-ebonyBorder">
+                            <span class="text-xs text-slate-400 block font-mono" data-i18n="verify_lbl_status">Statut de la Mission</span>
+                            <span id="resStatus" class="text-emerald-400 font-bold text-sm flex items-center gap-1.5 mt-1 font-mono">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i><span>—</span>
+                            </span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-ebony border border-ebonyBorder">
+                            <span class="text-xs text-slate-400 block font-mono" data-i18n="verify_lbl_sector">Secteur d'Excellence</span>
+                            <span id="resSecteur" class="text-white font-bold text-sm mt-1 block font-mono">—</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-ebony border border-ebonyBorder">
+                            <span class="text-xs text-slate-400 block font-mono" data-i18n="verify_lbl_optionb">Étape du mandat / arbitrage</span>
+                            <span id="resOptionB" class="text-gold font-bold text-sm mt-1 block font-mono">—</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-ebony border border-ebonyBorder space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-400 font-mono" data-i18n="verify_lbl_hash">Empreinte Cryptographique Canonique (SHA-256)</span>
+                            <span class="text-emerald-400 flex items-center gap-1 font-mono text-[11px]"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span data-i18n="verify_badge_ots">Ancré OpenTimestamps Bitcoin</span></span>
+                        </div>
+                        <div id="resHash" class="p-3 rounded bg-ebonyCard text-gold font-mono text-xs break-all border border-ebonyBorder">
+                            —
+                        </div>
+                    </div>
+                    <a id="tracker-detail-link" href="tracker.html" class="hidden text-xs text-gold hover:underline font-mono" data-i18n="verify.openTracker">Ouvrir le suivi détaillé</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER DIPLOMATIQUE, GOUVERNANCE & RÉFÉRENTIEL 2026 -->
+    <footer class="bg-ebonyCard border-t border-ebonyBorder pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-8 h-8 rounded-lg" viewBox="0 0 100 100">
+                            <polygon points="50,5 95,25 95,75 50,95 5,75 5,25" stroke="#d4af37" stroke-width="4" fill="#0a192f"/>
+                            <circle cx="50" cy="50" r="12" fill="#d4af37"/>
+                        </svg>
+                        <span class="font-serif text-lg font-bold text-white">e-META <span class="gold-gradient">LABS</span></span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed font-light" data-i18n="footer.identity">
+                        Cockpit scientifique d'aide à la décision stratégique pour Comités de Direction, Ministères, Banques et Fonds d'Investissement.
+                    </p>
+                    <div class="text-xs text-slate-400 space-y-1 font-mono">
+                        <p class="font-semibold text-slate-300" data-i18n="footer_address_title">E-META LABS SASU</p>
+                        <p data-i18n="footer_address_sub">Face Débarcadère, Rosso, Sénégal</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-mono">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span data-i18n="footer.health">Système opérationnel • Blockchain OTS</span>
+                    </span>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono" data-i18n="footer.poles">Pôles Stratégiques</h4>
+                    <ul class="space-y-2 text-xs text-slate-400 font-mono">
+                        <li><a href="#offres" class="hover:text-gold transition" data-i18n="footer_link_audit">Audit &amp; Accréditations</a></li>
+                        <li><a href="#expertises" class="hover:text-gold transition" data-i18n="footer_link_sectors">Cockpit Sectoriel</a></li>
+                        <li><a href="expert.html" class="hover:text-gold transition" data-i18n="footer_link_experts">Desk Exécutif (Arbitrage)</a></li>
+                        <li><a href="tracker.html" class="hover:text-gold transition" data-i18n="footer_link_tracker">Suivi Mission (Tracker)</a></li>
+                        <li><a href="protocole-apport-affaires.html" class="hover:text-gold transition" data-i18n="footer_link_partners">Prescripteurs &amp; Partenaires</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono" data-i18n="footer.governance">Gouvernance &amp; Juridique</h4>
+                    <ul class="space-y-2 text-xs text-slate-400 font-mono">
+                        <li><a href="mentions-legales.html" class="hover:text-gold transition" data-i18n="footer_link_legal">Mentions Légales</a></li>
+                        <li><a href="cgv.html" class="hover:text-gold transition" data-i18n="footer_link_terms">Conditions Générales de Vente</a></li>
+                        <li><a href="confidentialite.html" class="hover:text-gold transition" data-i18n="footer_link_privacy">Confidentialité &amp; Secret des Affaires</a></li>
+                        <li><a href="remboursement.html" class="hover:text-gold transition" data-i18n="footer_link_refunds">Politique de Remboursement</a></li>
+                        <li><a href="protocole-apport-affaires.html" class="hover:text-gold transition" data-i18n="footer_link_referral">Protocole d'Apport d'Affaires</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono" data-i18n="footer.diplomatic">Canaux Diplomatiques</h4>
+                    <ul class="space-y-2 text-xs text-slate-400 font-mono">
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-3.5 h-3.5 text-gold"></i> <a href="mailto:contact@e-metalabs.com" class="hover:text-gold transition">contact@e-metalabs.com</a></li>
+                        <li class="flex items-center gap-2"><i data-lucide="headphones" class="w-3.5 h-3.5 text-gold"></i> <a href="mailto:support@e-metalabs.com" class="hover:text-gold transition">support@e-metalabs.com</a></li>
+                        <li class="pt-2 text-slate-500 text-[11px]" data-i18n="footer.cities">Rosso • Dakar • Paris • Dubaï</li>
+                        <li class="pt-2">
+                            <button onclick="openSaisineModal()" class="w-full py-2.5 rounded-lg bg-gold/10 text-gold border border-gold/30 hover:bg-gold hover:text-ebony font-semibold text-xs transition">
+                                <span data-i18n="footer_direct_mandate">Ouvrir un Mandat Direct</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-ebonyBorder flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4 font-mono">
+                <p id="ui-footer-rights" data-i18n="footer.rights">© 2026 E-META LABS SASU. Tous droits réservés. Référentiel Exécutif Octobre 2026.</p>
+                <div class="flex items-center gap-4">
+                    <span class="text-gold" data-i18n="footer_verified">SHA-256 Verified</span>
+                    <span>•</span>
+                    <span class="text-emerald-400" data-i18n="footer_ots_active">Bitcoin OTS Active</span>
+                    <span>•</span>
+                    <span data-i18n="footer.unit">Strategic Intelligence Unit</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 10. MODAL SAISINE & TRANSMISSION n8n -->
+    <div id="saisineModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-lg p-8 rounded-3xl border border-gold/40 relative shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeSaisineModal()" class="absolute top-6 right-6 p-2 rounded-lg bg-ebony text-slate-400 hover:text-white border border-ebonyBorder" aria-label="Fermer la fenêtre" data-i18n-aria-label="a11y.close">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="space-y-2 mb-6">
+                <span class="text-xs uppercase tracking-widest text-gold font-mono" data-i18n="modal_saisine_kicker">Saisine Exécutive</span>
+                <h3 class="font-serif text-2xl font-bold text-white" data-i18n="modal_saisine_title">Démarrer une Mission</h3>
+                <p class="text-slate-400 text-xs font-light" data-i18n="modal_saisine_desc">Renseignez vos coordonnées, joignez vos pièces pour l'analyse et initiez le scellement SHA-256 en T+0.</p>
+            </div>
+
+            <form onsubmit="handleSaisineSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1.5" for="modalEntreprise" data-i18n="form_lbl_company">Nom de l'Entreprise / Institution *</label>
+                    <input type="text" id="modalEntreprise" required placeholder="Ex: Compagnie Minière de l'Ouest" data-i18n-placeholder="form_ph_company" class="w-full px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-white text-sm focus:outline-none focus:border-gold">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1.5" for="modalEmail" data-i18n="form_lbl_email">Email Professionnel *</label>
+                        <input type="email" id="modalEmail" required placeholder="dirigeant@institution.com" data-i18n-placeholder="form_ph_email" class="w-full px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-white text-sm focus:outline-none focus:border-gold font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1.5" for="modalWhatsapp" data-i18n="form_lbl_whatsapp">Ligne WhatsApp Directe *</label>
+                        <input type="tel" id="modalWhatsapp" required placeholder="221770000000" pattern="[0-9]{8,15}" class="w-full px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-white text-sm focus:outline-none focus:border-gold font-mono" title="Chiffres seuls avec indicatif pays sans le signe +" data-i18n-title="a11y.phone">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1.5" for="modalSectorSelect" data-i18n="form_lbl_sector">Secteur d'Excellence</label>
+                        <select id="modalSectorSelect" class="w-full px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-white text-sm focus:outline-none focus:border-gold">
+                            <option value="agro" data-i18n="sec_1">Agro-industrie &amp; Souveraineté</option>
+                            <option value="energy" data-i18n="sec_3">Énergie, Mines &amp; Transition</option>
+                            <option value="banking" data-i18n="sec_2">Banque, FinTech &amp; Assurance</option>
+                            <option value="logistics" data-i18n="sec_4">Logistique, Ports &amp; Supply Chain</option>
+                            <option value="health" data-i18n="sec_5">Santé, Pharma &amp; Bio</option>
+                            <option value="telecom" data-i18n="sec_6">Télécoms, Cloud &amp; Infra</option>
+                            <option value="property" data-i18n="sec_7">BTP, Immobilier &amp; Foncier</option>
+                            <option value="manufacturing" data-i18n="sec_8">Industrie &amp; Transformation</option>
+                            <option value="public" data-i18n="sec_9">Secteur Public &amp; Para-public</option>
+                            <option value="retail" data-i18n="sec_10">Distribution, Retail &amp; Négoce</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1.5" for="modalPalierSelect" data-i18n="form_lbl_tier">Palier d'Intervention</label>
+                        <select id="modalPalierSelect" class="w-full px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-white text-sm focus:outline-none focus:border-gold">
+                            <option value="Palier_1_Decouverte" data-i18n="modal.tier.1">Palier 1 — Diagnostic Découverte (0 €)</option>
+                            <option value="Palier_2_Certifie" selected data-i18n="modal.tier.2">Palier 2 — Mandat Certifié (280 €)</option>
+                            <option value="Palier_3_Chambre" data-i18n="modal.tier.3">Palier 3 — Chambre Exécutive (1 450 €)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1.5" for="modalDesc" data-i18n="form_lbl_decision">Problématique &amp; Arbitrage Critique *</label>
+                    <div class="p-3 rounded-xl bg-ebony border border-gold/30 flex items-start gap-3 mb-3"><input id="modal-option-b" type="checkbox" class="mt-1 accent-gold cursor-pointer" /><label for="modal-option-b" class="text-xs text-slate-300 leading-relaxed cursor-pointer"><strong class="text-white block">Option B — Accompagnement Expert Humain (SLA 2H)</strong><span class="text-slate-400">Mobiliser un expert certifié (devis direct Client–Expert consigné en séquestre).</span></label></div><textarea id="modalDesc" rows="3" required minlength="150" placeholder="Décrivez les frictions ou arbitrages stratégiques attendus (150 caractères minimum)..." data-i18n-placeholder="form_ph_decision" class="w-full px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-white text-sm focus:outline-none focus:border-gold font-mono"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-goldDark via-gold to-goldLight text-ebony font-bold text-xs uppercase tracking-wider shadow-lg hover:opacity-95 transition font-mono" data-i18n="form_btn_submit">
+                    Sceller et transmettre le mandat (T+0)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 11. MODAL CANAL SÉCURISÉ DE RESTITUTION (AUTO-DETECT n8n) -->
+    <div class="modal-overlay fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4" id="autoDetectModal" role="dialog" aria-modal="true" aria-labelledby="ui-modal-secure-title" aria-hidden="true">
+        <div class="modal-content glass-card w-full max-w-lg p-8 rounded-3xl border border-gold/40 relative shadow-2xl">
+            <button class="modal-close absolute top-6 right-6 p-2 rounded-lg bg-ebony text-slate-400 hover:text-white border border-ebonyBorder" type="button" aria-label="Fermer la fenêtre" onclick="closeModal('autoDetectModal')">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span class="section-number text-xs uppercase tracking-widest text-gold font-mono block mb-1" data-i18n="modal.channel.kicker">CANAL DE RESTITUTION</span>
+            <h2 id="ui-modal-secure-title" class="font-serif text-2xl font-bold text-white mb-2" data-i18n="modal.channel.title">🛡️ Canal Sécurisé de Restitution</h2>
+            <p id="ui-modal-secure-desc" class="text-slate-400 text-xs mb-6 font-light" data-i18n="modal.channel.description">Indiquez les coordonnées professionnelles de réception du rapport certifié.</p>
+
+            <div class="space-y-4">
+                <div class="form-field space-y-1.5">
+                    <label id="ui-lbl-email" for="auto-email" class="block text-xs font-mono text-slate-300" data-i18n="modal.email">Email Professionnel <span class="text-gold">*</span></label>
+                    <input id="auto-email" name="email" type="email" autocomplete="email" required placeholder="nom@organisation.com" data-i18n-placeholder="form_ph_email" class="w-full px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-white text-sm focus:outline-none focus:border-gold transition font-mono" />
+                </div>
+                <div class="form-field space-y-1.5">
+                    <label id="ui-lbl-phone" for="auto-phone" class="block text-xs font-mono text-slate-300" data-i18n="modal.phone">Ligne WhatsApp Directe (chiffres sans '+') <span class="text-gold">*</span></label>
+                    <input id="auto-phone" name="telephone" type="tel" autocomplete="tel" required placeholder="221770000000" data-i18n-placeholder="form_ph_whatsapp" pattern="[0-9]{8,15}" class="w-full px-4 py-3 rounded-xl bg-ebony border border-ebonyBorder text-white text-sm focus:outline-none focus:border-gold transition font-mono" />
+                </div>
+
+                <label for="auto-option-b" class="flex items-start gap-3 p-3.5 rounded-2xl bg-ebony/90 border border-gold/30 hover:border-gold transition cursor-pointer select-none">
+                    <input id="auto-option-b" name="option_b_detectee" type="checkbox" class="mt-1 h-4 w-4 rounded border-ebonyBorder bg-ebony text-gold focus:ring-gold accent-amber-400 shrink-0" />
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold text-white font-mono" data-i18n="modal.optionb.title">Option B — Accompagnement Expert Humain</span>
+                            <span class="px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30 text-[10px] font-mono uppercase" data-i18n="modal.optionb.badge">SLA 2h • Terrain &amp; Exécution</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed font-light" data-i18n="modal.optionb.description">
+                            Mobiliser un expert humain certifié pour la mise en œuvre opérationnelle de votre projet ou la résolution d'un problème lié à votre activité.
+                        </p>
+                    </div>
+                </label>
+
+                <p class="modal-assurance text-[11px] text-slate-500 font-mono leading-relaxed pt-2" data-i18n="modal.assurance">
+                    Votre mandat est protégé par le secret des affaires et inscrit au registre probatoire certifié.
+                </p>
+
+                <p class="form-status text-xs font-mono" id="modal-status" role="status" aria-live="polite"></p>
+
+                <button class="button button-gold modal-submit w-full py-4 rounded-xl bg-gradient-to-r from-goldDark via-gold to-goldLight text-ebony font-bold text-xs uppercase tracking-widest shadow-xl gold-glow hover:opacity-95 transition font-mono mt-4" id="btn-fire-ia" type="button" onclick="fireAutoDetection()" data-i18n="modal.submit">
+                    Sceller et transmettre le mandat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12. MODAL MATRICE DÉTAILLÉE DES 10 SECTEURS -->
+    <div class="modal-overlay fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4" id="matrixModal" role="dialog" aria-modal="true" aria-labelledby="matrix-title" aria-hidden="true">
+        <div class="modal-content matrix-content glass-card w-full max-w-3xl p-8 rounded-3xl border border-gold/40 relative shadow-2xl max-h-[85vh] overflow-y-auto custom-scrollbar">
+            <button class="modal-close absolute top-6 right-6 p-2 rounded-lg bg-ebony text-slate-400 hover:text-white border border-ebonyBorder" type="button" aria-label="Fermer la fenêtre" data-i18n-aria-label="a11y.close" onclick="closeModal('matrixModal')">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span class="section-number text-xs uppercase tracking-widest text-gold font-mono block mb-1" data-i18n="matrix.kicker">RÉFÉRENTIEL SECTORIEL</span>
+            <h2 id="matrix-title" class="font-serif text-2xl font-bold text-white mb-6" data-i18n="matrix.title">Matrice des 10 Secteurs d'Excellence</h2>
+
+            <ol class="sector-matrix space-y-3.5 text-xs font-mono" id="fullMatrixList">
+            </ol>
+        </div>
+    </div>
+
+    <!-- 13. MODAL ZOOM SECTEUR INDIVIDUEL -->
+    <div id="sectorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-2xl p-8 rounded-3xl border border-gold/40 relative shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeSectorModal()" class="absolute top-6 right-6 p-2 rounded-lg bg-ebony text-slate-400 hover:text-white border border-ebonyBorder" aria-label="Fermer la fenêtre" data-i18n-aria-label="a11y.close">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="sectorModalContent" class="space-y-6">
+            </div>
+        </div>
+    </div>
+
+    <!-- 14. LOGIQUE JAVASCRIPT COMPLÈTE & INTÉGRÉE -->
+    <script>
+        const sectorsDatabase = {
+            agro: {
+                id: 1,
+                code: "agro",
+                name: "Agro-industrie & Souveraineté Alimentaire",
+                nameKey: "sector.agro",
+                auditKey: "sector.agro.audit",
+                stressKey: "sector.agro.stress",
+                indicatorsKey: "sector.agro.indicators",
+                icon: "wheat",
+                audit: "Approvisionnement, saisonnalité, rendement agricole/industriel, pertes post-récolte, traçabilité des lots et chaîne du froid.",
+                stressTests: "Baisse de rendement climatique, flambée des intrants/transport, panne d'équipement critique et rupture frigorifique.",
+                indicators: "Taux de pertes post-récolte, rendement matière unitaire, durée de stockage et BFR saisonnier calibré.",
+                metrics: { label1Key: "metric.agro.1", label1: "RENDEMENT", val1: "+24%", label2Key: "metric.agro.2", label2: "PERTES STOCK", val2: "-18%", label3Key: "metric.agro.3", label3: "CHAÎNE FROID", val3: "99.8%", rise: "+24%" }
+            },
+            energy: {
+                id: 2,
+                code: "energy",
+                name: "Énergie, Mines & Transition",
+                nameKey: "sector.energy",
+                auditKey: "sector.energy.audit",
+                stressKey: "sector.energy.stress",
+                indicatorsKey: "sector.energy.indicators",
+                icon: "zap",
+                audit: "Disponibilité des actifs, coûts d'extraction, réserves documentées, intensité énergétique, sécurité HSE et maintenance critique.",
+                stressTests: "Baisse de teneur minerai, volatilité brut/matières, arrêt de corridor logistique et révision fiscale de concession.",
+                indicators: "Coût unitaire d'extraction, TRS/OEE, intensité énergétique et redevances sectorielles.",
+                metrics: { label1Key: "metric.energy.1", label1: "DISPO ACTIFS", val1: "98.2%", label2Key: "metric.energy.2", label2: "COÛT UNITAIRE", val2: "-14%", label3Key: "metric.energy.3", label3: "SÉCURITÉ HSE", val3: "100%", rise: "+31%" }
+            },
+            banking: {
+                id: 3,
+                code: "banking",
+                name: "Banque, FinTech & Assurance",
+                nameKey: "sector.banking",
+                auditKey: "sector.banking.audit",
+                stressKey: "sector.banking.stress",
+                indicatorsKey: "sector.banking.indicators",
+                icon: "landmark",
+                audit: "Gouvernance des risques, liquidité prudentielle Bâle, refinancement, fraude transactionnelle, conformité BCEAO/UEMOA.",
+                stressTests: "Retraits de dépôts concentrés, défauts de contreparties majeures, flambée du taux de refinancement et incident cyber.",
+                indicators: "Ratio de liquidité LCR, coût du risque net, taux de fraude résiduel et marge nette d'intérêt.",
+                metrics: { label1Key: "metric.banking.1", label1: "RATIO LCR", val1: "142%", label2Key: "metric.banking.2", label2: "COÛT DU RISQUE", val2: "-22%", label3Key: "metric.banking.3", label3: "DISPO PAIEMENT", val3: "99.99%", rise: "+27%" }
+            },
+            logistics: {
+                id: 4,
+                code: "logistics",
+                name: "Logistique, Ports & Supply Chain",
+                nameKey: "sector.logistics",
+                auditKey: "sector.logistics.audit",
+                stressKey: "sector.logistics.stress",
+                indicatorsKey: "sector.logistics.indicators",
+                icon: "ship",
+                audit: "Planification des flux multimodaux, cadencement portuaire, délais de transit et dédouanement, traçabilité documentaire continue.",
+                stressTests: "Congestion portuaire prolongée, grève de corridor frontalier, hausse brutale du fret et rupture de stock tampon.",
+                indicators: "Coût par tonne-kilomètre, taux de service OTIF, rotation de flotte et délai moyen de passage frontière.",
+                metrics: { label1Key: "metric.logistics.1", label1: "TAUX OTIF", val1: "96.8%", label2Key: "metric.logistics.2", label2: "DÉLAI DOUANE", val2: "-36%", label3Key: "metric.logistics.3", label3: "ROTATION FLOTTE", val3: "+19%", rise: "+22%" }
+            },
+            health: {
+                id: 5,
+                code: "health",
+                name: "Santé, Pharma & Biotechnologies",
+                nameKey: "sector.health",
+                auditKey: "sector.health.audit",
+                stressKey: "sector.health.stress",
+                indicatorsKey: "sector.health.indicators",
+                icon: "pill",
+                audit: "Continuité de dispensation, traçabilité des lots DPM, maintien strict du froid médical, sécurité des données patients et audit clinique.",
+                stressTests: "Rupture d'approvisionnement en principe actif, excursion thermique de vaccins et panne groupe de secours hospitalier.",
+                indicators: "Taux de disponibilité des essentiels, conformité réglementaire des lots et temps moyen de prise en charge.",
+                metrics: { label1Key: "metric.health.1", label1: "DISPO MÉDIC.", val1: "99.4%", label2Key: "metric.health.2", label2: "CONFORMITÉ DPM", val2: "100%", label3Key: "metric.health.3", label3: "ZÉRO EXCURSION", val3: "100%", rise: "+18%" }
+            },
+            telecom: {
+                id: 6,
+                code: "telecom",
+                name: "Télécoms, Cloud & Infrastructures",
+                nameKey: "sector.telecom",
+                auditKey: "sector.telecom.audit",
+                stressKey: "sector.telecom.stress",
+                indicatorsKey: "sector.telecom.indicators",
+                icon: "wifi",
+                audit: "Haute disponibilité réseau, redondance fibre/pylônes, latence critique, souveraineté cloud et réponse aux incidents de sécurité.",
+                stressTests: "Section de câble sous-marin, panne d'énergie sur nœud central, pic d'attaque DDoS et incident de datacenter souverain.",
+                indicators: "Disponibilité réseau SLA, délai de rétablissement MTTR, ARPU et churn rate consolidé.",
+                metrics: { label1Key: "metric.telecom.1", label1: "SLA RÉSEAU", val1: "99.995%", label2Key: "metric.telecom.2", label2: "MTTR MOYEN", val2: "18 min", label3Key: "metric.telecom.3", label3: "DDoS ABSORBÉ", val3: "100%", rise: "+35%" }
+            },
+            property: {
+                id: 7,
+                code: "property",
+                name: "Immobilier, BTP & Grands Travaux",
+                nameKey: "sector.property",
+                auditKey: "sector.property.audit",
+                stressKey: "sector.property.stress",
+                indicatorsKey: "sector.property.indicators",
+                icon: "building-2",
+                audit: "Audit des titres fonciers, autorisations d'urbanisme, pilotage des sous-traitants, respect du calendrier et analyse géotechnique.",
+                stressTests: "Flambée des coûts de l'acier/ciment, défaillance d'un lot technique majeur, intempéries exceptionnelles et litige riverains.",
+                indicators: "Dérive coût/délai prévisionnelle, marge d'achèvement, taux de levée des réserves et sinistralité chantier.",
+                metrics: { label1Key: "metric.property.1", label1: "RESPECT DÉLAI", val1: "94.5%", label2Key: "metric.property.2", label2: "DÉRIVE COÛTS", val2: "-12%", label3Key: "metric.property.3", label3: "LEVÉE RÉSERVES", val3: "98%", rise: "+20%" }
+            },
+            manufacturing: {
+                id: 8,
+                code: "manufacturing",
+                name: "Industrie Manufacturière & Transformation",
+                nameKey: "sector.manufacturing",
+                auditKey: "sector.manufacturing.audit",
+                stressKey: "sector.manufacturing.stress",
+                indicatorsKey: "sector.manufacturing.indicators",
+                icon: "factory",
+                audit: "Taux de rendement synthétique (TRS), goulots de production, disponibilité pièces de rechange, rebus et sécurité industrielle.",
+                stressTests: "Casse mécanique d'une machine critique, rupture d'emballage primaire, arrêt automatisme et rappel de lot produit.",
+                indicators: "TRS/OEE, taux de non-conformité, coût de non-qualité et temps moyen entre pannes (MTBF).",
+                metrics: { label1Key: "metric.manufacturing.1", label1: "TRS GLOBAL", val1: "88.6%", label2Key: "metric.manufacturing.2", label2: "TAUX REBUT", val2: "-2.4%", label3Key: "metric.manufacturing.3", label3: "DISPO LIGNE", val3: "97.1%", rise: "+29%" }
+            },
+            public: {
+                id: 9,
+                code: "public",
+                name: "Secteur Public & Parapublic",
+                nameKey: "sector.public",
+                auditKey: "sector.public.audit",
+                stressKey: "sector.public.stress",
+                indicatorsKey: "sector.public.indicators",
+                icon: "landmark",
+                audit: "Alignement stratégique, régularité des marchés publics, exécution budgétaire, traçabilité des décisions et qualité de service citoyen.",
+                stressTests: "Retard de décaissement bailleurs, défaillance de portail téléservice et tension d'approvisionnement en denrées stratégiques.",
+                indicators: "Taux d'engagement budgétaire, délai moyen de traitement des dossiers et coût unitaire par usager.",
+                metrics: { label1Key: "metric.public.1", label1: "EXÉCUTION BUDG.", val1: "96.1%", label2Key: "metric.public.2", label2: "DÉLAI USAGER", val2: "-45%", label3Key: "metric.public.3", label3: "CONFORMITÉ", val3: "100%", rise: "+25%" }
+            },
+            retail: {
+                id: 10,
+                code: "retail",
+                name: "Distribution, Retail & Négoce",
+                nameKey: "sector.retail",
+                auditKey: "sector.retail.audit",
+                stressKey: "sector.retail.stress",
+                indicatorsKey: "sector.retail.indicators",
+                icon: "shopping-bag",
+                audit: "Marge commerciale par famille, rotation des stocks en entrepôt, démarque inconnue, négociation fournisseurs et livraison dernier km.",
+                stressTests: "Chute brutale de la demande, surstockage de produits périssables, fluctuation des cours de change et blocage logistique.",
+                indicators: "Marge nette sur coûts variables, jours de stock (DSI), taux de rupture linéaire et valeur du panier moyen.",
+                metrics: { label1Key: "metric.retail.1", label1: "MARGE BRUTE", val1: "+16.5%", label2Key: "metric.retail.2", label2: "JOURS DE STOCK", val2: "-14 j", label3Key: "metric.retail.3", label3: "DISPO RAYON", val3: "99.1%", rise: "+21%" }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+            setIndexCurrency(localStorage.getItem('emeta_currency') || 'EUR');
+            renderSectorsGrid();
+            renderMatrixModal();
+            updateTerminalReference();
+        });
+
+        const CORTEX_01_INBOUND_URL = 'https://automation.e-metalabs.com/webhook/reception-saisine';
+        const CORTEX_06_TRACKER_URL = 'https://automation.e-metalabs.com/webhook/statut-mission';
+        let pendingSaisine = null;
+        let selectedSectorKey = 'agro';
+        let activeSectorModalKey = null;
+        let selectedPlanKey = null;
+        let selectedPlanPriceId = null;
+            const optBCheckbox = document.getElementById('auto-option-b');
+            if (optBCheckbox) optBCheckbox.checked = false;
+
+        function translate(key, values = {}) {
+            let text = window.i18n ? window.i18n.translate(key) : key;
+            Object.entries(values).forEach(([name, value]) => {
+                text = text.replaceAll(`{${name}}`, value);
+            });
+            return text;
+        }
+
+        function localizedSector(sector) {
+            return {
+                name: translate(sector.nameKey) === sector.nameKey ? sector.name : translate(sector.nameKey),
+                audit: translate(sector.auditKey) === sector.auditKey ? sector.audit : translate(sector.auditKey),
+                stressTests: translate(sector.stressKey) === sector.stressKey ? sector.stressTests : translate(sector.stressKey),
+                indicators: translate(sector.indicatorsKey) === sector.indicatorsKey ? sector.indicators : translate(sector.indicatorsKey)
+            };
+        }
+
+                const PLQ_I18N = {
+  fr: {
+    kicker: "PLAQUETTE D'ORIENTATION DÉCISIONNELLE • CADRAGE SCIENTIFIQUE",
+    badge: "4 AXES DE PRÉCISION RAG",
+    tagsLbl: "Capsules de frictions sectorielles (cliquez pour intégrer) :",
+    hint: "Renseignez ces axes pour générer une formulation calibrée pour l'audit en 20 chapitres.",
+    btn: "⚡ Structurer ma problématique dans le terminal",
+    q: [
+      ["1. Périmètre, actifs & volumes", "Ex. : Capacité de production, hectares, flotte, effectifs..."],
+      ["2. Goulots opérationnels & délais", "Ex. : Pertes, pannes, ruptures de stock, retards..."],
+      ["3. Structure financière & trésorerie", "Ex. : Coûts critiques, BFR, marges, financement..."],
+      ["4. Arbitrage ou investissement visé", "Ex. : Dimensionner une unité, sécuriser un agrément..."]
+    ],
+    tags: ["Tension BFR & trésorerie", "Goulot opérationnel critique", "Conformité réglementaire / OHADA", "Rentabilité & maîtrise des coûts", "Dimensionnement CAPEX / Export"],
+    hSec: "SECTEUR CIBLE", hFric: "FRICTIONS IDENTIFIÉES", hGoal: "OBJECTIF DE L'AUDIT",
+    goal: "Identifier les leviers d'optimisation financière et opérationnelle, modéliser les scénarios de résistance et établir un plan d'action priorisé."
+  },
+  en: {
+    kicker: "DECISION ORIENTATION BRIEF • SCIENTIFIC SCOPING",
+    badge: "4 RAG PRECISION AXES",
+    tagsLbl: "Sectoral friction capsules (click to include):",
+    hint: "Fill in these axes to generate a structured problem statement for the 20-chapter audit.",
+    btn: "⚡ Structure my problem statement in terminal",
+    q: [
+      ["1. Scope, assets & volumes", "E.g., Production capacity, hectares, fleet, headcount..."],
+      ["2. Operational bottlenecks & delays", "E.g., Losses, outages, stockouts, lead-time delays..."],
+      ["3. Financial structure & cash flow", "E.g., Key costs, working capital, margins, financing..."],
+      ["4. Target decision or investment", "E.g., Sizing a facility, securing a license, expansion..."]
+    ],
+    tags: ["Working capital & cash strain", "Critical operational bottleneck", "Regulatory & compliance risk", "Margin & cost optimization", "CAPEX sizing & export strategy"],
+    hSec: "TARGET SECTOR", hFric: "IDENTIFIED FRICTIONS", hGoal: "AUDIT OBJECTIVE",
+    goal: "Identify financial and operational optimization levers, model stress-test scenarios, and build a prioritized action plan."
+  },
+  es: {
+    kicker: "GUÍA DE ORIENTACIÓN DECISORIA • ENCUADRE CIENTÍFICO",
+    badge: "4 EJES DE PRECISIÓN RAG",
+    tagsLbl: "Cápsulas de fricción sectorial (haga clic para integrar):",
+    hint: "Complete estos ejes para generar una formulación calibrada para la auditoría de 20 capítulos.",
+    btn: "⚡ Estructurar mi problemática en el terminal",
+    q: [
+      ["1. Alcance, activos y volúmenes", "Ej.: Capacidad productiva, hectáreas, flota, personal..."],
+      ["2. Cuellos operativos y plazos", "Ej.: Pérdidas, paradas, roturas de stock, retrasos..."],
+      ["3. Estructura financiera y liquidez", "Ej.: Costes críticos, circulante, márgenes, financiación..."],
+      ["4. Arbitraje o inversión prevista", "Ej.: Dimensionar planta, obtener licencia, expansión..."]
+    ],
+    tags: ["Tensión liquidez y circulante", "Cuello operativo crítico", "Riesgo normativo y cumplimiento", "Rentabilidad y control costes", "Dimensionamiento CAPEX / Export"],
+    hSec: "SECTOR OBJETIVO", hFric: "FRICCIONES IDENTIFICADAS", hGoal: "OBJETIVO DE LA AUDITORÍA",
+    goal: "Identificar palancas de optimización financiera y operativa, modelar escenarios de resistencia y establecer un plan de acción priorizado."
+  },
+  ar: {
+    kicker: "دليل التوجيه الاستراتيجي • التأطير العلمي للملف",
+    badge: "4 محاور دقيقة للتحليل",
+    tagsLbl: "مؤشرات التحديات القطاعية (انقر لإدراجها في ملفك) :",
+    hint: "أجب عن هذه المحاور لصياغة إشكالية دقيقة مهيأة للتدقيق الشامل من 20 فصلاً.",
+    btn: "⚡ صياغة الإشكالية تلقائياً في منصة الإدخال",
+    q: [
+      ["المحور 1 : النطاق والأصول والكميات", "مثال : الطاقة الإنتاجية، المساحة، الأسطول، حجم العمليات..."],
+      ["المحور 2 : نقاط الاختناق والآجال", "مثال : الفواقد، الأعطال، نفاد المخزون، تأخر التسليم..."],
+      ["المحور 3 : الهيكلة المالية والسيولة", "مثال : التكاليف الحرجة، رأس المال العامل، الهوامش، التمويل..."],
+      ["المحور 4 : القرار أو الاستثمار المستهدف", "مثال : تصميم وحدة إنتاجية، الحصول على ترخيص، التوسع..."]
+    ],
+    tags: ["ضغط السيولة ورأس المال العامل", "نقطة اختناق تشغيلية حرجة", "الامتثال التنظيمي والقانوني", "تحسين الهوامش وضبط التكاليف", "تحديد الاستثمار والتصدير"],
+    hSec: "القطاع المستهدف", hFric: "التحديات المرصودة", hGoal: "هدف التدقيق الاستراتيجي",
+    goal: "تحديد رافعات التحسين المالي والتشغيلي ونمذجة اختبارات الصمود وبناء خطة عمل تنفيذية ذات أولوية."
+  }
+};
+let selectedPlaquetteTags = new Set();
+function getActivePlqLang() {
+  const u = new URLSearchParams(window.location.search).get('lang');
+  const r = (typeof currentLang !== 'undefined' ? currentLang : (u || document.documentElement.lang || 'fr')).toLowerCase();
+  return PLQ_I18N[r] ? r : 'fr';
+}
+const EXTRA_BLOCKS_I18N = {
+  fr: {
+    packLabel: 'CODE PACK CERTIFIÉ OU CHAMBRE EXÉCUTIVE <span class="text-slate-500">(optionnel — si vous disposez déjà d\'un crédit actif)</span>',
+    packPlaceholder: 'Ex. : PACK-P2-482910 ou CHAMBRE-P3-901244',
+    optBTitle: 'Option B — Accompagnement Expert Humain (SLA 2H)',
+    optBDesc: 'Mobiliser un expert certifié (devis direct Client–Expert consigné en séquestre).'
+  },
+  en: {
+    packLabel: 'CERTIFIED PACK OR EXECUTIVE CHAMBER CODE <span class="text-slate-500">(optional — if you already hold an active credit)</span>',
+    packPlaceholder: 'E.g.: PACK-P2-482910 or CHAMBRE-P3-901244',
+    optBTitle: 'Option B — Human Expert Accompaniment (2H SLA)',
+    optBDesc: 'Mobilize a certified expert (direct Client–Expert quote held in escrow).'
+  },
+  es: {
+    packLabel: 'CÓDIGO PACK CERTIFICADO O CÁMARA EJECUTIVA <span class="text-slate-500">(opcional — si ya dispone de un crédito activo)</span>',
+    packPlaceholder: 'Ej.: PACK-P2-482910 o CHAMBRE-P3-901244',
+    optBTitle: 'Opción B — Acompañamiento Experto Humano (SLA 2H)',
+    optBDesc: 'Movilizar un experto certificado (presupuesto directo Cliente–Experto en depósito).'
+  },
+  ar: {
+    packLabel: 'رمز الباقة المعتمدة أو الغرفة التنفيذية <span class="text-slate-500">(اختياري — في حال توفر رصيد مسبق نشط)</span>',
+    packPlaceholder: 'مثال : PACK-P2-482910 أو CHAMBRE-P3-901244',
+    optBTitle: 'الخيار ب — مرافقة خبير بشري معتمد (استجابة خلال ساعتين)',
+    optBDesc: 'تعبئة خبير معتمد لتنفيذ المشروع ميدانياً وفق عرض سعر متفق عليه ومؤمّن بالضمان.'
+  }
+};
+
+function syncExtraBlocksI18n(lang) {
+  const t = EXTRA_BLOCKS_I18N[lang] || EXTRA_BLOCKS_I18N.fr;
+  const packLbl = document.querySelector('label[for="mission_pack_code"]');
+  const packInp = document.getElementById('mission_pack_code');
+  if (packLbl) packLbl.innerHTML = t.packLabel;
+  if (packInp) packInp.placeholder = t.packPlaceholder;
+
+  const optBLbl = document.querySelector('label[for="modal-option-b"]');
+  if (optBLbl) {
+    const strongEl = optBLbl.querySelector('strong');
+    const spanEl = optBLbl.querySelector('span');
+    if (strongEl) strongEl.textContent = t.optBTitle;
+    if (spanEl) spanEl.textContent = t.optBDesc;
+  }
+}
+
+function syncLangBtns(lang) {
+  document.querySelectorAll('.lang-btn, [data-lang]').forEach((b) => {
+    const l = (b.getAttribute('data-lang') || b.textContent || '').trim().toLowerCase();
+    if (!['fr', 'en', 'es', 'ar'].includes(l)) return;
+    const active = l === lang;
+    b.classList.toggle('bg-gold', active);
+    b.classList.toggle('text-ebony', active);
+    b.classList.toggle('font-bold', active);
+    if (active) b.classList.remove('text-gold');
+  });
+  syncExtraBlocksI18n(lang);
+}
+function renderSectorPlaquette(sectorKey) {
+  const lang = getActivePlqLang();
+  const ui = PLQ_I18N[lang];
+  const secObj = (typeof sectorsDatabase !== 'undefined' && sectorsDatabase[sectorKey]) || { name: sectorKey };
+  const secTitle = (typeof localizedSector === 'function') ? localizedSector(secObj).name : secObj.name;
+  const box = document.getElementById('sector-plaquette-box');
+  const titleEl = document.getElementById('plaquette-sector-title');
+  const qGrid = document.getElementById('plaquette-questions-grid');
+  const tagsList = document.getElementById('plaquette-tags-list');
+  if (!titleEl || !qGrid || !tagsList) return;
+  if (box) {
+    const sp = box.querySelectorAll('span');
+    if (sp[0]) sp[0].textContent = ui.kicker;
+    if (sp[1]) sp[1].textContent = ui.badge;
+    if (sp[2]) sp[2].textContent = ui.tagsLbl;
+    if (sp[3]) sp[3].textContent = ui.hint;
+    const btn = box.querySelector('button[onclick="synthesizeSectorBrief()"]');
+    if (btn) btn.textContent = ui.btn;
+  }
+  titleEl.textContent = secTitle;
+  selectedPlaquetteTags.clear();
+  qGrid.innerHTML = ui.q.map((pair, i) => `<div class="space-y-1"><label for="plq-q-${i}" class="block text-[11px] font-mono text-slate-300">${pair[0]}</label><input id="plq-q-${i}" type="text" placeholder="${pair[1]}" class="w-full px-3 py-2 rounded-xl bg-ebonyCard border border-ebonyBorder text-white text-xs focus:outline-none focus:border-gold transition font-mono" /></div>`).join('');
+  tagsList.innerHTML = ui.tags.map((t) => `<button type="button" onclick="togglePlaquetteTag(this, '${t.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-ebonyCard border border-ebonyBorder text-[11px] font-mono text-slate-300 hover:border-gold transition cursor-pointer">+ ${t}</button>`).join('');
+}
+function togglePlaquetteTag(btn, tag) {
+  const on = !selectedPlaquetteTags.has(tag);
+  on ? selectedPlaquetteTags.add(tag) : selectedPlaquetteTags.delete(tag);
+  btn.classList.toggle('bg-gold/20', on);
+  btn.classList.toggle('border-gold', on);
+  btn.classList.toggle('text-gold', on);
+}
+function synthesizeSectorBrief() {
+  const lang = getActivePlqLang();
+  const ui = PLQ_I18N[lang];
+  const title = document.getElementById('plaquette-sector-title')?.textContent || selectedSectorKey;
+  const lines = [`[${ui.hSec} : ${title.toUpperCase()}]`];
+  ui.q.forEach((pair, i) => {
+    const v = (document.getElementById(`plq-q-${i}`)?.value || '').trim();
+    if (v) lines.push(`${pair[0]} : ${v}`);
+  });
+  if (selectedPlaquetteTags.size > 0) lines.push(`[${ui.hFric}] : ${Array.from(selectedPlaquetteTags).join(' ; ')}.`);
+  lines.push(`[${ui.hGoal}] : ${ui.goal}`);
+  const ta = document.getElementById('mission_contexte');
+  if (ta) { ta.value = lines.join('\n'); updateCharCounter(ta); ta.focus(); }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const l = getActivePlqLang();
+  syncLangBtns(l);
+  renderSectorPlaquette(typeof selectedSectorKey !== 'undefined' ? selectedSectorKey : 'agro');
+});
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.lang-btn, [data-lang]');
+  if (!btn) return;
+  const l = (btn.getAttribute('data-lang') || btn.textContent || '').trim().toLowerCase();
+  if (PLQ_I18N[l]) setTimeout(() => { syncLangBtns(l); renderSectorPlaquette(typeof selectedSectorKey !== 'undefined' ? selectedSectorKey : 'agro'); }, 20);
+});
+function selectSector(sectorKey) {
+            const sector = sectorsDatabase[sectorKey];
+            if (!sector) return;
+            selectedSectorKey = sectorKey;
+            if (typeof renderSectorPlaquette === 'function') renderSectorPlaquette(sectorKey);
+            const copy = localizedSector(sector);
+
+            document.querySelectorAll('.sector-badge').forEach(btn => {
+                if (btn.getAttribute('data-sector') === sectorKey) {
+                    btn.classList.add('bg-gold', 'text-ebony', 'border-gold', 'is-active');
+                    btn.classList.remove('bg-ebony', 'text-slate-300', 'border-ebonyBorder');
+                    btn.setAttribute('aria-pressed', 'true');
+                } else {
+                    btn.classList.remove('bg-gold', 'text-ebony', 'border-gold', 'is-active');
+                    btn.classList.add('bg-ebony', 'text-slate-300', 'border-ebonyBorder');
+                    btn.setAttribute('aria-pressed', 'false');
+                }
+            });
+
+            document.getElementById('sector-details-active-name').dataset.i18n = sector.nameKey;
+            document.getElementById('sector-details-active-name').textContent = copy.name;
+            document.getElementById('activeSectorAudit').dataset.i18n = sector.auditKey;
+            document.getElementById('activeSectorAudit').textContent = copy.audit;
+            document.getElementById('activeSectorStress').dataset.i18n = sector.stressKey;
+            document.getElementById('activeSectorStress').textContent = copy.stressTests;
+            document.getElementById('activeSectorIndicators').dataset.i18n = sector.indicatorsKey;
+            document.getElementById('activeSectorIndicators').textContent = copy.indicators;
+
+            document.getElementById('dashboard-sector-title').innerHTML = `<i data-lucide="target" class="w-3.5 h-3.5"></i> <span data-i18n="${sector.nameKey}">${copy.name}</span>`;
+            document.getElementById('metric-label-1').dataset.i18n = sector.metrics.label1Key;
+            document.getElementById('metric-label-1').textContent = translate(sector.metrics.label1Key);
+            document.getElementById('metric-value-1').textContent = sector.metrics.val1;
+            document.getElementById('metric-label-2').dataset.i18n = sector.metrics.label2Key;
+            document.getElementById('metric-label-2').textContent = translate(sector.metrics.label2Key);
+            document.getElementById('metric-value-2').textContent = sector.metrics.val2;
+            document.getElementById('metric-label-3').dataset.i18n = sector.metrics.label3Key;
+            document.getElementById('metric-label-3').textContent = translate(sector.metrics.label3Key);
+            document.getElementById('metric-value-3').textContent = sector.metrics.val3;
+            document.getElementById('chart-rise').textContent = sector.metrics.rise;
+
+            document.getElementById('selected-sector-id').value = sector.code;
+            document.getElementById('terminal-sector-name').dataset.i18n = sector.nameKey;
+            document.getElementById('terminal-sector-name').textContent = copy.name;
+            document.getElementById('modalSectorSelect').value = sector.code;
+
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        function initializeSectorMandate() {
+            const terminal = document.getElementById('terminal');
+            if (terminal) {
+                terminal.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('mission_nom').focus();
+            }
+        }
+
+        function renderSectorsGrid() {
+            const grid = document.getElementById('sectorsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            Object.values(sectorsDatabase).forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'glass-card p-5 rounded-2xl border border-ebonyBorder hover:border-gold/50 transition cursor-pointer flex flex-col justify-between group items-stretch';
+                card.onclick = () => openSectorModal(s);
+                card.innerHTML = `
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-serif font-bold text-white text-sm mb-1.5" data-i18n="${s.nameKey}">${localizedSector(s).name}</h4>
+                        <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed font-light" data-i18n="${s.auditKey}">${localizedSector(s).audit}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-ebonyBorder flex items-center justify-between text-xs text-gold font-mono">
+                        <span data-i18n="sector.detail.card.cta">${translate('sector.detail.card.cta')}</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        function renderMatrixModal() {
+            const list = document.getElementById('fullMatrixList');
+            if (!list) return;
+            list.innerHTML = '';
+
+            Object.values(sectorsDatabase).forEach(s => {
+                const li = document.createElement('li');
+                li.className = 'p-4 rounded-xl bg-ebony border border-ebonyBorder hover:border-gold/30 transition';
+                const copy = localizedSector(s);
+                li.innerHTML = `
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="text-gold font-bold">#${s.id}</span>
+                        <strong class="text-white text-sm" data-i18n="${s.nameKey}">${copy.name}</strong>
+                    </div>
+                    <p class="text-slate-400 text-xs mb-2 leading-relaxed"><strong class="text-slate-300" data-i18n="sector.detail.audit">${translate('sector.detail.audit')}</strong> <span data-i18n="${s.auditKey}">${copy.audit}</span></p>
+                    <p class="text-slate-400 text-xs leading-relaxed"><strong class="text-gold" data-i18n="sector.detail.stress">${translate('sector.detail.stress')}</strong> <span data-i18n="${s.stressKey}">${copy.stressTests}</span></p>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function updateCharCounter(textarea) {
+            const length = (textarea.value || '').trim().length;
+            const counter = document.getElementById('context-counter');
+            const submitBtn = document.getElementById('ui-btn-analyse');
+
+            if (length >= 150) {
+                counter.dataset.i18n = 'terminal.counter.satisfied';
+                counter.textContent = translate('terminal.counter.satisfied', { count: length });
+                counter.className = 'text-emerald-400 font-bold';
+                submitBtn.removeAttribute('disabled');
+            } else {
+                counter.dataset.i18n = 'terminal.counter.minimum';
+                counter.textContent = translate('terminal.counter.minimum', { count: length });
+                counter.className = 'text-amber-400';
+                submitBtn.setAttribute('disabled', 'true');
+            }
+        }
+
+        function handleFileSelect(event) {
+            updateFileName(event.target.files[0] || null);
+        }
+
+        function updateFileName(file) {
+            const nameEl = document.getElementById('file-name');
+            if (file) {
+                nameEl.dataset.i18n = 'terminal.file.indexed';
+                nameEl.textContent = translate('terminal.file.indexed', {
+                    name: file.name,
+                    size: Math.round(file.size / 1024)
+                });
+                nameEl.className = 'text-[10px] text-emerald-400 font-mono block mt-1';
+            } else {
+                nameEl.dataset.i18n = 'terminal.file.empty';
+                nameEl.textContent = translate('terminal.file.empty');
+                nameEl.className = 'text-[10px] text-slate-500 font-mono block mt-1';
+            }
+        }
+
+        function updateTerminalReference() {
+            const refEl = document.getElementById('mandate-reference');
+            if (refEl) {
+                refEl.dataset.i18n = 'terminal.reference.waiting';
+                refEl.textContent = translate('terminal.reference.waiting');
+            }
+        }
+
+        function selectPlan(planNameKey, priceId) {
+            const planName = translate(planNameKey);
+            const priceText = document.getElementById(priceId).textContent;
+            selectedPlanKey = planNameKey;
+            selectedPlanPriceId = priceId;
+            const badge = document.getElementById('badge-plan-selected');
+            if (badge) {
+                badge.dataset.i18n = planNameKey;
+                badge.textContent = planName;
+            }
+
+            const terminal = document.getElementById('terminal');
+            if (terminal) {
+                terminal.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('mission_nom').focus();
+            }
+            const statusEl = document.getElementById('terminal-status');
+            if (statusEl) {
+                statusEl.dataset.i18n = 'terminal.status.selected';
+                statusEl.textContent = translate('terminal.status.selected', { plan: planName, price: priceText });
+                statusEl.className = 'form-status text-xs font-mono pt-2 text-center text-gold';
+            }
+        }
+
+        function handleTerminalSubmission(e) {
+            e.preventDefault();
+            const contexte = document.getElementById('mission_contexte').value.trim();
+
+            if (contexte.length < 150) {
+                alert(translate('terminal.validation.context'));
+                return;
+            }
+            pendingSaisine = null;
+            openModal('autoDetectModal');
+        }
+
+        async function fireAutoDetection() {
+            const email = document.getElementById('auto-email').value.trim();
+            const phone = document.getElementById('auto-phone').value.trim();
+            const missionName = document.getElementById('mission_nom').value.trim();
+            const missionContext = document.getElementById('mission_contexte').value.trim();
+            const status = document.getElementById('modal-status');
+            const submitBtn = document.getElementById('btn-fire-ia');
+
+            const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            const validPhone = /^[0-9]{8,15}$/.test(phone);
+            if (!validEmail || !validPhone) {
+                status.dataset.i18n = 'modal.validation.contact';
+                status.textContent = translate('modal.validation.contact');
+                status.className = "form-status text-xs font-mono text-rose-400";
+                return;
+            }
+            if (!missionName || missionContext.length < 150) {
+                status.dataset.i18n = 'modal.validation.mission';
+                status.textContent = translate('modal.validation.mission');
+                status.className = "form-status text-xs font-mono text-rose-400";
+                return;
+            }
+
+            const file = document.getElementById('user-file').files[0];
+            const selectedPalier = pendingSaisine?.palier || ({
+                tier1_name: 'Palier_1_Decouverte',
+                tier3_name: 'Palier_3_Chambre'
+            }[selectedPlanKey] || 'Palier_2_Certifie');
+            const selectedSector = pendingSaisine?.secteur || selectedSectorKey;
+            const formData = new FormData();
+            formData.set('mission_nom', missionName);
+            formData.set('entreprise', pendingSaisine?.entreprise || missionName);
+            formData.set('mission_contexte', missionContext);
+            formData.set('email', email);
+            formData.set('telephone', phone);
+            formData.set('whatsapp', phone);
+            formData.set('secteur', selectedSector);
+            formData.set('secteur_selectionne', selectedSector);
+            formData.set('palier', selectedPalier); const pCode = (document.getElementById('mission_pack_code')?.value || '').trim().toUpperCase(); if (pCode) formData.set('pack_code', pCode);
+            const isOptionB = Boolean(document.getElementById('auto-option-b')?.checked);
+            if (isOptionB) {
+                formData.set('option_b_detectee', 'true');
+                formData.set('option_b', 'true');
+            } else {
+                formData.delete('option_b_detectee');
+                formData.delete('option_b');
+            }
+            formData.set('langue', document.documentElement.lang || 'fr');
+            formData.set('currency', selectedCurrency);
+            formData.set('devise', selectedCurrency);
+            formData.set('source', 'CORTEX_01');
+            if (file) formData.set('piece_justificative', file, file.name);
+
+            status.removeAttribute('data-i18n');
+            status.dataset.i18n = 'modal.status.processing';
+            status.textContent = translate('modal.status.processing');
+            status.className = "form-status text-xs font-mono text-gold animate-pulse";
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch(CORTEX_01_INBOUND_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+                let payload;
+                try {
+                    payload = await response.json();
+                } catch (error) {
+                    if (!response.ok) {
+                        throw new Error(`${translate('modal.error.http')} ${response.status})`);
+                    }
+                    throw new Error(translate('modal.error.invalidResponse'));
+                }
+                if (!response.ok) {
+                    throw new Error(payload.error || `${translate('modal.error.http')} ${response.status})`);
+                }
+
+                const reference = typeof payload.reference_mission === 'string'
+                    ? payload.reference_mission.trim()
+                    : '';
+                if (!reference) throw new Error(translate('modal.error.invalidResponse'));
+
+                const referenceElement = document.getElementById('mandate-reference');
+                referenceElement.removeAttribute('data-i18n');
+                referenceElement.textContent = reference;
+                document.getElementById('missionInput').value = reference;
+                status.dataset.i18n = 'modal.status.success';
+                status.textContent = translate('modal.status.success');
+                status.className = "form-status text-xs font-mono text-emerald-400";
+                closeModal('autoDetectModal');
+                await simulateVerification(reference);
+                const verification = document.getElementById('verification');
+                if (verification) verification.scrollIntoView({ behavior: 'smooth' });
+                pendingSaisine = null;
+            } catch (error) {
+                console.error('CORTEX_01 transmission failed:', error);
+                status.removeAttribute('data-i18n');
+                status.textContent = error instanceof TypeError
+                    ? translate('modal.error.network')
+                    : error.message;
+                if (error instanceof TypeError) status.dataset.i18n = 'modal.error.network';
+                status.className = "form-status text-xs font-mono text-rose-400";
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        function normalizeMissionPayload(raw) {
+            let root = Array.isArray(raw) ? raw[0] : raw;
+            if (!root || typeof root !== 'object') return null;
+
+            if (root.json && typeof root.json === 'object') root = root.json;
+            if (root.data && typeof root.data === 'object' && !Array.isArray(root.data)) root = root.data;
+            if (root.mission && typeof root.mission === 'object') root = root.mission;
+
+            if (Array.isArray(root.records)) {
+                if (root.records.length === 0) return null;
+                root = root.records[0];
+            }
+
+            const f = root.fields && typeof root.fields === 'object' ? { ...root, ...root.fields } : root;
+            if (f.found === false || f.ok === false) return null;
+
+            const ref = f.Mission_Ref || f.reference || f.ref || f.mission_ref || f.reference_mission || f.Code_Mission || f.Title || '';
+            if (!ref) return null;
+
+            const rawHash = f.Contrat_Hash_Ref || f.Hash_SHA256 || f.Empreinte_SHA256 || f.sha256_hash || f.hash || f.ots_hash || '';
+            const cleanHash = rawHash ? String(rawHash).trim() : '';
+
+            return {
+                ref: String(ref).trim(),
+                statut: String(f.Statut_Mandat || f.statut || f.statut_brut || f.status || 'En cours').trim(),
+                secteur: String(f.Secteur_Code || f.secteur || f.sector || '').trim(),
+                palier: String(f.Palier_Mandat || f.palier || '').trim(),
+                hash: cleanHash,
+                link: String(f.webViewLink || f.Rapport_URL || f.Lien_Livrable || f.rapport_url || f.url || f.link || '').trim(),
+                etape: Number(f.etape_courante || 0),
+                libelleEtape: String(f.libelle_etape || '').trim(),
+                expertMobilise: Boolean(f.expert_mobilise),
+                updatedAt: String(f.mise_a_jour_utc || f.derniere_maj_utc || f.updated_at || '').trim()
+            };
+        }
+
+        async function simulateVerification(reference) {
+            const missionInput = document.getElementById('missionInput');
+            const ref = (reference || missionInput.value).trim();
+            const verificationStatus = document.getElementById('verification-status');
+            const result = document.getElementById('simulationResult');
+            const trackerLink = document.getElementById('tracker-detail-link');
+            result.classList.add('hidden');
+            trackerLink.classList.add('hidden');
+
+            if (!ref) {
+                verificationStatus.dataset.i18n = 'verify.validation.empty';
+                verificationStatus.textContent = translate('verify.validation.empty');
+                return;
+            }
+
+            verificationStatus.dataset.i18n = 'verify.loading';
+            verificationStatus.textContent = translate('verify.loading');
+            verificationStatus.className = 'text-center text-xs text-gold font-mono mb-8 animate-pulse';
+            try {
+                const response = await fetch(`${CORTEX_06_TRACKER_URL}?ref=${encodeURIComponent(ref)}`, {
+                    method: 'GET',
+                    headers: { Accept: 'application/json' }
+                });
+                let payload;
+                try {
+                    payload = await response.json();
+                } catch (error) {
+                    if (response.status === 404) {
+                        verificationStatus.dataset.i18n = 'verify.notFound';
+                        verificationStatus.textContent = translate('verify.notFound');
+                        verificationStatus.className = 'text-center text-xs text-rose-400 font-mono mb-8';
+                        return;
+                    }
+                    if (!response.ok) {
+                        throw new Error(`${translate('verify.httpError')} ${response.status})`);
+                    }
+                    throw new Error(translate('verify.invalidResponse'));
+                }
+                if (response.status === 404) {
+                    verificationStatus.dataset.i18n = 'verify.notFound';
+                    verificationStatus.textContent = translate('verify.notFound');
+                    verificationStatus.className = 'text-center text-xs text-rose-400 font-mono mb-8';
+                    return;
+                }
+                if (!response.ok) {
+                    throw new Error(payload.error || `${translate('verify.httpError')} ${response.status})`);
+                }
+
+                const mission = normalizeMissionPayload(payload);
+                if (!mission) {
+                    verificationStatus.dataset.i18n = 'verify.notFound';
+                    verificationStatus.textContent = translate('verify.notFound');
+                    verificationStatus.className = 'text-center text-xs text-rose-400 font-mono mb-8';
+                    return;
+                }
+
+                document.querySelector('#resStatus span').textContent = mission.statut || '—';
+                document.getElementById('resSecteur').textContent =
+                    [mission.secteur, mission.palier].filter(Boolean).join(' • ') || '—';
+                const stage = mission.etape > 0
+                    ? `${translate('verify.stage')} ${mission.etape}/5${mission.libelleEtape ? ` — ${mission.libelleEtape}` : ''}`
+                    : mission.libelleEtape || '—';
+                document.getElementById('resOptionB').textContent = stage;
+                document.getElementById('resHash').textContent = mission.hash || '—';
+                trackerLink.href = `tracker.html?ref=${encodeURIComponent(mission.ref)}`;
+                trackerLink.classList.remove('hidden');
+                result.classList.remove('hidden');
+                verificationStatus.removeAttribute('data-i18n');
+                verificationStatus.textContent = '';
+                if (window.lucide) window.lucide.createIcons();
+            } catch (error) {
+                console.error('CORTEX_06 verification failed:', error);
+                verificationStatus.textContent = error instanceof TypeError
+                    ? translate('verify.networkError')
+                    : error.message;
+                if (error instanceof TypeError) verificationStatus.dataset.i18n = 'verify.networkError';
+                else verificationStatus.removeAttribute('data-i18n');
+                verificationStatus.className = 'text-center text-xs text-rose-400 font-mono mb-8';
+            }
+        }
+
+        let selectedCurrency = 'EUR';
+
+        function setIndexCurrency(curr) {
+            if (!['EUR', 'USD', 'XOF'].includes(curr)) curr = 'EUR';
+            selectedCurrency = curr;
+            window.setCurrency(curr);
+            const eqCert = document.getElementById('price-equivalent-certified');
+            const eqExec = document.getElementById('price-equivalent-executive');
+
+            if (curr === 'EUR') {
+                if (eqCert) {
+                    eqCert.dataset.i18n = 'offers.currency.eq.xof';
+                    eqCert.textContent = translate('offers.currency.eq.xof', { amount: '185 000' });
+                }
+                if (eqExec) {
+                    eqExec.dataset.i18n = 'offers.currency.eq.xof';
+                    eqExec.textContent = translate('offers.currency.eq.xof', { amount: '950 000' });
+                }
+            } else if (curr === 'USD') {
+                if (eqCert) {
+                    eqCert.dataset.i18n = 'offers.currency.eq.approx';
+                    eqCert.textContent = translate('offers.currency.eq.approx', { amount: '280' });
+                }
+                if (eqExec) {
+                    eqExec.dataset.i18n = 'offers.currency.eq.approx';
+                    eqExec.textContent = translate('offers.currency.eq.approx', { amount: '1 450' });
+                }
+            } else if (curr === 'XOF') {
+                if (eqCert) {
+                    eqCert.dataset.i18n = 'offers.currency.eq.official';
+                    eqCert.textContent = translate('offers.currency.eq.official', { amount: '280' });
+                }
+                if (eqExec) {
+                    eqExec.dataset.i18n = 'offers.currency.eq.official';
+                    eqExec.textContent = translate('offers.currency.eq.official', { amount: '1 450' });
+                }
+            }
+        }
+
+        function resetTerminal() {
+            document.getElementById('mission_nom').value = '';
+            document.getElementById('mission_contexte').value = '';
+            document.getElementById('user-file').value = '';
+            updateFileName(null);
+            updateCharCounter(document.getElementById('mission_contexte'));
+            updateTerminalReference();
+            selectSector('agro');
+            setIndexCurrency('EUR');
+            selectedPlanKey = null;
+            selectedPlanPriceId = null;
+            const optBCheckbox = document.getElementById('auto-option-b');
+            if (optBCheckbox) optBCheckbox.checked = false;
+            document.getElementById('badge-plan-selected').dataset.i18n = 'offers.plan.certified';
+            document.getElementById('badge-plan-selected').textContent = translate('offers.plan.certified');
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('hidden');
+        }
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function openSectorModal(sector) {
+            activeSectorModalKey = sector.code;
+            const content = document.getElementById('sectorModalContent');
+            const copy = localizedSector(sector);
+            content.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+                        <i data-lucide="${sector.icon}" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-gold font-mono" data-i18n="sector.modal.kicker">${translate('sector.modal.kicker', { id: sector.id })}</span>
+                        <h3 class="font-serif text-2xl font-bold text-white" data-i18n="${sector.nameKey}">${copy.name}</h3>
+                    </div>
+                </div>
+                <div class="space-y-4 pt-2">
+                    <div class="p-4 rounded-xl bg-ebony border border-ebonyBorder">
+                        <h5 class="text-xs font-mono uppercase text-gold mb-2 flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4"></i> <span data-i18n="sector.detail.audit">${translate('sector.detail.audit')}</span></h5>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light" data-i18n="${sector.auditKey}">${copy.audit}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-ebony border border-ebonyBorder">
+                        <h5 class="text-xs font-mono uppercase text-gold mb-2 flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4"></i> <span data-i18n="sector.detail.stress">${translate('sector.detail.stress')}</span></h5>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light" data-i18n="${sector.stressKey}">${copy.stressTests}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-ebony border border-ebonyBorder">
+                        <h5 class="text-xs font-mono uppercase text-gold mb-2 flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> <span data-i18n="sector.detail.indicators">${translate('sector.detail.indicators')}</span></h5>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light" data-i18n="${sector.indicatorsKey}">${copy.indicators}</p>
+                    </div>
+                    <button class="w-full py-3.5 rounded-xl bg-gradient-to-r from-goldDark via-gold to-goldLight text-ebony font-bold text-xs uppercase tracking-widest font-mono" onclick="selectSector('${sector.code}'); closeSectorModal(); initializeSectorMandate();">
+                        <span data-i18n="sector.modal.select">${translate('sector.modal.select')}</span>
+                    </button>
+                </div>
+            `;
+            openModal('sectorModal');
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        function closeSectorModal() {
+            activeSectorModalKey = null;
+            closeModal('sectorModal');
+        }
+
+        window.addEventListener('emeta:languagechange', () => {
+            renderSectorsGrid();
+            renderMatrixModal();
+            selectSector(selectedSectorKey);
+            updateCharCounter(document.getElementById('mission_contexte'));
+            const fileInput = document.getElementById('user-file');
+            updateFileName(fileInput.files[0] || null);
+            setIndexCurrency(selectedCurrency);
+            if (activeSectorModalKey && !document.getElementById('sectorModal').classList.contains('hidden')) {
+                openSectorModal(sectorsDatabase[activeSectorModalKey]);
+            }
+            if (selectedPlanKey) {
+                const planName = translate(selectedPlanKey);
+                document.getElementById('badge-plan-selected').textContent = planName;
+                const status = document.getElementById('terminal-status');
+                if (status) {
+                    status.textContent = translate('terminal.status.selected', {
+                        plan: planName,
+                        price: document.getElementById(selectedPlanPriceId).textContent
+                    });
+                }
+            }
+            if (window.lucide) window.lucide.createIcons();
+        });
+
+        function openSaisineModal() {
+            openModal('saisineModal');
+        }
+
+        function closeSaisineModal() {
+            closeModal('saisineModal');
+        }
+
+        function handleSaisineSubmit(e) {
+            e.preventDefault();
+            const nom = document.getElementById('modalEntreprise').value.trim();
+            const email = document.getElementById('modalEmail').value.trim();
+            const whatsapp = document.getElementById('modalWhatsapp').value.trim();
+            const sector = document.getElementById('modalSectorSelect').value;
+            const palier = document.getElementById('modalPalierSelect').value;
+            const contexte = document.getElementById('modalDesc').value.trim();
+            pendingSaisine = { entreprise: nom, email, whatsapp, secteur: sector, palier };
+            selectSector(sector);
+            document.getElementById('mission_nom').value = nom;
+            document.getElementById('mission_contexte').value = contexte;
+            document.getElementById('auto-email').value = email;
+            document.getElementById('auto-phone').value = whatsapp;
+            updateCharCounter(document.getElementById('mission_contexte'));
+            const mOpt = Boolean(document.getElementById('modal-option-b')?.checked); const aOpt = document.getElementById('auto-option-b'); if (aOpt) aOpt.checked = mOpt; closeSaisineModal(); openModal('autoDetectModal'); fireAutoDetection();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if (!menu) return; const isHidden = menu.classList.toggle('hidden'); const btn = document.getElementById('mobileMenuBtn'); if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+        }
+    </script>
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
